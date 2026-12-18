@@ -46,6 +46,11 @@ figures:
   legende: Axonométrie structurelle
   outils: 1/200e
   etroit: true
+- images:
+  - /assets/img/ecole-de-la-clairiere/06-vue-interieure.webp
+  - /assets/img/ecole-de-la-clairiere/07-vue-jardin.webp
+  - /assets/img/ecole-de-la-clairiere/08-vue-lisiere.webp
+  legende: Vues intérieure et extérieures
 ---
 
 « L'école a commencé avec un homme sous un arbre », écrivait Louis Kahn. Le projet puise dans le mouvement hygiéniste du début du XXe siècle : les sanatoriums faisaient de l'air, de la lumière et du soleil des instruments de soin, puis les écoles de plein air de Suresnes et d'Amsterdam ont porté ces principes dans l'enseignement. Aujourd'hui, l'école du dehors renoue avec cette idée : apprendre au contact direct de la nature.

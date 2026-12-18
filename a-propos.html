@@ -1,0 +1,35 @@
+---
+layout: default
+title: À propos
+permalink: /a-propos/
+sous_titre: Parcours, expériences et engagements de Thomas Riegert, étudiant en architecture.
+---
+<main class="apropos">
+  <div class="cv">
+    <figure><img src="{{ '/assets/img/portrait.webp' | relative_url }}" alt="Portrait de Thomas Riegert" width="647" height="866"></figure>
+    <div>
+      <h1>À propos</h1>
+      <p class="intro">Étudiant en architecture, licence à l'ENSA Strasbourg, échange Erasmus à l'EPFL en orientation « Form and Data ». Projets d'école, concours et travaux réalisés en agence chez Richter Architectes &amp; associés.</p>
+
+      {% assign blocs = "etudes:Études & diplômes|experiences:Expériences|engagements:Engagements" | split: "|" %}
+      {% for b in blocs %}
+      {% assign cle = b | split: ":" | first %}
+      {% assign titre = b | split: ":" | last %}
+      <section class="bloc">
+        <h2>{{ titre }}</h2>
+        {% for r in site.data.cv[cle] %}
+        <div class="ligne">
+          <div><i>{{ r.lieu }}</i><p>{{ r.detail }}</p></div>
+          <div><b>{{ r.role }}</b><span>{{ r.dates }}</span></div>
+        </div>
+        {% endfor %}
+      </section>
+      {% endfor %}
+
+      <section class="bloc" id="contact">
+        <h2>Contact</h2>
+        <p class="vide">Adresse e-mail et liens à ajouter.</p>
+      </section>
+    </div>
+  </div>
+</main>

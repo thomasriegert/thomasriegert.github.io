@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign liste = site.projets | where: "categorie", page.categorie | sort: "ordre" %}
+{% assign n = liste.size %}
+{% for p in liste %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{% assign ip = i | plus: n | minus: 1 | modulo: n %}
+{% assign is = i | plus: 1 | modulo: n %}
+{% assign prec = liste[ip] %}
+{% assign suiv = liste[is] %}
+
+<main class="projet">
+  <div class="p-tete">
+    <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets</a>
+    <h1>{{ page.title }}</h1>
+    <p class="chapeau">{{ page.sous_titre }}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+  </div>
+
+  {% if page.couverture %}
+  <figure class="couverture">
+    <img src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}" data-zoom data-legende="{{ page.legende_couverture }}">
+  </figure>
+  {% endif %}
+
+  <div class="p-corps">
+    <dl>
+      {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
+    </dl>
+    <div class="p-texte">{{ content }}</div>
+  </div>
+
+  <div class="figures">
+    {% for f in page.figures %}
+    {% if f.videos %}{% assign nb = f.videos.size %}{% else %}{% assign nb = f.images.size %}{% endif %}
+    <figure class="fig">
+      <div class="imgs{% if f.etroit and nb == 1 %} etroit{% endif %}" style="--n: {{ nb }}">
+        {% for img in f.images %}
+        <img src="{{ img | relative_url }}" alt="{{ f.legende }}" loading="lazy" data-zoom data-legende="{{ f.legende }}{% if f.outils %} · {{ f.outils }}{% endif %}">
+        {% endfor %}
+        {% for v in f.videos %}
+        <a class="video" href="{{ v.url }}" target="_blank" rel="noopener">
+          <img src="{{ v.image | relative_url }}" alt="{{ f.legende }}" loading="lazy">
+          <em>Voir la vidéo ↗</em>
+        </a>
+        {% endfor %}
+      </div>
+      <figcaption>{{ f.legende }}{% if f.outils %} <span>{{ f.outils }}</span>{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+
+  <nav class="suite">
+    <a href="{{ prec.url | relative_url }}"><span>← Précédent</span><b>{{ prec.title }}</b></a>
+    <a href="{{ suiv.url | relative_url }}"><span>Suivant →</span><b>{{ suiv.title }}</b></a>
+  </nav>
+</main>

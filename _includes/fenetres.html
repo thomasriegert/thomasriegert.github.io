@@ -1,0 +1,16 @@
+{% comment %} Fenêtres d'accueil : une image verticale par projet. Paramètre : categorie {% endcomment %}
+{% assign liste = site.projets | where: "categorie", include.categorie | sort: "ordre" %}
+<section class="fenetres" style="--n: {{ liste.size }}">
+  {% for p in liste %}
+  <a class="fenetre" href="{{ p.url | relative_url }}">
+    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}">
+    <div class="info">
+      <span class="annee">{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.sous_titre }}</p>
+      <p class="lieu">{{ p.lieu }}</p>
+      <span class="voir">Voir le projet →</span>
+    </div>
+  </a>
+  {% endfor %}
+</section>

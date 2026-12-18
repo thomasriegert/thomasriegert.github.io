@@ -1,0 +1,21 @@
+title: Thomas Riegert
+description: Portfolio d'architecture de Thomas Riegert, ENSA Strasbourg et EPFL.
+lang: fr
+url: https://thomasriegert.github.io
+baseurl: ""
+
+collections:
+  projets:
+    output: true
+    permalink: /projets/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projets
+    values:
+      layout: projet
+
+markdown: kramdown
+exclude:
+  - README.md

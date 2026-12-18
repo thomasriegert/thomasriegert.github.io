@@ -1,0 +1,8 @@
+<header class="entete">
+  <a class="nom" href="{{ '/' | relative_url }}"><b>Thomas Riegert</b><span>Architecture · ENSAS / EPFL</span></a>
+  <nav>
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Projets</a>
+    <a href="{{ '/autres-travaux/' | relative_url }}"{% if page.url == '/autres-travaux/' %} aria-current="page"{% endif %}>Autres travaux</a>
+    <a href="{{ '/a-propos/' | relative_url }}"{% if page.url == '/a-propos/' %} aria-current="page"{% endif %}>À propos</a>
+  </nav>
+</header>

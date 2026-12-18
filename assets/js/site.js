@@ -90,3 +90,18 @@
 // Avant la capture de la transition, on retire le flou du survol
 addEventListener('pageswap', e => { if (e.viewTransition) document.documentElement.classList.add('vt-depart'); });
 addEventListener('pageshow', () => document.documentElement.classList.remove('vt-depart'));
+
+// Écrans de la page projet : le contenu glisse en place quand l'écran arrive
+{
+  const ecrans = document.querySelectorAll('.ecran:not(.ecran-titre)');
+  if (ecrans.length && 'IntersectionObserver' in window) {
+    const vu = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('vu'); vu.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -25% 0px' });
+    ecrans.forEach(s => vu.observe(s));
+  } else ecrans.forEach(s => s.classList.add('vu'));
+  const entete = document.querySelector('.entete');
+  const hauteur = () => document.documentElement.style.setProperty('--haut-entete', entete.offsetHeight + 'px');
+  addEventListener('resize', hauteur);
+  document.fonts?.ready.then(hauteur);
+}

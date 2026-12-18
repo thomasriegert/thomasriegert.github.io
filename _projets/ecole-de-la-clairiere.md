@@ -8,7 +8,6 @@ lieu: Saxon, Valais, Suisse
 fenetre: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
 cadrage: left center
 couverture: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
-couverture_entiere: true
 couverture_largeur: 1800
 couverture_hauteur: 1800
 legende_couverture: Vue en hiver
@@ -30,18 +29,11 @@ figures: []
 
 À Saxon, entre les vignes et les montagnes du Valais, l'école est pensée comme un organisme qui respire. Chaque classe s'ouvre sur l'extérieur, chaque espace capte l'air et la lumière, et le paysage devient un lieu d'apprentissage à part entière. La démarche se déploie en quatre temps, de l'enfant assis à son pupitre, le regard tourné vers les montagnes, jusqu'à la place publique rendue au village.
 
-### 1. La classe dehors
+<!-- ecran -->
 
-Ventilation naturelle traversante, lumière généreuse, lien direct avec la nature : une paroi pliante prolonge chaque classe sur sa propre terrasse, et la leçon peut se poursuivre dehors, face au paysage.
-
-### 2. Les classes comme un village
-
-Comme dans l'orphelinat d'Aldo van Eyck à Amsterdam, les classes se regroupent par quatre autour d'une petite place. Chaque groupe forme un quartier à l'échelle de l'enfant et favorise les rencontres entre les classes.
-
-### 3. La circulation habitée
-
-À la manière de l'école Montessori de Herman Hertzberger à Delft, le couloir devient une rue intérieure, assez généreuse pour jouer, lire ou travailler en groupe. Comme à l'école de Riva San Vitale d'Aurelio Galfetti, des jardins se glissent entre les modules : ils font respirer un plan dense et suggèrent un module qui pourrait se répéter à l'infini.
-
-### 4. L'école comme seuil
-
-L'école cesse d'être un objet pour devenir un seuil entre le village et le paysage. Son contour en gradins fait face aux maisons et à la rue d'un côté, et s'ouvre vers les vignes et les montagnes de l'autre. Ouverte après la classe, elle rend au village une place publique : l'« homme sous un arbre » de Kahn.
+<div class="etapes">
+<div><h3>1. La classe dehors</h3><p>Ventilation naturelle traversante, lumière généreuse, lien direct avec la nature : une paroi pliante prolonge chaque classe sur sa propre terrasse, et la leçon peut se poursuivre dehors, face au paysage.</p></div>
+<div><h3>2. Les classes comme un village</h3><p>Comme dans l'orphelinat d'Aldo van Eyck à Amsterdam, les classes se regroupent par quatre autour d'une petite place. Chaque groupe forme un quartier à l'échelle de l'enfant et favorise les rencontres entre les classes.</p></div>
+<div><h3>3. La circulation habitée</h3><p>À la manière de l'école Montessori de Herman Hertzberger à Delft, le couloir devient une rue intérieure, assez généreuse pour jouer, lire ou travailler en groupe. Comme à l'école de Riva San Vitale d'Aurelio Galfetti, des jardins se glissent entre les modules : ils font respirer un plan dense et suggèrent un module qui pourrait se répéter à l'infini.</p></div>
+<div><h3>4. L'école comme seuil</h3><p>L'école cesse d'être un objet pour devenir un seuil entre le village et le paysage. Son contour en gradins fait face aux maisons et à la rue d'un côté, et s'ouvre vers les vignes et les montagnes de l'autre. Ouverte après la classe, elle rend au village une place publique : l'« homme sous un arbre » de Kahn.</p></div>
+</div>

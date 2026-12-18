@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang }}" data-vue="{% if page.couverture_entiere %}scene{% elsif page.classe == 'accueil' %}accueil{% else %}page{% endif %}">
+<html lang="{{ site.lang }}" data-vue="{% if page.collection == 'projets' %}scene{% elsif page.classe == 'accueil' %}accueil{% else %}page{% endif %}"{% if page.collection == 'projets' %} class="defile"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.couverture_entiere %}<link rel="expect" href="#hero" blocking="render">{% endif %}
+  {% if page.collection == 'projets' and page.couverture %}<link rel="expect" href="#hero" blocking="render">{% endif %}
   <style>
   {% for p in site.projets %}{% if p.couverture == p.fenetre %}
   html.vt-aller::view-transition-old(vt-{{ p.slug }}) { animation: none; opacity: 0; }
@@ -17,6 +17,7 @@
   {% endif %}{% endfor %}
   </style>
   <script>
+    document.documentElement.classList.add('js');
     // Seule l'arrivée sur une page projet est animée ; le retour à l'accueil se fait sans animation.
     addEventListener('pagereveal', e => {
       if (!e.viewTransition) return;
@@ -28,6 +29,7 @@
 </head>
 <body class="{{ page.classe | default: 'page' }}">
   {% include entete.html %}
+  <script>document.documentElement.style.setProperty('--haut-entete', document.querySelector('.entete').offsetHeight + 'px');</script>
   {{ content }}
   {% include lightbox.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

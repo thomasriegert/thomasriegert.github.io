@@ -25,6 +25,8 @@ figures:
   legende: Ghost scene
   outils: Blender, Photoshop
 fenetre: /assets/img/fenetres/still-life.webp
+couverture_largeur: 1623
+couverture_hauteur: 1016
 ---
 
 Ce projet a été réalisé dans le cadre d'un cours consacré aux stratégies visuelles de création d'une réalité apparente à travers l'image. Il explorait les liens entre pratiques analogiques et numériques, ainsi que l'esthétique du réalisme dans la peinture, la photographie et l'image générée par ordinateur. À l'aide de Blender, l'objectif était de produire des still lifes en 3D mettant l'accent sur la construction d'ambiances visuelles et d'une expressivité inspirée du langage photographique.

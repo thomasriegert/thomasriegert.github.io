@@ -16,11 +16,6 @@ fiche:
   valeur: Procreate, Illustrator, DaVinci Resolve, Premiere Pro
 figures:
 - images:
-  - /assets/img/as_poster.webp
-  legende: Affiche officielle des Archipiades 10
-  outils: Procreate, Illustrator
-  etroit: true
-- images:
   - /assets/img/as_mascot.webp
   legende: Illustration de la mascotte des bénévoles
   outils: Illustrator
@@ -40,6 +35,10 @@ figures:
   legende: Aftermovies des Archipiades 9 et 8
   outils: DaVinci Resolve, Premiere Pro
 fenetre: /assets/img/fenetres/productions-associatives.webp
+couverture: /assets/img/as_poster.webp
+legende_couverture: Affiche officielle des Archipiades 10 · Procreate, Illustrator
+couverture_largeur: 1141
+couverture_hauteur: 1601
 ---
 
 Mon engagement bénévole s'est d'abord affirmé au sein de l'association Ensa'thletic, première structure dans laquelle j'ai choisi de m'investir. J'y ai développé des compétences en illustration, design et communication, mais aussi en coordination et gestion collective. L'association, tournée vers la pratique sportive et les échanges étudiants, porte des valeurs de partage et d'inclusion qui m'ont appris à travailler dans un cadre collaboratif, où l'organisation et la créativité se conjuguent.

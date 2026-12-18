@@ -34,6 +34,8 @@ figures:
   legende: Coupe longitudinale
   outils: Autocad
 fenetre: /assets/img/fenetres/echoes-of-the-cape.webp
+couverture_largeur: 2200
+couverture_hauteur: 1319
 ---
 
 Ce projet est une proposition au concours « Reuse Italy », 2025. Il visait à redonner vie à un lieu chargé de mythes, en créant des espaces dédiés à quatre artistes : le danseur sur le promontoire, le sculpteur au contact de la pierre et de la terre, l'écrivain dans un espace suspendu, et le peintre ouvert sur le grand paysage. Chaque espace reflète l'inspiration de ses occupants tout en s'inscrivant dans la cohérence du site.

@@ -33,6 +33,8 @@ figures:
   legende: Coupe dans la salle de classe et plan rez-de-chaussée, 1/200e
   outils: Autocad, Photoshop
 fenetre: /assets/img/fenetres/ecole.webp
+couverture_largeur: 2200
+couverture_hauteur: 1318
 ---
 
 Ce projet est une participation à un concours en agence. J'ai contribué à la conception d'une réhabilitation d'une école maternelle au sud de Strasbourg, en travaillant notamment sur l'articulation entre espaces intérieurs et extérieurs. Nous voulions renforcer le lien avec l'environnement et soutenir une approche d'apprentissage ouverte sur la nature.

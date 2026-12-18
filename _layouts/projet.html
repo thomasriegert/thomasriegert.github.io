@@ -8,30 +8,45 @@ layout: default
 {% assign is = i | plus: 1 | modulo: n %}
 {% assign prec = liste[ip] %}
 {% assign suiv = liste[is] %}
+{% assign blocs = content | split: '<!-- ecran -->' %}
 
 <main class="projet">
-  <div class="p-tete apparait">
-    <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets</a>
-    <h1>{{ page.title }}</h1>
-    <p class="chapeau">{{ page.sous_titre }}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
-  </div>
 
-  {% if page.couverture %}
-  <figure class="couverture{% if page.couverture_entiere %} entiere{% endif %}">
-    <img{% if page.couverture_entiere %} id="hero"{% endif %} src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}"{% if page.couverture_largeur %} width="{{ page.couverture_largeur }}" height="{{ page.couverture_hauteur }}"{% endif %} style="{% if page.couverture_largeur %}--ratio: {{ page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur }};{% endif %}{% if page.couverture == page.fenetre %} view-transition-name: vt-{{ page.slug }};{% endif %}" fetchpriority="high" data-zoom data-legende="{{ page.legende_couverture }}">
-  </figure>
-  {% endif %}
+  {% comment %} Écran 1 : titre, sous-titre et image principale, rien d'autre {% endcomment %}
+  <section class="ecran ecran-titre">
+    <div class="p-tete apparait">
+      <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets</a>
+      <h1>{{ page.title }}</h1>
+      <p class="chapeau">{{ page.sous_titre }}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+    </div>
+    {% if page.couverture %}
+    <figure class="couverture">
+      <img id="hero" src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}" width="{{ page.couverture_largeur }}" height="{{ page.couverture_hauteur }}" style="--ratio: {{ page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur }};{% if page.couverture == page.fenetre %} view-transition-name: vt-{{ page.slug }};{% endif %}" fetchpriority="high" data-zoom data-legende="{{ page.legende_couverture }}">
+    </figure>
+    {% endif %}
+  </section>
 
-  <div class="p-corps apparait tard">
-    <dl>
-      {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
-    </dl>
-    <div class="p-texte">{{ content }}</div>
-  </div>
+  {% comment %} Écran 2 : fiche et texte en deux colonnes {% endcomment %}
+  <section class="ecran ecran-texte">
+    <div class="p-corps">
+      <dl>
+        {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
+      </dl>
+      <div class="p-texte">{{ blocs[0] }}</div>
+    </div>
+  </section>
 
-  <div class="figures apparait plus-tard">
-    {% for f in page.figures %}
-    {% if f.videos %}{% assign nb = f.videos.size %}{% else %}{% assign nb = f.images.size %}{% endif %}
+  {% comment %} Écrans suivants du texte : séparés par un commentaire « ecran » dans le fichier du projet {% endcomment %}
+  {% for b in blocs offset: 1 %}
+  <section class="ecran ecran-texte">
+    <div class="p-texte large">{{ b }}</div>
+  </section>
+  {% endfor %}
+
+  {% comment %} Un écran par document {% endcomment %}
+  {% for f in page.figures %}
+  {% if f.videos %}{% assign nb = f.videos.size %}{% else %}{% assign nb = f.images.size %}{% endif %}
+  <section class="ecran ecran-doc">
     <figure class="fig">
       <div class="imgs{% if f.etroit and nb == 1 %} etroit{% endif %}" style="--n: {{ nb }}">
         {% for img in f.images %}
@@ -46,8 +61,8 @@ layout: default
       </div>
       <figcaption>{{ f.legende }}{% if f.outils %} <span>{{ f.outils }}</span>{% endif %}</figcaption>
     </figure>
-    {% endfor %}
-  </div>
+  </section>
+  {% endfor %}
 
   <nav class="suite">
     <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent</span><b>{{ prec.title }}</b></a>

@@ -25,6 +25,8 @@ figures:
   legende: Croquis, plan de principe
   outils: Dessin à la main, Autocad, Sketchup, Photoshop
 fenetre: /assets/img/fenetres/learning-center.webp
+couverture_largeur: 2200
+couverture_hauteur: 802
 ---
 
 Le Learning Center explore la relation entre deux manières d'habiter le savoir : étudier et échanger. Le projet cherche un équilibre entre recueillement et mouvement, entre l'espace pour soi et celui du collectif. Un ruban continu relie ces deux dimensions, distribuant les lieux de travail, les zones de rencontre et les parcours qui les unissent. Cette fluidité encourage la circulation des idées autant que celle des corps.

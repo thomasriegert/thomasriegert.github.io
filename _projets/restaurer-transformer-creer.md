@@ -19,11 +19,6 @@ fiche:
   valeur: C. Devaux
 figures:
 - images:
-  - /assets/img/rtc_photo.webp
-  legende: Photographie du bâtiment relevé
-  outils: Photographie
-  etroit: true
-- images:
   - /assets/img/rtc_sketches.webp
   legende: Extraits des analyses et du relevé du bâtiment
   outils: Dessin à la main
@@ -39,6 +34,10 @@ figures:
   outils: Autocad
   etroit: true
 fenetre: /assets/img/fenetres/restaurer-transformer-creer.webp
+couverture: /assets/img/rtc_photo.webp
+legende_couverture: Photographie du bâtiment relevé · Photographie
+couverture_largeur: 1130
+couverture_hauteur: 1231
 ---
 
 Ce travail s'inscrit dans le cadre du cours Restaurer, transformer et créer. Il constitue une première approche du bâtiment par le relevé et l'analyse, avant toute hypothèse d'intervention. L'exercice vise à comprendre la logique constructive et spatiale de l'existant, à en saisir les proportions, les rythmes et les altérations.

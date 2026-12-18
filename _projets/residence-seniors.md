@@ -44,6 +44,8 @@ figures:
   outils: Autocad
   etroit: true
 fenetre: /assets/img/fenetres/residence-seniors.webp
+couverture_largeur: 1623
+couverture_hauteur: 1328
 ---
 
 Ce projet a constitué mon principal engagement lors de mon stage chez Richter Architectes & Associés. J'ai participé à l'étude de réhabilitation d'une résidence seniors, avec pour objectif de redonner vitalité et usage à un lieu vieillissant. Le projet s'organise autour d'un patio central et d'espaces communs transversaux à chaque étage, favorisant les échanges et la diversité des activités.

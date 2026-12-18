@@ -50,7 +50,7 @@ layout: default
   </div>
 
   <nav class="suite">
-    <a href="{{ prec.url | relative_url }}"><span>← Précédent</span><b>{{ prec.title }}</b></a>
-    <a href="{{ suiv.url | relative_url }}"><span>Suivant →</span><b>{{ suiv.title }}</b></a>
+    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent</span><b>{{ prec.title }}</b></a>
+    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant →</span><b>{{ suiv.title }}</b></a>
   </nav>
 </main>

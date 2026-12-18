@@ -164,6 +164,7 @@ dd { margin: 2px 0 0; }
 
 /* Page projet en écrans successifs : la molette passe d'un écran à l'autre */
 html.defile { scroll-snap-type: y mandatory; scroll-padding-top: var(--haut-entete); }
+html.defile.roue { scroll-snap-type: none; }
 .ecran {
   min-height: calc(100svh - var(--haut-entete));
   scroll-snap-align: start;
@@ -185,7 +186,10 @@ html.defile { scroll-snap-type: y mandatory; scroll-padding-top: var(--haut-ente
 .etapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(28px, 5vw, 80px); }
 .etapes h3 { margin: 0 0 .4em; }
 .etapes p { margin: 0; max-width: 32em; }
-.ecran-doc .imgs img { max-height: calc(100svh - var(--haut-entete) - 10svh - 64px); object-fit: contain; }
+.ecran-doc .imgs { justify-items: center; }
+.ecran-doc .imgs.etroit { max-width: none; }
+.ecran-doc .imgs img, .ecran-doc .video img { width: auto; max-width: 100%; max-height: calc(100svh - var(--haut-entete) - 10svh - 64px); object-fit: contain; }
+.ecran-doc figcaption { justify-content: center; text-align: center; }
 @media (max-width: 760px) { .etapes { grid-template-columns: 1fr; } }
 
 /* Chaque écran glisse en place quand il arrive */

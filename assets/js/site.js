@@ -105,3 +105,67 @@ addEventListener('pageshow', () => document.documentElement.classList.remove('vt
   addEventListener('resize', hauteur);
   document.fonts?.ready.then(hauteur);
 }
+
+// Défilement aimanté, écran par écran : un geste de molette ou de pavé tactile = un écran.
+// (Sur téléphone, l'aimantation native du navigateur fait le même travail.)
+{
+  const html = document.documentElement;
+  if (html.classList.contains('defile')) {
+    const lb = document.getElementById('lb');
+    const calme = matchMedia('(prefers-reduced-motion: reduce)');
+    const entete = () => document.querySelector('.entete').offsetHeight;
+    // Arrêts : le haut de chaque écran, et la fin des écrans plus hauts que la fenêtre
+    const arrets = () => {
+      const hh = entete(), fin = html.scrollHeight - innerHeight, a = [];
+      document.querySelectorAll('.ecran').forEach(e => {
+        const haut = e.getBoundingClientRect().top + scrollY - hh;
+        a.push(haut);
+        const bas = haut + e.offsetHeight - (innerHeight - hh);
+        if (bas > haut + 4) a.push(bas);
+      });
+      a.push(fin);
+      return [...new Set(a.map(v => Math.round(Math.min(Math.max(v, 0), fin))))].sort((x, y) => x - y);
+    };
+    let anim = null, derniere = 0, dernierPas = 0, cumul = 0;
+    const aller = cible => {
+      const depart = scrollY, d = cible - depart;
+      if (Math.abs(d) < 2) return;
+      if (calme.matches) { scrollTo(0, cible); return; }
+      const duree = 900, t0 = performance.now();
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+      cancelAnimationFrame(anim);
+      const pas = now => {
+        const t = Math.min(1, (now - t0) / duree);
+        scrollTo(0, depart + d * ease(t));
+        anim = t < 1 ? requestAnimationFrame(pas) : null;
+      };
+      anim = requestAnimationFrame(pas);
+    };
+    const suivant = sens => {
+      const a = arrets(), y = scrollY;
+      const c = sens > 0 ? a.find(v => v > y + 2) : [...a].reverse().find(v => v < y - 2);
+      if (c !== undefined) aller(c);
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || (lb && !lb.hidden)) return;
+      html.classList.add('roue');
+      e.preventDefault();
+      const now = performance.now(), ecart = now - derniere;
+      derniere = now;
+      if (anim) return;
+      // Inertie du pavé tactile : on attend la fin du geste précédent avant d'en accepter un nouveau
+      if (ecart < 200 && now - dernierPas < 1400) return;
+      if (ecart > 200) cumul = 0;
+      cumul += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+      if (Math.abs(cumul) < 20) return;
+      suivant(Math.sign(cumul));
+      cumul = 0; dernierPas = now;
+    }, { passive: false });
+    addEventListener('keydown', e => {
+      if ((lb && !lb.hidden) || e.target.closest?.('input, textarea')) return;
+      const k = e.key;
+      if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); html.classList.add('roue'); suivant(1); }
+      if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); html.classList.add('roue'); suivant(-1); }
+    });
+  }
+}

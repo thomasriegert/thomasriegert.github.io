@@ -1,6 +1,6 @@
 # thomasriegert.github.io
 
-Portfolio d'architecture de Thomas Riegert, construit avec Jekyll et publié par GitHub Pages à l'adresse https://thomasriegert.github.io.
+Site d'architecture de Thomas Riegert : projets, autres travaux et parcours. Construit avec Jekyll et publié par GitHub Pages à l'adresse https://thomasriegert.github.io.
 
 ## Où modifier quoi
 

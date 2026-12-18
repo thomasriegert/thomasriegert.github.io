@@ -21,7 +21,7 @@
     addEventListener('pagereveal', e => {
       if (!e.viewTransition) return;
       if (document.documentElement.dataset.vue !== 'scene') { e.viewTransition.skipTransition(); return; }
-      document.documentElement.classList.add('vt-aller');
+      document.documentElement.classList.add('vt-aller', 'arrivee');
       e.viewTransition.finished.finally(() => document.documentElement.classList.remove('vt-aller'));
     });
   </script>

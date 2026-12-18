@@ -53,7 +53,7 @@
     const k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
     let W = img.naturalWidth * k, H = img.naturalHeight * k;
     const W0 = W, H0 = H;
-    const m = 16, maxW = innerWidth - 2 * m, maxH = innerHeight - 2 * m;
+    const m = Math.max(innerWidth * .04, 16), maxW = innerWidth - 2 * m, maxH = innerHeight - 2 * m;
     const s = Math.min(1, maxW / W, maxH / H);
     W *= s; H *= s;
     // L'image reste où elle est : elle s'ouvre depuis le côté du cadrage, sans sortir de l'écran
@@ -72,14 +72,14 @@
     document.body.append(clone);
     document.body.classList.add('ouverture');
 
-    const t = { duration: 650, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' };
+    const t = { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' };
     const anims = [
       clone.animate({ left: [r.left + 'px', x + 'px'], top: [r.top + 'px', y + 'px'], width: [r.width + 'px', W + 'px'], height: [r.height + 'px', H + 'px'] }, t),
       im.animate({ left: [-(W0 - r.width) * px + 'px', '0px'], top: [-(H0 - r.height) * py + 'px', '0px'], width: [W0 + 'px', W + 'px'], height: [H0 + 'px', H + 'px'] }, t),
       voile.animate({ opacity: [.62, 0] }, { duration: 350, easing: 'ease-out', fill: 'forwards' })
     ];
     await anims[0].finished;
-    await new Promise(res => setTimeout(res, 120));
+    await new Promise(res => setTimeout(res, 150));
     location.href = a.href;
   }));
 

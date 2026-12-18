@@ -17,8 +17,8 @@ layout: default
   </div>
 
   {% if page.couverture %}
-  <figure class="couverture">
-    <img src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}" data-zoom data-legende="{{ page.legende_couverture }}">
+  <figure class="couverture{% if page.couverture_entiere %} entiere{% endif %}">
+    <img src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}"{% if page.couverture_largeur %} width="{{ page.couverture_largeur }}" height="{{ page.couverture_hauteur }}"{% endif %}{% if page.couverture == page.fenetre %} style="view-transition-name: vt-{{ page.slug }}"{% endif %} data-zoom data-legende="{{ page.legende_couverture }}">
   </figure>
   {% endif %}
 

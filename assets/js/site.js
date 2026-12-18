@@ -28,3 +28,7 @@
     });
   }
 }
+
+// Transition : on retire le flou du survol juste avant la capture, et on le rétablit au retour.
+addEventListener('pageswap', e => { if (e.viewTransition) document.documentElement.classList.add('vt-depart'); });
+addEventListener('pageshow', () => document.documentElement.classList.remove('vt-depart'));

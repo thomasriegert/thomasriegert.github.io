@@ -3,7 +3,7 @@
 <section class="fenetres" style="--n: {{ liste.size }}">
   {% for p in liste %}
   <a class="fenetre" href="{{ p.url | relative_url }}">
-    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}">
+    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}" style="{% if p.cadrage %}object-position: {{ p.cadrage }};{% endif %}{% if p.couverture == p.fenetre %} view-transition-name: vt-{{ p.slug }};{% endif %}">
     <div class="info">
       <span class="annee">{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
       <h2>{{ p.title }}</h2>

@@ -11,21 +11,18 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.couverture_entiere %}<link rel="expect" href="#hero" blocking="render">{% endif %}
   <style>
-  {% for p in site.projets %}{% if p.couverture == p.fenetre %}{% assign vt = 'vt-' | append: p.slug %}
-  /* {{ p.title }} : l'image entière, recadrée par le cadre qui s'ouvre (aller) ou se referme (retour) */
-  html.vt-aller::view-transition-old({{ vt }}), html.vt-retour::view-transition-new({{ vt }}) { animation: none; opacity: 0; }
-  html.vt-aller::view-transition-new({{ vt }}), html.vt-retour::view-transition-old({{ vt }}) { animation: none; opacity: 1; width: 100%; height: 100%; object-fit: cover; object-position: {{ p.cadrage | default: 'center' }}; }
+  {% for p in site.projets %}{% if p.couverture == p.fenetre %}
+  html.vt-aller::view-transition-old(vt-{{ p.slug }}) { animation: none; opacity: 0; }
+  html.vt-aller::view-transition-new(vt-{{ p.slug }}) { animation: none; opacity: 1; width: 100%; height: 100%; object-fit: cover; }
   {% endif %}{% endfor %}
   </style>
   <script>
-    // Sens de la transition : vers une page projet (aller) ou vers l'accueil (retour).
+    // Seule l'arrivée sur une page projet est animée ; le retour à l'accueil se fait sans animation.
     addEventListener('pagereveal', e => {
       if (!e.viewTransition) return;
-      const v = document.documentElement.dataset.vue;
-      const c = v === 'scene' ? 'vt-aller' : v === 'accueil' ? 'vt-retour' : '';
-      if (!c) return;
-      document.documentElement.classList.add(c);
-      e.viewTransition.finished.finally(() => document.documentElement.classList.remove(c));
+      if (document.documentElement.dataset.vue !== 'scene') { e.viewTransition.skipTransition(); return; }
+      document.documentElement.classList.add('vt-aller');
+      e.viewTransition.finished.finally(() => document.documentElement.classList.remove('vt-aller'));
     });
   </script>
 </head>

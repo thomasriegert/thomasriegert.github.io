@@ -2,8 +2,8 @@
 {% assign liste = site.projets | where: "categorie", include.categorie | sort: "ordre" %}
 <section class="fenetres" style="--n: {{ liste.size }}">
   {% for p in liste %}
-  <a class="fenetre" href="{{ p.url | relative_url }}">
-    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}" style="{% if p.cadrage %}object-position: {{ p.cadrage }};{% endif %}{% if p.couverture == p.fenetre %} view-transition-name: vt-{{ p.slug }};{% endif %}">
+  <a class="fenetre" href="{{ p.url | relative_url }}"{% if p.couverture == p.fenetre %} data-vt="vt-{{ p.slug }}" data-cadrage="{{ p.cadrage | default: 'center' }}"{% endif %}>
+    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}"{% if p.cadrage %} style="object-position: {{ p.cadrage }}"{% endif %}>
     <div class="info">
       <span class="annee">{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
       <h2>{{ p.title }}</h2>

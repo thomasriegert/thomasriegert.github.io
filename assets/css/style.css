@@ -191,18 +191,22 @@ dd { margin: 2px 0 0; }
 
 /* Le texte apparaît une fois l'image en place */
 @keyframes apparait { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.apparait { animation: apparait .7s cubic-bezier(.2, .7, .2, 1) .55s both; }
-.apparait.tard { animation-delay: .75s; }
+.apparait { animation: apparait .7s cubic-bezier(.2, .7, .2, 1) .7s both; }
+.apparait.tard { animation-delay: .9s; }
 
 /* Transition entre l'accueil et la page projet */
 @view-transition { navigation: auto; }
 .entete { view-transition-name: entete; }
-::view-transition-group(*) { animation-duration: .9s; animation-timing-function: cubic-bezier(.65, 0, .15, 1); }
+::view-transition-group(*) { animation-duration: .85s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
 html.vt-aller::view-transition-old(root) { animation: vt-sortie .35s ease both; }
 html.vt-aller::view-transition-new(root) { animation: none; }
-html.vt-retour::view-transition-old(root) { animation: vt-sortie .35s ease both; }
-html.vt-retour::view-transition-new(root) { animation: vt-entree .5s ease .45s both; }
 @keyframes vt-sortie { to { opacity: 0; } }
-@keyframes vt-entree { from { opacity: 0; } }
 .vt-depart .fenetre img { filter: none !important; transform: none !important; transition: none !important; }
 .vt-depart .fenetre::after, .vt-depart .fenetre .info { opacity: 0 !important; transition: none !important; }
+
+/* Ouverture d'une fenêtre : l'image se dérogne sur place avant de partir au centre */
+.ouvre { position: fixed; z-index: 30; overflow: hidden; pointer-events: none; }
+.ouvre img { position: absolute; max-width: none; }
+.ouvre i { position: absolute; inset: 0; background: #fff; }
+.ouverture .fenetre { opacity: 0; transition: opacity .35s ease; }
+.ouverture .fenetre img, .ouverture .fenetre::after, .ouverture .fenetre .info { transition: none; }

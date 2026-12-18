@@ -9,6 +9,25 @@ layout: default
 {% assign prec = liste[ip] %}
 {% assign suiv = liste[is] %}
 
+{% if page.couverture_entiere %}
+<main class="projet a-scene">
+  <section class="scene">
+    <div class="scene-g apparait">
+      <a class="retour" href="{{ '/' | relative_url }}">← Tous les projets</a>
+      <h1>{{ page.title }}</h1>
+      <p class="chapeau">{{ page.sous_titre }}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+    </div>
+    <figure class="scene-img">
+      <img id="hero" src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}" width="{{ page.couverture_largeur }}" height="{{ page.couverture_hauteur }}" style="--ratio: {{ page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur }};{% if page.couverture == page.fenetre %} view-transition-name: vt-{{ page.slug }};{% endif %}" fetchpriority="high" decoding="sync" data-zoom data-legende="{{ page.legende_couverture }}">
+    </figure>
+    <dl class="scene-d apparait">
+      {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
+    </dl>
+  </section>
+  <div class="p-corps seul apparait tard">
+    <div class="p-texte">{{ content }}</div>
+  </div>
+{% else %}
 <main class="projet">
   <div class="p-tete">
     <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets</a>
@@ -28,6 +47,7 @@ layout: default
     </dl>
     <div class="p-texte">{{ content }}</div>
   </div>
+{% endif %}
 
   <div class="figures">
     {% for f in page.figures %}

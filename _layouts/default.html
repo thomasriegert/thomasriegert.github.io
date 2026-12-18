@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang }}" data-vue="{% if page.couverture_entiere %}scene{% elsif page.classe == 'accueil' %}accueil{% else %}page{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <style>{% for p in site.projets %}{% if p.cadrage and p.couverture == p.fenetre %}::view-transition-old(vt-{{ p.slug }}),::view-transition-new(vt-{{ p.slug }}){object-position:{{ p.cadrage }}}{% endif %}{% endfor %}</style>
+  {% if page.couverture_entiere %}<link rel="expect" href="#hero" blocking="render">{% endif %}
+  <style>
+  {% for p in site.projets %}{% if p.couverture == p.fenetre %}{% assign vt = 'vt-' | append: p.slug %}
+  /* {{ p.title }} : l'image entière, recadrée par le cadre qui s'ouvre (aller) ou se referme (retour) */
+  html.vt-aller::view-transition-old({{ vt }}), html.vt-retour::view-transition-new({{ vt }}) { animation: none; opacity: 0; }
+  html.vt-aller::view-transition-new({{ vt }}), html.vt-retour::view-transition-old({{ vt }}) { animation: none; opacity: 1; width: 100%; height: 100%; object-fit: cover; object-position: {{ p.cadrage | default: 'center' }}; }
+  {% endif %}{% endfor %}
+  </style>
+  <script>
+    // Sens de la transition : vers une page projet (aller) ou vers l'accueil (retour).
+    addEventListener('pagereveal', e => {
+      if (!e.viewTransition) return;
+      const v = document.documentElement.dataset.vue;
+      const c = v === 'scene' ? 'vt-aller' : v === 'accueil' ? 'vt-retour' : '';
+      if (!c) return;
+      document.documentElement.classList.add(c);
+      e.viewTransition.finished.finally(() => document.documentElement.classList.remove(c));
+    });
+  </script>
 </head>
 <body class="{{ page.classe | default: 'page' }}">
   {% include entete.html %}

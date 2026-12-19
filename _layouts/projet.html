@@ -28,13 +28,22 @@ layout: default
   </section>
 
   {% comment %} Écran 2 : fiche et texte en deux colonnes {% endcomment %}
-  <section class="ecran ecran-texte">
+  {% assign langues = blocs[0] | split: '<!-- en -->' %}
+  <section class="ecran ecran-texte{% if langues.size > 1 %} bilingue{% endif %}">
     <div class="p-corps">
       <dl>
-        {% for f in page.fiche %}<dt>{{ f.label }}{% if f.label_en %} / <span lang="en">{{ f.label_en }}</span>{% endif %}</dt><dd>{{ f.valeur }}{% if f.valeur_en %}<span class="en" lang="en">{{ f.valeur_en }}</span>{% endif %}</dd>{% endfor %}
+        {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
       </dl>
-      <div class="p-texte">{{ blocs[0] }}</div>
+      <div class="p-texte">{{ langues[0] }}</div>
     </div>
+    {% if langues.size > 1 %}
+    <div class="p-corps en" lang="en">
+      <dl>
+        {% for f in page.fiche %}<dt>{{ f.label_en | default: f.label }}</dt><dd>{{ f.valeur_en | default: f.valeur }}</dd>{% endfor %}
+      </dl>
+      <div class="p-texte">{{ langues[1] }}</div>
+    </div>
+    {% endif %}
   </section>
 
   {% comment %} Écrans suivants du texte : séparés par un commentaire « ecran » dans le fichier du projet {% endcomment %}

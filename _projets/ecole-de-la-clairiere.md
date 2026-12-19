@@ -6,11 +6,11 @@ annee: '2026'
 sous_titre: Concours cantonal
 sous_titre_en: Cantonal competition
 lieu: Saxon, Valais, Suisse
-fenetre: /assets/img/ecole-de-la-clairiere/vue-soleil.webp
+fenetre: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
 cadrage: left center
-couverture: /assets/img/ecole-de-la-clairiere/vue-soleil.webp
-couverture_largeur: 1254
-couverture_hauteur: 1254
+couverture: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
+couverture_largeur: 2000
+couverture_hauteur: 2000
 couverture_pleine: true
 cadrage_couverture: center 30%
 fiche:
@@ -73,10 +73,10 @@ figures:
 
 « L'école a commencé avec un homme sous un arbre », écrivait Louis Kahn. Le projet puise dans le mouvement hygiéniste du début du XXe siècle : les sanatoriums faisaient de l'air, de la lumière et du soleil des instruments de soin, puis les écoles de plein air de Suresnes et d'Amsterdam ont porté ces principes dans l'enseignement. Aujourd'hui, l'école du dehors renoue avec cette idée : apprendre au contact direct de la nature.
 
-"Schools began with a man under a tree," wrote Louis Kahn. The project draws on the hygienist movement of the early twentieth century: sanatoriums used air, light and sun as instruments of care, and the open-air schools of Suresnes and Amsterdam then carried these principles into education. Today, outdoor schooling revives this idea: learning in direct contact with nature.
-{: .en lang="en"}
-
 À Saxon, entre les vignes et les montagnes du Valais, l'école est pensée comme un organisme qui respire. Chaque classe s'ouvre sur l'extérieur, chaque espace capte l'air et la lumière, et le paysage devient un lieu d'apprentissage à part entière. Le projet va de l'enfant assis à son pupitre, le regard tourné vers les montagnes, jusqu'à la place publique rendue au village.
 
+<!-- en -->
+
+"Schools began with a man under a tree," wrote Louis Kahn. The project draws on the hygienist movement of the early twentieth century: sanatoriums used air, light and sun as instruments of care, and the open-air schools of Suresnes and Amsterdam then carried these principles into education. Today, outdoor schooling revives this idea: learning in direct contact with nature.
+
 In Saxon, between the vineyards and the mountains of Valais, the school is conceived as an organism that breathes. Every classroom opens onto the outside, every space draws in air and light, and the landscape becomes a place of learning in its own right. The project reaches from the child sitting at a desk, gazing towards the mountains, to the public square given back to the village.
-{: .en lang="en"}

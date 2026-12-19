@@ -228,9 +228,15 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .ouverture .fenetre img, .ouverture .fenetre::after, .ouverture .fenetre .info { transition: none; }
 
 /* Traductions anglaises : les textes en gris sous le français ; les titres en noir après « / » */
-.p-texte p.en { color: var(--gris); margin-top: -.4em; }
-dd .en { display: block; color: var(--gris); }
 .fig figcaption { flex-direction: column; gap: 2px; }
 .fig figcaption b, .fig figcaption b span { font-weight: 400; color: var(--encre); }
 .fig figcaption .logiciels { color: var(--gris); }
 .suite span span, .retour span { display: inline; font: inherit; color: inherit; }
+
+/* Écran bilingue : le bloc français (fiche + texte), puis le même bloc en anglais, en gris, sur le même écran */
+.bilingue { gap: clamp(20px, 4svh, 44px); }
+.bilingue .p-texte p { font-size: min(18px, max(15px, 2.1svh)); margin-bottom: .7em; }
+.bilingue .p-texte p:last-child { margin-bottom: 0; }
+.bilingue dl { font-size: 13px; }
+.bilingue dt { margin-top: 8px; }
+.p-corps.en, .p-corps.en dt, .p-corps.en dd { color: var(--gris); }

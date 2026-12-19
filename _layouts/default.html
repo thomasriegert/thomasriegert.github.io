@@ -25,10 +25,7 @@
     addEventListener('pagereveal', e => {
       if (!e.viewTransition) return;
       if (document.documentElement.dataset.vue !== 'scene') { e.viewTransition.skipTransition(); return; }
-      // depuis l'accueil (clic sur une fenêtre) : l'image se place puis le titre apparaît ;
-      // depuis un autre projet (précédent / suivant) : le titre et l'image apparaissent ensemble
-      const html = document.documentElement;
-      html.classList.add('vt-aller', html.classList.contains('arrivee') ? 'arrivee' : 'arrivee-suite');
+      document.documentElement.classList.add('vt-aller');
       e.viewTransition.finished.finally(() => document.documentElement.classList.remove('vt-aller'));
     });
 
@@ -37,7 +34,11 @@
     (() => {
       let depart = null;
       try { depart = JSON.parse(sessionStorage.getItem('ouverture')); sessionStorage.removeItem('ouverture'); } catch (e) {}
-      if (!depart || depart.url !== location.pathname) return;
+      // Sans ouverture depuis l'accueil (précédent / suivant, lien direct) : titre et image apparaissent ensemble
+      if (!depart || depart.url !== location.pathname) {
+        if (document.documentElement.dataset.vue === 'scene' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrivee-suite');
+        return;
+      }
       document.documentElement.classList.add('arrivee');
       const lancer = () => {
         const fig = document.querySelector('.couverture');

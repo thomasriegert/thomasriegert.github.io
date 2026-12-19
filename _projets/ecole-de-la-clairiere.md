@@ -5,11 +5,11 @@ ordre: 0
 annee: '2026'
 sous_titre: Concours de projets, Commune de Saxon
 lieu: Saxon, Valais, Suisse
-fenetre: /assets/img/ecole-de-la-clairiere/vue-principale.webp
+fenetre: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
 cadrage: left center
-couverture: /assets/img/ecole-de-la-clairiere/vue-principale.webp
-couverture_largeur: 2400
-couverture_hauteur: 1697
+couverture: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
+couverture_largeur: 2000
+couverture_hauteur: 2000
 legende_couverture: Vue en hiver
 fiche:
 - label: Cadre
@@ -51,6 +51,7 @@ figures:
   - /assets/img/ecole-de-la-clairiere/07-vue-jardin.webp
   - /assets/img/ecole-de-la-clairiere/08-vue-lisiere.webp
   legende: Vues intérieure et extérieures
+couverture_pleine: true
 ---
 
 « L'école a commencé avec un homme sous un arbre », écrivait Louis Kahn. Le projet puise dans le mouvement hygiéniste du début du XXe siècle : les sanatoriums faisaient de l'air, de la lumière et du soleil des instruments de soin, puis les écoles de plein air de Suresnes et d'Amsterdam ont porté ces principes dans l'enseignement. Aujourd'hui, l'école du dehors renoue avec cette idée : apprendre au contact direct de la nature.

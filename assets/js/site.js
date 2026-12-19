@@ -35,22 +35,17 @@ function palettes(el, attente = 0, pas = 14) {
   pals.forEach(c => { c.textContent = c.dataset.f; c.style.width = ''; c.style.opacity = ''; });
   el.classList.add('pal-pret');
   if (palCalme.matches) return;
-  pals.forEach(c => { c.style.opacity = 0; });
-  // les largeurs sont mesurées au moment de tourner, une fois les polices chargées
-  setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-    if (el._palJeton !== jeton) return;
-    pals.forEach(c => { c.style.width = c.getBoundingClientRect().width + 'px'; });
-    pals.forEach((c, i) => {
-      const tours = 2 + Math.floor(Math.random() * 2);
-      const depart = Math.min(i * pas, 420);
-      for (let t = 0; t <= tours; t++) setTimeout(() => {
-        if (el._palJeton !== jeton) return;
-        c.style.opacity = '';
-        c.textContent = t === tours ? c.dataset.f : palHasard();
-        c.animate({ transform: ['rotateX(-90deg)', 'rotateX(0)'] }, { duration: 85, easing: 'ease-out' });
-      }, depart + t * 85);
-    });
-  }), attente);
+  pals.forEach(c => { c.style.width = c.getBoundingClientRect().width + 'px'; c.style.opacity = 0; });
+  pals.forEach((c, i) => {
+    const tours = 2 + Math.floor(Math.random() * 2);
+    const depart = attente + Math.min(i * pas, 420);
+    for (let t = 0; t <= tours; t++) setTimeout(() => {
+      if (el._palJeton !== jeton) return;
+      c.style.opacity = '';
+      c.textContent = t === tours ? c.dataset.f : palHasard();
+      c.animate({ transform: ['rotateX(-90deg)', 'rotateX(0)'] }, { duration: 85, easing: 'ease-out' });
+    }, depart + t * 85);
+  });
 }
 
 // Visionneuse : clic sur une image d'un projet pour l'agrandir, flèches pour naviguer, Échap pour fermer.

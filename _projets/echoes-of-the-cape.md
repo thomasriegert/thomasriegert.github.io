@@ -2,7 +2,7 @@
 title: Echoes of the Cape
 categorie: principal
 chantier: true  # page en travaux : passer à false (ou retirer) pour afficher le contenu
-cadrage_bande: center 67%
+cadrage_carre: center 73%
 ordre: 3
 annee: '2025'
 sous_titre: Concours personnel « Reuse Italy »

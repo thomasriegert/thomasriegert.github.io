@@ -4,13 +4,14 @@
   {% for p in liste %}
   {% assign zs = '' %}{% if p.zone_fenetre %}{% assign z = p.zone_fenetre %}{% capture zs %} --rw: {{ z[2] | minus: z[0] }}; --rh: {{ z[3] | minus: z[1] }}; --cx: {{ z[0] | plus: z[2] | divided_by: 2.0 }}; --cy: {{ z[1] | plus: z[3] | divided_by: 2.0 }}; --ratio: {{ p.couverture_largeur | times: 1.0 | divided_by: p.couverture_hauteur }};{% endcapture %}{% endif %}
   <a class="fenetre{% if p.zone_fenetre %} zoom{% endif %}" style="--i: {{ forloop.index0 }};{{ zs }}" href="{{ p.url | relative_url }}?v={{ site.time | date: '%s' }}"{% if p.couverture == p.fenetre %} data-vt="vt-{{ p.slug }}" data-cadrage="{{ p.cadrage | default: 'center' }}"{% endif %}>
-    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}"{% if p.zone_fenetre %} class="zone-img"{% elsif p.cadrage or p.cadrage_bande %} style="{% if p.cadrage %}--cadrage: {{ p.cadrage }};{% endif %}{% if p.cadrage_bande %} --cadrage-bande: {{ p.cadrage_bande }};{% endif %}"{% endif %}>
+    <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}"{% if p.zone_fenetre %} class="zone-img"{% elsif p.cadrage or p.cadrage_carre %} style="{% if p.cadrage %}--cadrage: {{ p.cadrage }};{% endif %}{% if p.cadrage_carre %} --cadrage-carre: {{ p.cadrage_carre }};{% endif %}"{% endif %}>
     <div class="info">
       <span class="annee">{% if p.saison %}{{ p.saison | capitalize }} {% endif %}{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
       <h2>{{ p.title }}</h2>
       <p>{{ p.sous_titre }}{% if p.labo %}<br>{{ p.labo }}{% endif %}</p>
       <p class="lieu">{{ p.lieu }}</p>
       <span class="voir">Voir le projet →</span>
+      <span class="voir voir-tel">Voir en détail →</span>
     </div>
   </a>
   {% endfor %}

@@ -82,21 +82,21 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
 .fenetre.revele .info { opacity: 1; }
 .fenetre:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Mode téléphone (écran plus haut que large) : les fenêtres deviennent des bandeaux empilés */
+/* Mode téléphone (écran plus haut que large) : les fenêtres deviennent des carrés empilés, qu'on fait défiler */
+.fenetre .voir-tel { display: none; }
 @media (orientation: portrait) {
-  .plein { padding: 2svh var(--marge) 3svh; place-items: center; }
+  .plein { padding: 2svh var(--marge) 6svh; place-items: start center; }
   .fenetres {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n, 5), minmax(0, 1fr));
-    width: 100%; max-width: 760px;
-    height: calc(100svh - var(--haut-entete) - 5svh); min-height: 420px;
-    gap: clamp(8px, 1.3svh, 16px); margin-bottom: 0;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto;
+    width: 100%; max-width: 560px; height: auto;
+    gap: clamp(12px, 3vw, 20px); margin-bottom: 0;
   }
-  .fenetre img { object-position: var(--cadrage-bande, center); }
-  .fenetre .info { justify-content: center; gap: 3px; padding: 10px clamp(14px, 4vw, 24px); }
-  .fenetre h2 { font-size: clamp(19px, 5vw, 26px); }
-  .fenetre p { font-size: 14px; }
-  .fenetre .annee { font-size: 12px; }
-  .fenetre .lieu, .fenetre .voir { display: none; }
+  .fenetre { aspect-ratio: 1; }
+  .fenetre img { object-position: var(--cadrage-carre, center); }
+  .fenetre .info { padding: clamp(16px, 5vw, 24px); }
+  .fenetre h2 { font-size: clamp(22px, 6vw, 28px); }
+  .fenetre .voir { display: none; }
+  .fenetre .voir-tel { display: inline-block; margin-top: 10px; font: 14px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* Mode téléphone : en-tête en cartouche, le nom à gauche, le menu en colonne à droite */

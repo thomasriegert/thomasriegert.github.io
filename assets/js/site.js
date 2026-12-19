@@ -77,7 +77,7 @@
     img.style.transition = 'none'; img.style.transform = 'none'; img.style.filter = 'none';
     const r = a.getBoundingClientRect();
     let ir;
-    if (a.classList.contains('zoom')) {
+    if (getComputedStyle(img).position === 'absolute') {
       // fenêtre cadrée en zoom : l'élément image est déjà l'image entière, à l'échelle de la fenêtre
       const b = img.getBoundingClientRect();
       ir = { left: b.left, top: b.top, width: b.width, height: b.height };

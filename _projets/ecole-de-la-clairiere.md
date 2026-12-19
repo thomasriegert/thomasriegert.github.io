@@ -82,6 +82,11 @@ figures:
   legende: Vues intérieure et extérieures
   legende_en: Interior and exterior views
   logiciels: ComfyUI
+zone_carre:
+- 0.0
+- 0.2
+- 0.72
+- 0.92
 ---
 
 « L'école a commencé avec un homme sous un arbre », écrivait Louis Kahn. Le projet puise dans le mouvement hygiéniste du début du XXe siècle : les sanatoriums faisaient de l'air, de la lumière et du soleil des instruments de soin, puis les écoles de plein air de Suresnes et d'Amsterdam ont porté ces principes dans l'enseignement. Aujourd'hui, l'école du dehors renoue avec cette idée : apprendre au contact direct de la nature.

@@ -88,10 +88,19 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
   .plein { padding: 2svh var(--marge) 6svh; place-items: start center; }
   .fenetres {
     grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto;
-    width: 100%; max-width: 560px; height: auto;
+    width: 75%; max-width: 420px; height: auto;
     gap: clamp(12px, 3vw, 20px); margin-bottom: 0;
   }
   .fenetre { aspect-ratio: 1; }
+  /* cadrage carré zoomé sur une zone précise de l'image (même calcul que les fenêtres en mode ordinateur) */
+  .fenetre.zoom-carre { container-type: size; --rw: var(--rwc); --rh: var(--rhc); --cx: var(--cxc); --cy: var(--cyc); }
+  .fenetre.zoom-carre img {
+    --W: max(min(calc(100cqw / var(--rw)), calc(100cqh * var(--ratio) / var(--rh))), 100cqw, calc(100cqh * var(--ratio)));
+    position: absolute; max-width: none; max-height: none; object-fit: fill;
+    width: var(--W); height: calc(var(--W) / var(--ratio));
+    left: clamp(calc(100cqw - var(--W)), calc(50cqw - var(--cx) * var(--W)), 0px);
+    top: clamp(calc(100cqh - var(--W) / var(--ratio)), calc(50cqh - var(--cy) * var(--W) / var(--ratio)), 0px);
+  }
   .fenetre img { object-position: var(--cadrage-carre, center); }
   .fenetre .info { padding: clamp(16px, 5vw, 24px); }
   .fenetre h2 { font-size: clamp(22px, 6vw, 28px); }
@@ -273,6 +282,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 @property --cx { syntax: '<number>'; inherits: true; initial-value: .5; }
 @property --cy { syntax: '<number>'; inherits: true; initial-value: .5; }
 .fenetre.zoom, .couverture.zone { container-type: size; position: relative; overflow: hidden; }
+.fenetre.zoom { --rw: var(--rwf); --rh: var(--rhf); --cx: var(--cxf); --cy: var(--cyf); }
 .couverture.zone { display: block; }
 .fenetre img.zone-img, .couverture.zone img.zone-img {
   /* on montre tout l'extrait si possible (en élargissant autour de lui), sans jamais laisser de vide */

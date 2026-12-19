@@ -322,7 +322,10 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 @media all {
   .legendes-fixes .ecran-doc figcaption { visibility: hidden; }
   .legende-fixe {
-    position: fixed; left: 0; right: 0; bottom: 3.5svh; z-index: 20; height: 3.4em;
+    /* placée depuis le haut, sur la petite hauteur d'écran (barres du navigateur déployées) :
+       elle ne bouge pas quand la barre de Safari se replie */
+    --h-leg: 3.4em;
+    position: fixed; left: 0; right: 0; top: calc(100svh - 3.5svh - var(--h-leg)); z-index: 20; height: var(--h-leg);
     font: 14px/1.45 var(--sans); text-align: center; pointer-events: none;
     opacity: 0; transition: opacity .45s ease;
   }
@@ -340,7 +343,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 }
 @media (max-width: 700px) {
   .ecran-doc figcaption { height: 4.6em; }
-  .legende-fixe { height: 4.6em; font-size: 13px; }
+  .legende-fixe { --h-leg: 4.6em; font-size: 13px; }
 }
 
 /* Écrans propres à un mode : en mode téléphone, certaines séries d'images passent une par écran */

@@ -176,6 +176,10 @@ addEventListener('pageshow', e => {
     boite.setAttribute('aria-hidden', 'true');
     document.body.append(boite);
     html.classList.add('legendes-fixes');
+    // sonde de la petite hauteur d'écran (100svh), qui ne change pas avec la barre de Safari
+    const sonde = document.createElement('div');
+    sonde.style.cssText = 'position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.append(sonde);
 
     // Pour chaque document : la ligne du titre (français / anglais) et celle du logiciel
     const lignes = d => {
@@ -261,7 +265,7 @@ addEventListener('pageshow', e => {
       let k = docs.findIndex(d => { const r = d.getBoundingClientRect(); return r.top <= milieu && r.bottom > milieu; });
       // en bas de page, la légende reste accrochée au dernier document et remonte avec lui
       if (k < 0 && der.top < milieu && der.bottom > 0) k = docs.length - 1;
-      const dy = k === docs.length - 1 ? Math.min(0, der.bottom - innerHeight) : 0;
+      const dy = k === docs.length - 1 ? Math.min(0, der.bottom - sonde.getBoundingClientRect().height) : 0;
       boite.style.transform = dy ? `translateY(${dy}px)` : '';
       montrer(k < 0 ? null : docs[k]);
     };

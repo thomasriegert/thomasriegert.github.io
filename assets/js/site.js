@@ -1,30 +1,132 @@
-// Visionneuse : clic sur une image d'un projet pour l'agrandir, flèches pour naviguer, Échap pour fermer.
+// Visionneuse : clic sur un document pour l'agrandir. On y zoome sans que la page bouge :
+// molette, clic ou double-clic sur ordinateur ; pincer, glisser ou toucher deux fois sur téléphone.
+// Flèches pour passer d'un document à l'autre, Échap pour fermer.
 {
   const lb = document.getElementById('lb');
-  const imgs = [...document.querySelectorAll('[data-zoom]')];
-  if (lb && imgs.length) {
+  const tous = [...document.querySelectorAll('[data-zoom]')];
+  if (lb && tous.length) {
+    const scene = document.getElementById('lb-scene');
     const big = document.getElementById('lb-img');
     const txt = document.getElementById('lb-txt');
-    let i = 0;
+    const html = document.documentElement;
+    const MAX = 6;
+    let imgs = tous, i = 0, s = 1, tx = 0, ty = 0, w = 0, h = 0;
+
+    const borner = () => {
+      const r = scene.getBoundingClientRect();
+      const mx = Math.max(0, (w * s - r.width) / 2), my = Math.max(0, (h * s - r.height) / 2);
+      tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+    };
+    const poser = (anime = false) => {
+      borner();
+      big.style.transition = anime ? 'transform .3s cubic-bezier(.2, .7, .2, 1)' : 'none';
+      big.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      lb.classList.toggle('zoome', s > 1.01);
+    };
+    // zoome vers s2 en gardant immobile le point (px, py) de l'écran
+    const zoomer = (s2, px, py, anime) => {
+      s2 = Math.min(MAX, Math.max(1, s2));
+      const r = scene.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      tx = px - cx - (px - cx - tx) * (s2 / s);
+      ty = py - cy - (py - cy - ty) * (s2 / s);
+      s = s2;
+      if (s === 1) { tx = 0; ty = 0; }
+      poser(anime);
+    };
+    const ajuster = () => {
+      // taille de l'image entière dans la visionneuse, avant zoom
+      const r = scene.getBoundingClientRect();
+      const k = Math.min(r.width / (big.naturalWidth || 1), r.height / (big.naturalHeight || 1), 1.0 * Infinity);
+      w = (big.naturalWidth || r.width) * Math.min(k, 9); h = (big.naturalHeight || r.height) * Math.min(k, 9);
+      const f = Math.min(r.width / w, r.height / h, 1); w *= f; h *= f;
+      big.style.width = w + 'px'; big.style.height = h + 'px';
+      s = 1; tx = 0; ty = 0; poser();
+    };
     const open = k => {
+      if (lb.hidden) imgs = tous.filter(im => im.getClientRects().length);
       i = (k + imgs.length) % imgs.length;
+      big.removeAttribute('style');
       big.src = imgs[i].currentSrc || imgs[i].src;
       big.alt = imgs[i].alt;
       txt.textContent = imgs[i].dataset.legende || '';
       lb.hidden = false;
-      document.getElementById('lb-x').focus();
+      html.classList.add('lb-ouvert');
+      if (big.complete) ajuster(); else big.onload = ajuster;
+      document.getElementById('lb-x').focus({ preventScroll: true });
     };
-    const close = () => { lb.hidden = true; imgs[i].focus?.(); };
-    imgs.forEach((im, k) => im.addEventListener('click', () => open(k)));
+    const close = () => { lb.hidden = true; html.classList.remove('lb-ouvert'); imgs[i]?.focus?.({ preventScroll: true }); };
+    tous.forEach(im => im.addEventListener('click', () => { const v = tous.filter(x => x.getClientRects().length); imgs = v; open(v.indexOf(im)); }));
     document.getElementById('lb-x').addEventListener('click', close);
     document.getElementById('lb-pv').addEventListener('click', e => { e.stopPropagation(); open(i - 1); });
     document.getElementById('lb-nx').addEventListener('click', e => { e.stopPropagation(); open(i + 1); });
-    lb.addEventListener('click', e => { if (e.target === lb || e.target === big) close(); });
+    addEventListener('resize', () => { if (!lb.hidden) ajuster(); });
+
+    // Molette : zoom autour du pointeur
+    lb.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoomer(s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018)), e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Doigts et souris : pincer pour zoomer, glisser pour se déplacer, toucher pour zoomer ou fermer
+    const pts = new Map();
+    let pince = null, bouge = false, dernierTap = 0;
+    lb.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      lb.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+      bouge = pts.size > 1 ? true : false;
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pince = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, s, tx, ty };
+      }
+    });
+    lb.addEventListener('pointermove', e => {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      if (Math.hypot(p.x - p.x0, p.y - p.y0) > 6) bouge = true;
+      if (pts.size === 2 && pince) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const r = scene.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const s2 = Math.min(MAX, Math.max(1, pince.s * d / pince.d));
+        tx = mx - cx - (pince.mx - cx - pince.tx) * (s2 / pince.s);
+        ty = my - cy - (pince.my - cy - pince.ty) * (s2 / pince.s);
+        s = s2; poser();
+      } else if (pts.size === 1 && s > 1) {
+        tx += dx; ty += dy; poser();
+      }
+    });
+    const lever = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pince = null;
+      if (pts.size || bouge) return;
+      const surImage = e.target === big;
+      if (e.pointerType === 'mouse') {
+        // clic : zoom sur le point cliqué, ou retour à l'image entière ; clic à côté de l'image : fermer
+        if (surImage) zoomer(s > 1.01 ? 1 : 2.5, e.clientX, e.clientY, true);
+        else if (s <= 1.01) close();
+        else zoomer(1, e.clientX, e.clientY, true);
+        return;
+      }
+      const t = performance.now();
+      if (t - dernierTap < 300) { dernierTap = 0; zoomer(s > 1.01 ? 1 : 2.5, e.clientX, e.clientY, true); return; }
+      dernierTap = t;
+      if (!surImage && s <= 1.01) setTimeout(() => { if (dernierTap === t) close(); }, 300);
+    };
+    lb.addEventListener('pointerup', lever);
+    lb.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pince = null; });
+
     addEventListener('keydown', e => {
       if (lb.hidden) return;
       if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
       if (e.key === 'ArrowLeft') open(i - 1);
       if (e.key === 'ArrowRight') open(i + 1);
+      if (e.key === '+' || e.key === '=') { const r = scene.getBoundingClientRect(); zoomer(s * 1.5, r.left + r.width / 2, r.top + r.height / 2, true); }
+      if (e.key === '-') { const r = scene.getBoundingClientRect(); zoomer(s / 1.5, r.left + r.width / 2, r.top + r.height / 2, true); }
     });
   }
 }

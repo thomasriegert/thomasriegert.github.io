@@ -10,7 +10,7 @@ cadrage: left center
 couverture: /assets/img/ecole-de-la-clairiere/vue-soleil.webp
 couverture_largeur: 1254
 couverture_hauteur: 1254
-legende_couverture: Vue depuis le jardin, en hiver
+legende_couverture: Vue en hiver
 fiche:
 - label: Cadre
   valeur: Concours de projets à un degré, procédure ouverte (SIA 142)

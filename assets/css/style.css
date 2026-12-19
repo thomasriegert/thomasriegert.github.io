@@ -289,3 +289,18 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran-doc .video { max-height: 100cqh; }
   .ecran-doc figcaption { flex: none; height: 3.4em; margin-top: clamp(14px, 2.5svh, 26px); flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: center; }
 }
+
+/* Légende unique, fixée en bas de l'écran (voir site.js) */
+@media (min-width: 761px) {
+  .legendes-fixes .ecran-doc figcaption { visibility: hidden; }
+  .legende-fixe {
+    position: fixed; left: 0; right: 0; bottom: 3.5svh; z-index: 20; height: 3.4em;
+    font: 14px/1.45 var(--sans); text-align: center; pointer-events: none;
+    opacity: 0; transition: opacity .45s ease;
+  }
+  .legende-fixe::before { content: ""; position: absolute; inset: -14px 0 -3.5svh; background: linear-gradient(rgba(255,255,255,0), var(--fond) 22px); z-index: -1; }
+  .legende-fixe.visible { opacity: 1; }
+  .legende-couche { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .legende-couche b, .legende-couche b span { font-weight: 400; color: var(--encre); }
+  .legende-couche .logiciels { color: var(--gris); }
+}

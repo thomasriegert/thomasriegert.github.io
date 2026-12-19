@@ -146,3 +146,49 @@ addEventListener('pageshow', e => {
   try { d = sessionStorage.getItem('depuis-projet'); sessionStorage.removeItem('depuis-projet'); } catch (_) {}
   if (d && html.dataset.vue === 'accueil') { html.classList.remove('retour-accueil'); void html.offsetWidth; html.classList.add('retour-accueil'); }
 });
+
+// Légende unique des documents (grand écran) : elle reste en place en bas de l'écran pendant que
+// les documents glissent derrière, et se transforme en la légende du document suivant.
+{
+  const docs = [...document.querySelectorAll('.ecran-doc')];
+  const large = matchMedia('(min-width: 761px)');
+  if (docs.length && large.matches) {
+    const html = document.documentElement;
+    const boite = document.createElement('div');
+    boite.className = 'legende-fixe';
+    boite.setAttribute('aria-hidden', 'true');
+    document.body.append(boite);
+    html.classList.add('legendes-fixes');
+    const textes = docs.map(d => d.querySelector('figcaption')?.innerHTML || '');
+    let actuel = -1, couche = null;
+    const calme = matchMedia('(prefers-reduced-motion: reduce)');
+    const montrer = k => {
+      if (k === actuel) return;
+      const sens = k > actuel ? 1 : -1;
+      const avant = actuel;
+      actuel = k;
+      boite.classList.toggle('visible', k >= 0);
+      if (k < 0) return;                       // hors des documents : la légende s'efface sur place
+      const nouvelle = document.createElement('div');
+      nouvelle.className = 'legende-couche';
+      nouvelle.innerHTML = textes[k];
+      boite.append(nouvelle);
+      const ancienne = couche;
+      couche = nouvelle;
+      if (avant < 0 || !ancienne || calme.matches) { ancienne?.remove(); return; }
+      const t = { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' };
+      ancienne.animate({ opacity: [1, 0], filter: ['blur(0)', 'blur(6px)'], transform: ['none', `translateY(${-10 * sens}px)`] }, t)
+        .finished.then(() => ancienne.remove());
+      nouvelle.animate({ opacity: [0, 1], filter: ['blur(6px)', 'blur(0)'], transform: [`translateY(${10 * sens}px)`, 'none'] }, { ...t, delay: 60 });
+    };
+    let attente = false;
+    const mesurer = () => {
+      attente = false;
+      const milieu = innerHeight / 2;
+      montrer(docs.findIndex(d => { const r = d.getBoundingClientRect(); return r.top <= milieu && r.bottom > milieu; }));
+    };
+    addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(mesurer); } }, { passive: true });
+    addEventListener('resize', mesurer);
+    mesurer();
+  }
+}

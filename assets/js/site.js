@@ -42,6 +42,19 @@
   });
 }
 
+// Écran tactile : un premier toucher sur une fenêtre la floute et montre le projet, un second l'ouvre
+{
+  const tactile = matchMedia('(hover: none)');
+  const fenetres = [...document.querySelectorAll('.fenetre')];
+  fenetres.forEach(f => f.addEventListener('click', e => {
+    if (!tactile.matches || f.classList.contains('revele')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    fenetres.forEach(x => x.classList.toggle('revele', x === f));
+  }, true));
+  document.addEventListener('click', e => { if (!e.target.closest('.fenetre')) fenetres.forEach(x => x.classList.remove('revele')); });
+  addEventListener('pageshow', () => fenetres.forEach(x => x.classList.remove('revele')));
+}
+
 // Ouverture d'un projet depuis l'accueil, en deux temps :
 // 1. l'image se dérogne sur place (le cadre s'élargit jusqu'à montrer l'image entière) ;
 // 2. la page projet s'ouvre et l'image glisse au centre (transition entre les pages, définie en CSS).
@@ -69,7 +82,7 @@
       const b = img.getBoundingClientRect();
       ir = { left: b.left, top: b.top, width: b.width, height: b.height };
     } else {
-      const [cx = 'center', cy = 'center'] = (a.dataset.cadrage || 'center').split(/\s+/);
+      const [cx = 'center', cy = 'center'] = (getComputedStyle(img).objectPosition || a.dataset.cadrage || 'center').split(/\s+/);
       const px = pos(cx), py = pos(cy);
       const k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
       const W0 = img.naturalWidth * k, H0 = img.naturalHeight * k;

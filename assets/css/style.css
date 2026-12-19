@@ -342,7 +342,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran-doc .imgs img, .ecran-doc .video img { max-height: calc((100cqh - (var(--n, 1) - 1) * 12px) / var(--n, 1)); }
 }
 @media (max-width: 700px) {
-  .ecran-doc figcaption { height: 4.6em; }
+  .ecran-doc figcaption { height: 4.6em; font-size: 13px; }
   .legende-fixe { --h-leg: 4.6em; font-size: 13px; }
 }
 

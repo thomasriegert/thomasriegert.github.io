@@ -1,4 +1,6 @@
 ---
+# Mis de côté pour le moment : passer à true pour le remettre en ligne
+published: false
 title: Learning center
 categorie: principal
 ordre: 1

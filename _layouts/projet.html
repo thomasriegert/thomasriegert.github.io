@@ -15,10 +15,9 @@ layout: default
   {% comment %} Écran 1 : titre, sous-titre et image principale, rien d'autre {% endcomment %}
   <section class="ecran ecran-titre">
     <div class="p-tete apparait">
-      <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets{% if page.sous_titre_en %} / <span lang="en">All projects</span>{% endif %}</a>
+      <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets{% if page.bilingue %} / <span lang="en">All projects</span>{% endif %}</a>
       <h1>{{ page.title }}</h1>
-      <p class="chapeau">{{ page.sous_titre }}{% if page.labo %}, {{ page.labo }}{% endif %}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
-      {% if page.sous_titre_en %}<p class="chapeau chapeau-en" lang="en">{{ page.sous_titre_en }}{% if page.labo_en %}, {{ page.labo_en }}{% endif %}, {{ page.annee }}</p>{% endif %}
+      <p class="chapeau">{{ page.sous_titre }}{% if page.labo %} – {{ page.labo }}{% endif %}, {% if page.saison %}{{ page.saison }} {% endif %}{{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
     {% if page.couverture %}
     {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}
@@ -76,7 +75,7 @@ layout: default
   {% endfor %}
 
   <nav class="suite">
-    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.sous_titre_en %} / <span lang="en">Previous</span>{% endif %}</span><b>{{ prec.title }}</b></a>
-    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.sous_titre_en %} / <span lang="en">Next</span>{% endif %} →</span><b>{{ suiv.title }}</b></a>
+    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.bilingue %} / <span lang="en">Previous</span>{% endif %}</span><b>{{ prec.title }}</b></a>
+    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.bilingue %} / <span lang="en">Next</span>{% endif %} →</span><b>{{ suiv.title }}</b></a>
   </nav>
 </main>

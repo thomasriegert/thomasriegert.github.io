@@ -5,6 +5,8 @@ ordre: 0
 annee: '2026'
 sous_titre: Concours cantonal
 sous_titre_en: Cantonal competition
+labo: Laboratoire LDM EPFL
+labo_en: LDM Laboratory EPFL
 lieu: Saxon, Valais, Suisse
 fenetre: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
 cadrage: left center

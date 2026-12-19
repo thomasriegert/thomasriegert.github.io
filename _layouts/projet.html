@@ -17,7 +17,8 @@ layout: default
     <div class="p-tete apparait">
       <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets{% if page.sous_titre_en %} / <span lang="en">All projects</span>{% endif %}</a>
       <h1>{{ page.title }}</h1>
-      <p class="chapeau">{{ page.sous_titre }}{% if page.sous_titre_en %} / <span lang="en">{{ page.sous_titre_en }}</span>{% endif %}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+      <p class="chapeau">{{ page.sous_titre }}{% if page.labo %}, {{ page.labo }}{% endif %}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+      {% if page.sous_titre_en %}<p class="chapeau chapeau-en" lang="en">{{ page.sous_titre_en }}{% if page.labo_en %}, {{ page.labo_en }}{% endif %}, {{ page.annee }}</p>{% endif %}
     </div>
     {% if page.couverture %}
     {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}

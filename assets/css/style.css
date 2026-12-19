@@ -364,11 +364,12 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .ecran-doc picture { display: contents; }
 .ecran-doc picture source { display: none; }
 
-/* Mode téléphone : l'écran de texte est plus haut que l'écran. Un aimant plus doux laisse le lire
-   jusqu'au bout (anglais compris) sans sauter au document suivant ; les documents se calent toujours. */
+/* Mode téléphone : l'aimant reste aussi ferme qu'avant pour tous les écrans. L'écran de texte, plus haut
+   que l'écran, s'aimante seulement paragraphe par paragraphe (fiche, puis chaque paragraphe, en français
+   puis en anglais) : on peut le lire jusqu'au bout sans sauter au document suivant. */
 @media (orientation: portrait) {
-  html.defile { scroll-snap-type: y proximity; }
   .ecran-texte { scroll-snap-align: none; }
+  .ecran-texte .p-corps > dl, .ecran-texte .p-texte > * { scroll-snap-align: start; scroll-margin-top: 18px; }
 }
 
 /* Liens vers les ateliers et laboratoires : discrets, soulignés finement */

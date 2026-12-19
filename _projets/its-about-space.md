@@ -19,6 +19,11 @@ fiche:
   valeur: Autocad, Rhino, Grasshopper, maquette
 figures:
 - images:
+  - /assets/img/ias_model.webp
+  legende: Vue aérienne
+  etroit: true
+  outils: Maquette, 1,25 × 1,25 m
+- images:
   - /assets/img/ias_diagram.webp
   legende: Schéma des données entrées pour la génération de formes
   outils: Autocad, Rhino, Grasshopper
@@ -38,11 +43,13 @@ figures:
   - /assets/img/ias_view4.webp
   legende: Vues
   outils: Maquette
-fenetre: /assets/img/fenetres/its-about-space.webp
-couverture: /assets/img/ias_model.webp
-legende_couverture: Vue aérienne · Maquette, 1,25 × 1,25 m
-couverture_largeur: 1623
-couverture_hauteur: 2112
+fenetre: /assets/img/its-about-space/image-principale.webp
+couverture: /assets/img/its-about-space/image-principale.webp
+couverture_largeur: 1078
+couverture_hauteur: 1350
+cadrage: left center
+couverture_pleine: true
+cadrage_couverture: center 35%
 ---
 
 La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif clair : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.

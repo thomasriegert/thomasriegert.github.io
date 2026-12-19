@@ -310,7 +310,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 /* Écrans de documents, comme des tableaux accrochés : la légende est toujours à la même place,
    en bas de l'écran, et le document est centré dans tout l'espace au-dessus. */
 @media all {
-  .ecran-doc { height: calc(100svh - var(--haut-entete)); min-height: 420px; justify-content: stretch; padding: 4svh 0 3.5svh; }
+  .ecran-doc { height: calc(100svh - var(--haut-entete)); min-height: 420px; justify-content: stretch; padding: 4svh 0 var(--bas-leg, 3.5svh); }
   .ecran-doc .fig { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .ecran-doc .imgs { flex: 1; min-height: 0; width: 100%; margin-inline: 0; container-type: size; grid-template-rows: minmax(0, 1fr); align-items: center; align-content: center; }
   .ecran-doc .imgs img, .ecran-doc .video img { max-height: 100cqh; }
@@ -325,7 +325,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
     /* placée depuis le haut, sur la petite hauteur d'écran (barres du navigateur déployées) :
        elle ne bouge pas quand la barre de Safari se replie */
     --h-leg: 3.4em;
-    position: fixed; left: 0; right: 0; top: calc(100svh - 3.5svh - var(--h-leg)); z-index: 20; height: var(--h-leg);
+    position: fixed; left: 0; right: 0; top: calc(100svh - var(--bas-leg, 3.5svh) - var(--h-leg)); z-index: 20; height: var(--h-leg);
     font: 14px/1.45 var(--sans); text-align: center; pointer-events: none;
     opacity: 0; transition: opacity .45s ease;
   }
@@ -342,7 +342,10 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran-doc .imgs img, .ecran-doc .video img { max-height: calc((100cqh - (var(--n, 1) - 1) * 12px) / var(--n, 1)); }
 }
 @media (max-width: 700px) {
-  .ecran-doc figcaption { height: 4.6em; font-size: 13px; }
+  .ecran-doc figcaption { height: 4.6em; font-size: 13px; margin-top: 10px; }
+  /* sur téléphone, la légende descend près du bas de l'écran et laisse plus de place aux documents */
+  :root { --bas-leg: 1.2svh; }
+  .ecran-doc { padding-top: 2.5svh; }
   .legende-fixe { --h-leg: 4.6em; font-size: 13px; }
 }
 

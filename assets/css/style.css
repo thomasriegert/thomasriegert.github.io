@@ -257,7 +257,8 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .fenetre.zoom, .couverture.zone { container-type: size; position: relative; overflow: hidden; }
 .couverture.zone { display: block; }
 .fenetre img.zone-img, .couverture.zone img.zone-img {
-  --W: max(calc(100cqw / var(--rw)), calc(100cqh * var(--ratio) / var(--rh)));
+  /* on montre tout l'extrait si possible (en élargissant autour de lui), sans jamais laisser de vide */
+  --W: max(min(calc(100cqw / var(--rw)), calc(100cqh * var(--ratio) / var(--rh))), 100cqw, calc(100cqh * var(--ratio)));
   position: absolute; max-width: none; max-height: none; object-fit: fill;
   width: var(--W); height: calc(var(--W) / var(--ratio));
   left: clamp(calc(100cqw - var(--W)), calc(50cqw - var(--cx) * var(--W)), 0px);

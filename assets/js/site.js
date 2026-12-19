@@ -175,7 +175,7 @@ addEventListener('pageshow', e => {
       el.className = 'legende-couche';
       textes.forEach((t, n) => {
         const l = document.createElement('div');
-        l.className = n ? 'ligne logiciels' : 'ligne';
+        l.className = n ? 'pal-ligne logiciels' : 'pal-ligne';
         for (const ch of t) {
           const c = document.createElement('span');
           c.className = 'pal';
@@ -209,7 +209,7 @@ addEventListener('pageshow', e => {
       setTimeout(() => ancienne.remove(), 420);
 
       // puis chaque palette de la nouvelle tourne deux ou trois fois avant de s'arrêter sur la bonne lettre
-      [...nouvelle.querySelectorAll('.ligne')].forEach((l, n) => {
+      [...nouvelle.querySelectorAll('.pal-ligne')].forEach((l, n) => {
         [...l.children].forEach((c, i) => {
           const fin = c.textContent;
           c.style.width = c.getBoundingClientRect().width + 'px';   // la palette garde la largeur de sa lettre

@@ -36,6 +36,12 @@ fiche:
   valeur_en: Primary school with 22 classrooms, double multi-purpose sports hall, playground and covered yard
 figures:
 - images:
+  - /assets/img/ecole-de-la-clairiere/00-axonometrie-eclatee.webp
+  legende: Axonométrie éclatée
+  legende_en: Exploded axonometry
+  logiciels: Dessin à la main
+  etroit: true
+- images:
   - /assets/img/ecole-de-la-clairiere/01-plan-masse.webp
   legende: Plan masse
   legende_en: Site plan

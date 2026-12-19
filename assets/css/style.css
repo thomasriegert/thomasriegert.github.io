@@ -213,7 +213,7 @@ html.defile { scroll-snap-type: y mandatory; scroll-padding-top: var(--haut-ente
 @view-transition { navigation: auto; }
 .entete { view-transition-name: entete; }
 ::view-transition-group(*) { animation-duration: .8s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-html.vt-aller::view-transition-old(root) { animation: vt-sortie .35s ease both; }
+html.vt-aller::view-transition-old(root) { animation: none; opacity: 0; }
 html.vt-aller::view-transition-new(root) { animation: none; }
 @keyframes vt-sortie { to { opacity: 0; } }
 .vt-depart .fenetre img { filter: none !important; transform: none !important; transition: none !important; }
@@ -225,7 +225,3 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .ouvre i { position: absolute; inset: 0; background: #fff; }
 .ouverture .fenetre { opacity: 0; transition: opacity .35s ease; }
 .ouverture .fenetre img, .ouverture .fenetre::after, .ouverture .fenetre .info { transition: none; }
-
-/* Recadrage pendant le glissement : l'image entière se resserre dans le cadre final, puis l'image nette prend le relais */
-@keyframes vt-cadre-sortie { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes vt-cadre-entree { 0%, 65% { opacity: 0; } 100% { opacity: 1; } }

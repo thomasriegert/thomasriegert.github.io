@@ -63,7 +63,7 @@
 
     clone = document.createElement('div');
     clone.className = 'ouvre';
-    clone.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;view-transition-name:${a.dataset.vt}`;
+    clone.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
     const im = new Image();
     im.src = img.currentSrc || img.src; im.alt = '';
     im.style.cssText = `width:${W0}px;height:${H0}px;left:${-(W0 - r.width) * px}px;top:${-(H0 - r.height) * py}px`;
@@ -80,6 +80,7 @@
     ];
     await anims[0].finished;
     await new Promise(res => setTimeout(res, 150));
+    try { sessionStorage.setItem('ouverture', JSON.stringify({ url: new URL(a.href).pathname, x, y, w: W, h: H })); } catch (e) {}
     location.href = a.href;
   }));
 

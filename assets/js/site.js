@@ -159,6 +159,7 @@ addEventListener('pageshow', e => {
     boite.setAttribute('aria-hidden', 'true');
     document.body.append(boite);
     html.classList.add('legendes-fixes');
+    const suite = document.querySelector('.suite');
     const textes = docs.map(d => d.querySelector('figcaption')?.innerHTML || '');
     let actuel = -1, couche = null;
     const calme = matchMedia('(prefers-reduced-motion: reduce)');
@@ -185,7 +186,10 @@ addEventListener('pageshow', e => {
     const mesurer = () => {
       attente = false;
       const milieu = innerHeight / 2;
-      montrer(docs.findIndex(d => { const r = d.getBoundingClientRect(); return r.top <= milieu && r.bottom > milieu; }));
+      let k = docs.findIndex(d => { const r = d.getBoundingClientRect(); return r.top <= milieu && r.bottom > milieu; });
+      // la navigation de fin de page arrive sous la légende : on l'efface
+      if (suite && suite.getBoundingClientRect().top < boite.getBoundingClientRect().bottom) k = -1;
+      montrer(k);
     };
     addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(mesurer); } }, { passive: true });
     addEventListener('resize', mesurer);

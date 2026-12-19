@@ -113,3 +113,12 @@ addEventListener('pageshow', () => document.documentElement.classList.remove('vt
   addEventListener('resize', hauteur);
   document.fonts?.ready.then(hauteur);
 }
+
+// Retour par le bouton « précédent » (page restaurée par le navigateur) : on rejoue le dévoilement
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  const html = document.documentElement;
+  let d = null;
+  try { d = sessionStorage.getItem('depuis-projet'); sessionStorage.removeItem('depuis-projet'); } catch (_) {}
+  if (d && html.dataset.vue === 'accueil') { html.classList.remove('retour-accueil'); void html.offsetWidth; html.classList.add('retour-accueil'); }
+});

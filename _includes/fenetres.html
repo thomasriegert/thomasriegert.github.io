@@ -2,7 +2,7 @@
 {% assign liste = site.projets | where: "categorie", include.categorie | sort: "ordre" %}
 <section class="fenetres" style="--n: {{ liste.size }}">
   {% for p in liste %}
-  <a class="fenetre" href="{{ p.url | relative_url }}?v={{ site.time | date: '%s' }}"{% if p.couverture == p.fenetre %} data-vt="vt-{{ p.slug }}" data-cadrage="{{ p.cadrage | default: 'center' }}"{% endif %}>
+  <a class="fenetre" style="--i: {{ forloop.index0 }}" href="{{ p.url | relative_url }}?v={{ site.time | date: '%s' }}"{% if p.couverture == p.fenetre %} data-vt="vt-{{ p.slug }}" data-cadrage="{{ p.cadrage | default: 'center' }}"{% endif %}>
     <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}"{% if p.cadrage %} style="object-position: {{ p.cadrage }}"{% endif %}>
     <div class="info">
       <span class="annee">{% if p.saison %}{{ p.saison | capitalize }} {% endif %}{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>

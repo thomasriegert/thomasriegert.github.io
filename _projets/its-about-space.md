@@ -4,7 +4,7 @@ categorie: principal
 ordre: 2
 annee: '2025'
 saison: automne
-sous_titre: 2 logements de 8 étudiants chacun
+sous_titre: Exercice théorique, logements étudiants
 labo: Atelier Scheidegger & Keller EPFL
 lieu: Lausanne, Vaud, Suisse
 bilingue: true

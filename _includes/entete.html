@@ -1,5 +1,8 @@
 <header class="entete">
-  <a class="nom" href="{{ '/' | relative_url }}?v={{ site.time | date: '%s' }}"><b>Thomas Riegert</b><span>Architecture · ENSAS / EPFL</span></a>
+  <div class="nom">
+    <a class="nom-lien" href="{{ '/' | relative_url }}?v={{ site.time | date: '%s' }}"><b>Thomas Riegert</b></a>
+    <span>Architecture · <a href="https://www.strasbourg.archi.fr" target="_blank" rel="noopener">ENSAS</a> / <a href="https://livingarchives.epfl.ch" target="_blank" rel="noopener">EPFL</a></span>
+  </div>
   <nav>
     <a href="{{ '/' | relative_url }}?v={{ site.time | date: '%s' }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Projets</a>
     <a href="{{ '/autres-travaux/' | relative_url }}?v={{ site.time | date: '%s' }}"{% if page.url == '/autres-travaux/' %} aria-current="page"{% endif %}>Autres travaux</a>

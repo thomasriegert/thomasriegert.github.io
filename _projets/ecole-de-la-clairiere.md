@@ -5,12 +5,12 @@ ordre: 0
 annee: '2026'
 sous_titre: Concours de projets, Commune de Saxon
 lieu: Saxon, Valais, Suisse
-fenetre: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
+fenetre: /assets/img/ecole-de-la-clairiere/vue-soleil.webp
 cadrage: left center
-couverture: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
-couverture_largeur: 2000
-couverture_hauteur: 2000
-legende_couverture: Vue en hiver
+couverture: /assets/img/ecole-de-la-clairiere/vue-soleil.webp
+couverture_largeur: 1254
+couverture_hauteur: 1254
+legende_couverture: Vue depuis le jardin, en hiver
 fiche:
 - label: Cadre
   valeur: Concours de projets à un degré, procédure ouverte (SIA 142)

@@ -278,3 +278,14 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .chantier-texte .chantier-titre { font-family: var(--serif, 'Crimson Pro', serif); font-size: clamp(28px, 3vw, 40px); line-height: 1.2; margin-bottom: 18px; }
 .chantier-titre span { color: var(--gris); }
 @media (prefers-reduced-motion: reduce) { .chantier-ruban { animation: none; } }
+
+/* Écrans de documents, comme des tableaux accrochés : la légende est toujours à la même place,
+   en bas de l'écran, et le document est centré dans tout l'espace au-dessus. */
+@media (min-width: 761px) {
+  .ecran-doc { height: calc(100svh - var(--haut-entete)); min-height: 420px; justify-content: stretch; padding: 4svh 0 3.5svh; }
+  .ecran-doc .fig { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .ecran-doc .imgs { flex: 1; min-height: 0; container-type: size; grid-template-rows: minmax(0, 1fr); align-items: center; align-content: center; }
+  .ecran-doc .imgs img, .ecran-doc .video img { max-height: 100cqh; }
+  .ecran-doc .video { max-height: 100cqh; }
+  .ecran-doc figcaption { flex: none; height: 2.9em; margin-top: clamp(14px, 2.5svh, 26px); justify-content: flex-start; align-items: center; }
+}

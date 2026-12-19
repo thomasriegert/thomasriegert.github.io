@@ -18,13 +18,13 @@ fiche:
 - label: Mission
   valeur: Documents techniques de l'APD au DCE, pièces du permis de construire
 - label: Outils
-  valeur: Autocad, Sketchup, Enscape, Photoshop, maquette 1/20e
+  valeur: Autocad, Sketchup, Enscape, Photoshop, maquette
 figures:
 - images:
   - /assets/img/sen_int1.webp
   - /assets/img/sen_int2.webp
   legende: Simulation d'une chambre type
-  outils: Sketchup, Enscape, Photoshop, maquette 1/20e
+  outils: Sketchup, Enscape, Photoshop, maquette
 - images:
   - /assets/img/sen_site.webp
   legende: Plan de situation

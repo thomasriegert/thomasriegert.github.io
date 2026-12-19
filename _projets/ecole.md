@@ -30,7 +30,7 @@ figures:
   outils: Autocad, Photoshop
 - images:
   - /assets/img/ecole_plan.webp
-  legende: Coupe dans la salle de classe et plan rez-de-chaussée, 1/200e
+  legende: Coupe dans la salle de classe et plan rez-de-chaussée
   outils: Autocad, Photoshop
 fenetre: /assets/img/fenetres/ecole.webp
 couverture_largeur: 2200

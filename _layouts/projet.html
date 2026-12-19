@@ -15,9 +15,9 @@ layout: default
   {% comment %} Écran 1 : titre, sous-titre et image principale, rien d'autre {% endcomment %}
   <section class="ecran ecran-titre">
     <div class="p-tete apparait">
-      <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets</a>
+      <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">← Tous les projets{% if page.sous_titre_en %} / <span lang="en">All projects</span>{% endif %}</a>
       <h1>{{ page.title }}</h1>
-      <p class="chapeau">{{ page.sous_titre }}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+      <p class="chapeau">{{ page.sous_titre }}{% if page.sous_titre_en %} / <span lang="en">{{ page.sous_titre_en }}</span>{% endif %}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
     {% if page.couverture %}
     {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}
@@ -31,7 +31,7 @@ layout: default
   <section class="ecran ecran-texte">
     <div class="p-corps">
       <dl>
-        {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
+        {% for f in page.fiche %}<dt>{{ f.label }}{% if f.label_en %} / <span lang="en">{{ f.label_en }}</span>{% endif %}</dt><dd>{{ f.valeur }}{% if f.valeur_en %}<span class="en" lang="en">{{ f.valeur_en }}</span>{% endif %}</dd>{% endfor %}
       </dl>
       <div class="p-texte">{{ blocs[0] }}</div>
     </div>
@@ -51,7 +51,7 @@ layout: default
     <figure class="fig">
       <div class="imgs{% if f.etroit and nb == 1 %} etroit{% endif %}" style="--n: {{ nb }}">
         {% for img in f.images %}
-        <img src="{{ img | relative_url }}" alt="{{ f.legende }}" loading="lazy" data-zoom data-legende="{{ f.legende }}{% if f.outils %} · {{ f.outils }}{% endif %}">
+        <img src="{{ img | relative_url }}" alt="{{ f.legende }}" loading="lazy" data-zoom data-legende="{{ f.legende }}{% if f.legende_en %} / {{ f.legende_en }}{% endif %}{% assign lg = f.logiciels | default: f.outils %}{% if lg %} · {{ lg }}{% endif %}">
         {% endfor %}
         {% for v in f.videos %}
         <a class="video" href="{{ v.url }}" target="_blank" rel="noopener">
@@ -60,13 +60,13 @@ layout: default
         </a>
         {% endfor %}
       </div>
-      <figcaption>{{ f.legende }}{% if f.outils %} <span>{{ f.outils }}</span>{% endif %}</figcaption>
+      <figcaption><b>{{ f.legende }}{% if f.legende_en %} / <span lang="en">{{ f.legende_en }}</span>{% endif %}</b>{% assign lg = f.logiciels | default: f.outils %}{% if lg %}<span class="logiciels">{{ lg }}</span>{% endif %}</figcaption>
     </figure>
   </section>
   {% endfor %}
 
   <nav class="suite">
-    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent</span><b>{{ prec.title }}</b></a>
-    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant →</span><b>{{ suiv.title }}</b></a>
+    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.sous_titre_en %} / <span lang="en">Previous</span>{% endif %}</span><b>{{ prec.title }}</b></a>
+    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.sous_titre_en %} / <span lang="en">Next</span>{% endif %} →</span><b>{{ suiv.title }}</b></a>
   </nav>
 </main>

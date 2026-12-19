@@ -16,7 +16,7 @@ fiche:
 - label: Programme
   valeur: Résidence étudiante, deux colocations de huit étudiants par étage
 - label: Outils
-  valeur: Autocad, Rhino, Grasshopper, maquette 1/20e
+  valeur: Autocad, Rhino, Grasshopper, maquette
 figures:
 - images:
   - /assets/img/ias_diagram.webp
@@ -32,15 +32,15 @@ figures:
   - /assets/img/ias_view1.webp
   - /assets/img/ias_view2.webp
   legende: Vues
-  outils: Maquette 1/20e
+  outils: Maquette
 - images:
   - /assets/img/ias_view3.webp
   - /assets/img/ias_view4.webp
   legende: Vues
-  outils: Maquette 1/20e
+  outils: Maquette
 fenetre: /assets/img/fenetres/its-about-space.webp
 couverture: /assets/img/ias_model.webp
-legende_couverture: Vue aérienne · Maquette 1/20e, 1,25 × 1,25 m (25 × 25 m à l'échelle réelle)
+legende_couverture: Vue aérienne · Maquette, 1,25 × 1,25 m
 couverture_largeur: 1623
 couverture_hauteur: 2112
 ---

@@ -226,3 +226,11 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .ouvre i { position: absolute; inset: 0; background: #fff; }
 .ouverture .fenetre { opacity: 0; transition: opacity .35s ease; }
 .ouverture .fenetre img, .ouverture .fenetre::after, .ouverture .fenetre .info { transition: none; }
+
+/* Traductions anglaises : les textes en gris sous le français ; les titres en noir après « / » */
+.p-texte p.en { color: var(--gris); margin-top: -.4em; }
+dd .en { display: block; color: var(--gris); }
+.fig figcaption { flex-direction: column; gap: 2px; }
+.fig figcaption b { font-weight: 400; color: var(--encre); }
+.fig figcaption .logiciels { color: var(--gris); }
+.suite span span, .retour span { display: inline; font: inherit; color: inherit; }

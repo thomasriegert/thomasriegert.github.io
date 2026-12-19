@@ -83,9 +83,9 @@ zone_couverture:
 - 0.973
 zone_carre:
 - 0.27
-- 0.16
+- 0.0
 - 0.82
-- 0.71
+- 0.55
 ---
 
 La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.

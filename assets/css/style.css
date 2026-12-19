@@ -373,8 +373,11 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 @media (orientation: portrait) {
   .ecran-texte { scroll-snap-align: none; }
   .ecran-texte .p-corps > dl, .ecran-texte .p-texte > * { scroll-snap-align: start; scroll-margin-top: 18px; }
+  .fin-texte { height: 1px; margin-top: -1px; scroll-snap-align: end; }
 }
 
 /* Liens vers les ateliers et laboratoires : discrets, soulignés finement */
 a.lien-labo { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color .2s ease; }
 a.lien-labo:hover, a.lien-labo:focus-visible { text-decoration-color: currentColor; }
+
+.fin-texte { pointer-events: none; }

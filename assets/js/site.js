@@ -376,3 +376,28 @@ addEventListener('pageshow', e => {
     mesurer();
   }
 }
+
+// Mode téléphone, écran de texte : l'aimant s'arrête paragraphe par paragraphe, mais jamais sur un
+// paragraphe qui laisserait voir le document suivant en dessous ; la fin du texte se cale en bas de l'écran.
+{
+  const portrait = matchMedia('(orientation: portrait)');
+  const textes = [...document.querySelectorAll('.ecran-texte')];
+  if (textes.length) {
+    textes.forEach(t => { const f = document.createElement('div'); f.className = 'fin-texte'; f.setAttribute('aria-hidden', 'true'); t.append(f); });
+    const regler = () => textes.forEach(t => {
+      const points = [...t.querySelectorAll('.p-corps > dl, .p-texte > *')];
+      if (!portrait.matches) { points.forEach(p => p.style.scrollSnapAlign = ''); return; }
+      const entete = document.querySelector('.entete')?.offsetHeight || 0;
+      const vue = (window.visualViewport?.height || innerHeight) - entete;
+      const fin = t.getBoundingClientRect().bottom + scrollY;
+      points.forEach(p => {
+        const haut = p.getBoundingClientRect().top + scrollY - 18;
+        p.style.scrollSnapAlign = haut + vue > fin ? 'none' : '';
+      });
+    });
+    addEventListener('resize', regler);
+    addEventListener('load', regler);
+    document.fonts?.ready.then(regler);
+    regler();
+  }
+}

@@ -366,3 +366,10 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 }
 .ecran-doc picture { display: contents; }
 .ecran-doc picture source { display: none; }
+
+/* Mode téléphone : l'écran de texte est plus haut que l'écran. Un aimant plus doux laisse le lire
+   jusqu'au bout (anglais compris) sans sauter au document suivant ; les documents se calent toujours. */
+@media (orientation: portrait) {
+  html.defile { scroll-snap-type: y proximity; }
+  .ecran-texte { scroll-snap-align: none; }
+}

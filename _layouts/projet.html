@@ -17,7 +17,7 @@ layout: default
     <div class="p-tete apparait">
       <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}?v={{ site.time | date: '%s' }}">← Tous les projets{% if page.bilingue %} / <span lang="en">All projects</span>{% endif %}</a>
       <h1>{{ page.title }}</h1>
-      <p class="chapeau">{{ page.sous_titre }}{% if page.labo %} – {{ page.labo }}{% endif %}, {% if page.saison %}{{ page.saison }} {% endif %}{{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
+      <p class="chapeau">{{ page.sous_titre }}{% if page.labo %} – {% if page.labo_url %}<a class="lien-labo" href="{{ page.labo_url }}" target="_blank" rel="noopener">{{ page.labo }}</a>{% else %}{{ page.labo }}{% endif %}{% endif %}, {% if page.saison %}{{ page.saison }} {% endif %}{{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
     {% if page.chantier %}
     <div class="chantier" role="status">
@@ -44,14 +44,14 @@ layout: default
   <section class="ecran ecran-texte{% if langues.size > 1 %} bilingue{% endif %}">
     <div class="p-corps">
       <dl>
-        {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{{ f.valeur }}</dd>{% endfor %}
+        {% for f in page.fiche %}<dt>{{ f.label }}</dt><dd>{% if f.lien %}<a class="lien-labo" href="{{ f.lien }}" target="_blank" rel="noopener">{{ f.valeur }}</a>{% else %}{{ f.valeur }}{% endif %}</dd>{% endfor %}
       </dl>
       <div class="p-texte">{{ langues[0] }}</div>
     </div>
     {% if langues.size > 1 %}
     <div class="p-corps en" lang="en">
       <dl>
-        {% for f in page.fiche %}<dt>{{ f.label_en | default: f.label }}</dt><dd>{{ f.valeur_en | default: f.valeur }}</dd>{% endfor %}
+        {% for f in page.fiche %}<dt>{{ f.label_en | default: f.label }}</dt><dd>{% if f.lien %}<a class="lien-labo" href="{{ f.lien }}" target="_blank" rel="noopener">{{ f.valeur_en | default: f.valeur }}</a>{% else %}{{ f.valeur_en | default: f.valeur }}{% endif %}</dd>{% endfor %}
       </dl>
       <div class="p-texte">{{ langues[1] }}</div>
     </div>

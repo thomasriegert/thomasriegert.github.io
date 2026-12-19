@@ -5,7 +5,7 @@ ordre: 2
 annee: '2025'
 saison: automne
 sous_titre: Exercice théorique, logements étudiants
-labo: Atelier Scheidegger & Keller EPFL
+labo: Atelier Scheidegger & Keller, EPFL
 lieu: Lausanne, Vaud, Suisse
 bilingue: true
 fiche:
@@ -15,8 +15,9 @@ fiche:
   valeur_en: Theoretical exercise, EPFL
 - label: Studio / Laboratoire / Atelier
   label_en: Studio / Laboratory
-  valeur: Atelier Scheidegger & Keller EPFL
+  valeur: Atelier Scheidegger & Keller, EPFL
   valeur_en: Scheidegger & Keller studio, EPFL
+  lien: https://www.scheideggerkeller.ch
 - label: Collaborateurs
   label_en: Collaborators
   valeur: Matteo Schurmann
@@ -94,6 +95,7 @@ zone_carre:
 nature: Logements estudiantins
 atelier: Atelier Scheidegger & Keller
 ecole: EPFL
+labo_url: https://www.scheideggerkeller.ch
 ---
 
 La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.

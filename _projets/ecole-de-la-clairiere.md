@@ -4,7 +4,7 @@ categorie: principal
 ordre: 0
 annee: '2026'
 sous_titre: Concours cantonal
-labo: Laboratoire LDM EPFL
+labo: Laboratoire LDM, EPFL
 saison: automne
 bilingue: true
 lieu: Saxon, Valais, Suisse
@@ -22,8 +22,9 @@ fiche:
   valeur_en: Single-stage project competition, open procedure (SIA 142)
 - label: Studio / Laboratoire / Atelier
   label_en: Studio / Laboratory
-  valeur: Laboratoire LDM EPFL
+  valeur: Laboratoire LDM, EPFL
   valeur_en: LDM laboratory, EPFL
+  lien: https://www.epfl.ch/labs/ldm/
 - label: Collaborateurs
   label_en: Collaborators
   valeur: Raphaël Hadorn
@@ -91,6 +92,7 @@ zone_carre:
 nature: Ensemble scolaire
 atelier: Laboratoire LDM
 ecole: EPFL
+labo_url: https://www.epfl.ch/labs/ldm/
 ---
 
 « L'école a commencé avec un homme sous un arbre », écrivait Louis Kahn. Le projet puise dans le mouvement hygiéniste du début du XXe siècle : les sanatoriums faisaient de l'air, de la lumière et du soleil des instruments de soin, puis les écoles de plein air de Suresnes et d'Amsterdam ont porté ces principes dans l'enseignement. Aujourd'hui, l'école du dehors renoue avec cette idée : apprendre au contact direct de la nature.

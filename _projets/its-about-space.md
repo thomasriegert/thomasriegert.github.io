@@ -47,9 +47,9 @@ fenetre: /assets/img/its-about-space/maquette-principale.webp
 couverture: /assets/img/its-about-space/maquette-principale.webp
 couverture_largeur: 1078
 couverture_hauteur: 1350
-cadrage: left center
+cadrage: 45% center
 couverture_pleine: true
-cadrage_couverture: center 50%
+cadrage_couverture: center 30%
 ---
 
 La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif clair : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.

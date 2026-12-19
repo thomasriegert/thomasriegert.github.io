@@ -30,7 +30,6 @@ fiche:
   valeur: Saxon, Valais, Suisse
   valeur_en: Saxon, Valais, Switzerland
 - label: Programme
-  label_en: Programme
   valeur: Centre scolaire de 22 classes pour le cycle 2 primaire, salle de sport double et polyvalente, cour et préau
   valeur_en: Primary school with 22 classrooms, double multi-purpose sports hall, playground and covered yard
 figures:

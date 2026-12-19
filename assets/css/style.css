@@ -231,6 +231,6 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 .p-texte p.en { color: var(--gris); margin-top: -.4em; }
 dd .en { display: block; color: var(--gris); }
 .fig figcaption { flex-direction: column; gap: 2px; }
-.fig figcaption b { font-weight: 400; color: var(--encre); }
+.fig figcaption b, .fig figcaption b span { font-weight: 400; color: var(--encre); }
 .fig figcaption .logiciels { color: var(--gris); }
 .suite span span, .retour span { display: inline; font: inherit; color: inherit; }

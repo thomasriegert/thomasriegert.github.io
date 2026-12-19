@@ -21,7 +21,7 @@ layout: default
     </div>
     {% if page.couverture %}
     {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}
-    <figure class="couverture{% if ratio >= 1.2 %} pleine{% endif %}">
+    <figure class="couverture{% if ratio >= 1.3 and ratio <= 2.0 %} pleine{% endif %}">
       <img id="hero" src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}" width="{{ page.couverture_largeur }}" height="{{ page.couverture_hauteur }}" style="--ratio: {{ page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur }};{% if page.couverture == page.fenetre %} view-transition-name: vt-{{ page.slug }};{% endif %}" fetchpriority="high" data-zoom data-legende="{{ page.legende_couverture }}">
     </figure>
     {% endif %}

@@ -183,7 +183,7 @@ addEventListener('pageshow', e => {
       const c = d.querySelector('figcaption');
       const titre = c?.querySelector('b')?.textContent.trim() || '', logiciel = c?.querySelector('.logiciels')?.textContent.trim() || '';
       // sur un écran étroit, le titre français et sa traduction passent sur deux lignes
-      return etroit.matches && titre.includes(' / ') ? [...titre.split(' / ').map((t, i) => i ? '/ ' + t : t), logiciel] : [titre, logiciel];
+      return etroit.matches && titre.includes(' / ') ? [...titre.split(' / '), logiciel] : [titre, logiciel];
     });
     const signes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzéèàç0123456789/';
     const hasard = () => signes[Math.floor(Math.random() * signes.length)];

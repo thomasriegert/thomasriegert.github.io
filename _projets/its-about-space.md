@@ -30,30 +30,33 @@ fiche:
   valeur_en: 2 shared flats of 8 students each, 25 m² / person
 figures:
 - images:
-  - /assets/img/ias_model.webp
-  legende: Vue aérienne
-  etroit: true
-  outils: Maquette, 1,25 × 1,25 m
+  - /assets/img/its-about-space/01-diagrammes.webp
+  legende: Diagrammes
+  legende_en: Diagrams
 - images:
-  - /assets/img/ias_diagram.webp
-  legende: Schéma des données entrées pour la génération de formes
-  outils: Autocad, Rhino, Grasshopper
-  etroit: true
-- images:
-  - /assets/img/ias_plan.webp
-  legende: Plan d'un étage courant
-  outils: Autocad
+  - /assets/img/its-about-space/02-plan-masse.webp
+  legende: Plan masse
+  legende_en: Site plan
   etroit: true
 - images:
-  - /assets/img/ias_view1.webp
-  - /assets/img/ias_view2.webp
-  legende: Vues
-  outils: Maquette
+  - /assets/img/its-about-space/03-plan-etage.webp
+  legende: Plan d'étage
+  legende_en: Floor plan
+  etroit: true
 - images:
-  - /assets/img/ias_view3.webp
-  - /assets/img/ias_view4.webp
-  legende: Vues
-  outils: Maquette
+  - /assets/img/its-about-space/04-coupe-elevations.webp
+  legende: Coupe et élévations
+  legende_en: Section and elevations
+- images:
+  - /assets/img/its-about-space/05-maquette-vue-dessus.webp
+  legende: Maquette, vue de dessus
+  legende_en: Model, top view
+- images:
+  - /assets/img/its-about-space/06-maquette-chambre.webp
+  - /assets/img/its-about-space/07-maquette-sejour.webp
+  - /assets/img/its-about-space/08-maquette-interieur.webp
+  legende: Vues de la maquette
+  legende_en: Model views
 fenetre: /assets/img/its-about-space/maquette-principale.webp
 couverture: /assets/img/its-about-space/maquette-principale.webp
 couverture_largeur: 1500

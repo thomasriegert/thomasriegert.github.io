@@ -168,7 +168,7 @@ addEventListener('pageshow', e => {
 {
   const docs = [...document.querySelectorAll('.ecran-doc')];
   const large = matchMedia('(min-width: 761px)');
-  if (docs.length && large.matches) {
+  if (docs.length) {
     const html = document.documentElement;
     const calme = matchMedia('(prefers-reduced-motion: reduce)');
     const boite = document.createElement('div');

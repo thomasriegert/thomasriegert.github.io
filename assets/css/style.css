@@ -309,7 +309,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 
 /* Écrans de documents, comme des tableaux accrochés : la légende est toujours à la même place,
    en bas de l'écran, et le document est centré dans tout l'espace au-dessus. */
-@media (min-width: 761px) {
+@media all {
   .ecran-doc { height: calc(100svh - var(--haut-entete)); min-height: 420px; justify-content: stretch; padding: 4svh 0 3.5svh; }
   .ecran-doc .fig { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .ecran-doc .imgs { flex: 1; min-height: 0; width: 100%; margin-inline: 0; container-type: size; grid-template-rows: minmax(0, 1fr); align-items: center; align-content: center; }
@@ -319,7 +319,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 }
 
 /* Légende unique, fixée en bas de l'écran (voir site.js) */
-@media (min-width: 761px) {
+@media all {
   .legendes-fixes .ecran-doc figcaption { visibility: hidden; }
   .legende-fixe {
     position: fixed; left: 0; right: 0; bottom: 3.5svh; z-index: 20; height: 3.4em;
@@ -331,4 +331,10 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .legende-couche .pal-ligne { display: flex; justify-content: center; perspective: 300px; white-space: pre; }
   .legende-couche .logiciels { color: var(--gris); }
   .legende-couche .pal { display: inline-block; text-align: center; backface-visibility: hidden; transform-origin: 50% 55%; }
+}
+
+/* Mode téléphone : les documents d'un même écran s'empilent au lieu d'être côte à côte */
+@media (max-width: 760px), (orientation: portrait) {
+  .ecran-doc .imgs { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n, 1), minmax(0, 1fr)); gap: 12px; }
+  .ecran-doc .imgs img, .ecran-doc .video img { max-height: calc((100cqh - (var(--n, 1) - 1) * 12px) / var(--n, 1)); }
 }

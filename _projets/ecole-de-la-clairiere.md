@@ -14,7 +14,7 @@ couverture: /assets/img/ecole-de-la-clairiere/vue-hiver.webp
 couverture_largeur: 2000
 couverture_hauteur: 2000
 couverture_pleine: true
-cadrage_couverture: center 30%
+cadrage_couverture: center 34%
 fiche:
 - label: Cadre
   label_en: Context

@@ -96,9 +96,16 @@ addEventListener('pageshow', () => document.documentElement.classList.remove('vt
 {
   const ecrans = document.querySelectorAll('.ecran:not(.ecran-titre)');
   if (ecrans.length && 'IntersectionObserver' in window) {
+    // À chaque passage, dans les deux sens : le contenu arrive du côté d'où vient l'écran,
+    // et se remet en attente une fois l'écran sorti de la vue.
     const vu = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('vu'); vu.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -25% 0px' });
+      const s = e.target;
+      if (e.intersectionRatio >= .3) s.classList.add('vu');
+      else if (e.intersectionRatio === 0) {
+        s.classList.remove('vu');
+        s.dataset.sens = e.boundingClientRect.top < 0 ? 'haut' : 'bas';
+      }
+    }), { threshold: [0, .3], rootMargin: `-${document.querySelector('.entete').offsetHeight + 1}px 0px -1px 0px` });
     ecrans.forEach(s => vu.observe(s));
   } else ecrans.forEach(s => s.classList.add('vu'));
   const entete = document.querySelector('.entete');

@@ -89,13 +89,15 @@
       ir = { left: r.left - (W0 - r.width) * px, top: r.top - (H0 - r.height) * py, width: W0, height: H0 };
     }
     // Image entière à la même échelle ; réduite seulement si elle dépasse de l'écran
-    const m = Math.max(innerWidth * .04, 16), maxW = innerWidth - 2 * m, maxH = innerHeight - 2 * m;
+    // l'image entière reste sous l'en-tête
+    const haut = document.querySelector('.entete')?.getBoundingClientRect().bottom || 0;
+    const m = Math.max(innerWidth * .04, 16), maxW = innerWidth - 2 * m, maxH = innerHeight - haut - 2 * m;
     const s = Math.min(1, maxW / ir.width, maxH / ir.height);
     const W = ir.width * s, H = ir.height * s;
     // La partie visible reste en place : l'image se complète autour d'elle, sans sortir de l'écran
     let x = r.left + (ir.left - r.left) * s, y = r.top + (ir.top - r.top) * s;
     x = Math.min(Math.max(x, m), innerWidth - m - W);
-    y = Math.min(Math.max(y, m), innerHeight - m - H);
+    y = Math.min(Math.max(y, haut + m), innerHeight - m - H);
 
     clone = document.createElement('div');
     clone.className = 'ouvre';

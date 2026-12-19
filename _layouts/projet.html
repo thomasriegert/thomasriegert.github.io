@@ -20,7 +20,8 @@ layout: default
       <p class="chapeau">{{ page.sous_titre }}, {{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
     {% if page.couverture %}
-    <figure class="couverture">
+    {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}
+    <figure class="couverture{% if ratio >= 1.2 %} pleine{% endif %}">
       <img id="hero" src="{{ page.couverture | relative_url }}" alt="{{ page.legende_couverture | default: page.title }}" width="{{ page.couverture_largeur }}" height="{{ page.couverture_hauteur }}" style="--ratio: {{ page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur }};{% if page.couverture == page.fenetre %} view-transition-name: vt-{{ page.slug }};{% endif %}" fetchpriority="high" data-zoom data-legende="{{ page.legende_couverture }}">
     </figure>
     {% endif %}

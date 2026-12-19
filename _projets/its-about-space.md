@@ -11,8 +11,8 @@ bilingue: true
 fiche:
 - label: Cadre
   label_en: Context
-  valeur: Exercice théorique, École Polytechnique Fédérale de Lausanne
-  valeur_en: Theoretical exercise, École Polytechnique Fédérale de Lausanne
+  valeur: Exercice théorique, EPFL
+  valeur_en: Theoretical exercise, EPFL
 - label: Studio / Laboratoire / Atelier
   label_en: Studio / Laboratory
   valeur: Atelier Scheidegger & Keller EPFL
@@ -91,6 +91,9 @@ zone_carre:
 - 0.0
 - 0.82
 - 0.55
+nature: Logements estudiantins
+atelier: Atelier Scheidegger & Keller
+ecole: EPFL
 ---
 
 La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.

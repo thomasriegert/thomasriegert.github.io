@@ -62,11 +62,10 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
   display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
   color: #fff; opacity: 0; transition: opacity .4s ease;
 }
-.fenetre .annee, .fenetre .voir, .fenetre .lieu { font: 13px/1.4 var(--sans); }
+.fenetre .annee, .fenetre .voir { font: 13px/1.4 var(--sans); }
 .fenetre h2 { font-size: clamp(20px, 1.6vw, 26px); }
 .fenetre p { margin: 0; font-size: 16px; line-height: 1.3; }
-.fenetre .lieu { opacity: .85; }
-.fenetre .voir { margin-top: 8px; }
+.fenetre .voir { margin-top: 8px; align-self: flex-start; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Survol : l'image se floute vers le blanc et laisse lire le projet */
 .fenetre::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
@@ -83,7 +82,6 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
 .fenetre:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Mode téléphone (écran plus haut que large) : les fenêtres deviennent des carrés empilés, qu'on fait défiler */
-.fenetre .voir-tel { display: none; }
 @media (orientation: portrait) {
   .plein { padding: clamp(28px, 5svh, 48px) var(--marge) 6svh; place-items: start center; }
   .fenetres {
@@ -104,8 +102,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
   .fenetre img { object-position: var(--cadrage-carre, center); }
   .fenetre .info { padding: clamp(16px, 5vw, 24px); }
   .fenetre h2 { font-size: clamp(22px, 6vw, 28px); }
-  .fenetre .voir { display: none; }
-  .fenetre .voir-tel { display: inline-block; margin-top: 10px; font: 14px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+  .fenetre .voir { margin-top: 10px; font-size: 14px; }
 }
 
 /* Mode téléphone : en-tête en cartouche, le nom à gauche, le menu en colonne à droite */

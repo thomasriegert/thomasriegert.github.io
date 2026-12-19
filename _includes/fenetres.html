@@ -8,10 +8,9 @@
     <div class="info">
       <span class="annee">{% if p.saison %}{{ p.saison | capitalize }} {% endif %}{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
       <h2>{{ p.title }}</h2>
-      <p>{{ p.sous_titre }}{% if p.labo %}<br>{{ p.labo }}{% endif %}</p>
-      <p class="lieu">{{ p.lieu }}</p>
-      <span class="voir">Voir le projet →</span>
-      <span class="voir voir-tel">Voir en détail →</span>
+      {% comment %} nature du projet, atelier ou laboratoire, école {% endcomment %}
+      <p>{{ p.nature | default: p.sous_titre }}{% assign at = p.atelier | default: p.labo %}{% if at %}<br>{{ at }}{% endif %}{% if p.ecole %}<br>{{ p.ecole }}{% endif %}</p>
+      <span class="voir">Voir en détail</span>
     </div>
   </a>
   {% endfor %}

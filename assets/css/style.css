@@ -298,9 +298,9 @@ html.vt-aller::view-transition-new(root) { animation: none; }
     font: 14px/1.45 var(--sans); text-align: center; pointer-events: none;
     opacity: 0; transition: opacity .45s ease;
   }
-  .legende-fixe::before { content: ""; position: absolute; inset: -14px 0 -3.5svh; background: linear-gradient(rgba(255,255,255,0), var(--fond) 22px); z-index: -1; }
   .legende-fixe.visible { opacity: 1; }
-  .legende-couche { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .legende-couche b, .legende-couche b span { font-weight: 400; color: var(--encre); }
+  .legende-couche { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--encre); }
+  .legende-couche .ligne { display: flex; justify-content: center; perspective: 300px; white-space: pre; }
   .legende-couche .logiciels { color: var(--gris); }
+  .legende-couche .pal { display: inline-block; text-align: center; backface-visibility: hidden; transform-origin: 50% 55%; }
 }

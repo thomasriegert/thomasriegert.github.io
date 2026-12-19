@@ -148,47 +148,97 @@ addEventListener('pageshow', e => {
 });
 
 // Légende unique des documents (grand écran) : elle reste en place en bas de l'écran pendant que
-// les documents glissent derrière, et se transforme en la légende du document suivant.
+// les documents glissent derrière, et ses lettres tournent comme les palettes d'un tableau d'affichage
+// pour devenir la légende du document suivant. Au dernier document, elle repart avec lui.
 {
   const docs = [...document.querySelectorAll('.ecran-doc')];
   const large = matchMedia('(min-width: 761px)');
   if (docs.length && large.matches) {
     const html = document.documentElement;
+    const calme = matchMedia('(prefers-reduced-motion: reduce)');
     const boite = document.createElement('div');
     boite.className = 'legende-fixe';
     boite.setAttribute('aria-hidden', 'true');
     document.body.append(boite);
     html.classList.add('legendes-fixes');
-    const suite = document.querySelector('.suite');
-    const textes = docs.map(d => d.querySelector('figcaption')?.innerHTML || '');
-    let actuel = -1, couche = null;
-    const calme = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Pour chaque document : la ligne du titre (français / anglais) et celle du logiciel
+    const lignes = docs.map(d => {
+      const c = d.querySelector('figcaption');
+      return [c?.querySelector('b')?.textContent.trim() || '', c?.querySelector('.logiciels')?.textContent.trim() || ''];
+    });
+    const signes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzéèàç0123456789/';
+    const hasard = () => signes[Math.floor(Math.random() * signes.length)];
+
+    const couche = textes => {
+      const el = document.createElement('div');
+      el.className = 'legende-couche';
+      textes.forEach((t, n) => {
+        const l = document.createElement('div');
+        l.className = n ? 'ligne logiciels' : 'ligne';
+        for (const ch of t) {
+          const c = document.createElement('span');
+          c.className = 'pal';
+          c.textContent = ch === ' ' ? '\u00a0' : ch;
+          l.append(c);
+        }
+        el.append(l);
+      });
+      return el;
+    };
+
+    let actuel = -1, active = null, jeton = 0;
     const montrer = k => {
       if (k === actuel) return;
-      const sens = k > actuel ? 1 : -1;
       const avant = actuel;
       actuel = k;
       boite.classList.toggle('visible', k >= 0);
-      if (k < 0) return;                       // hors des documents : la légende s'efface sur place
-      const nouvelle = document.createElement('div');
-      nouvelle.className = 'legende-couche';
-      nouvelle.innerHTML = textes[k];
+      if (k < 0) return;
+      const ancienne = active;
+      const nouvelle = couche(lignes[k]);
       boite.append(nouvelle);
-      const ancienne = couche;
-      couche = nouvelle;
+      active = nouvelle;
+      const moi = ++jeton;
       if (avant < 0 || !ancienne || calme.matches) { ancienne?.remove(); return; }
-      const t = { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' };
-      ancienne.animate({ opacity: [1, 0], filter: ['blur(0)', 'blur(6px)'], transform: ['none', `translateY(${-10 * sens}px)`] }, t)
-        .finished.then(() => ancienne.remove());
-      nouvelle.animate({ opacity: [0, 1], filter: ['blur(6px)', 'blur(0)'], transform: [`translateY(${10 * sens}px)`, 'none'] }, { ...t, delay: 60 });
+
+      // les palettes de l'ancienne légende se rabattent, de gauche à droite
+      const vieilles = [...ancienne.querySelectorAll('.pal')];
+      vieilles.forEach((c, i) => c.animate(
+        { transform: ['rotateX(0)', 'rotateX(90deg)'], opacity: [1, 0] },
+        { duration: 110, delay: Math.min(i * 9, 260), easing: 'ease-in', fill: 'forwards' }));
+      setTimeout(() => ancienne.remove(), 420);
+
+      // puis chaque palette de la nouvelle tourne deux ou trois fois avant de s'arrêter sur la bonne lettre
+      [...nouvelle.querySelectorAll('.ligne')].forEach((l, n) => {
+        [...l.children].forEach((c, i) => {
+          const fin = c.textContent;
+          c.style.width = c.getBoundingClientRect().width + 'px';   // la palette garde la largeur de sa lettre
+          if (fin === '\u00a0') return;
+          c.style.opacity = 0;
+          const tours = 2 + Math.floor(Math.random() * 2);
+          const depart = 90 + Math.min(i * 14, 380) + n * 60;
+          for (let t = 0; t <= tours; t++) {
+            setTimeout(() => {
+              if (moi !== jeton && !nouvelle.isConnected) return;
+              c.style.opacity = '';
+              c.textContent = t === tours ? fin : hasard();
+              c.animate({ transform: ['rotateX(-90deg)', 'rotateX(0)'] }, { duration: 85, easing: 'ease-out' });
+            }, depart + t * 85);
+          }
+        });
+      });
     };
+
     let attente = false;
     const mesurer = () => {
       attente = false;
       const milieu = innerHeight / 2;
+      const der = docs[docs.length - 1].getBoundingClientRect();
       let k = docs.findIndex(d => { const r = d.getBoundingClientRect(); return r.top <= milieu && r.bottom > milieu; });
-      // la navigation de fin de page arrive sous la légende : on l'efface
-      if (suite && suite.getBoundingClientRect().top < boite.getBoundingClientRect().bottom) k = -1;
+      // en bas de page, la légende reste accrochée au dernier document et remonte avec lui
+      if (k < 0 && der.top < milieu && der.bottom > 0) k = docs.length - 1;
+      const dy = k === docs.length - 1 ? Math.min(0, der.bottom - innerHeight) : 0;
+      boite.style.transform = dy ? `translateY(${dy}px)` : '';
       montrer(k);
     };
     addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(mesurer); } }, { passive: true });

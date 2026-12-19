@@ -13,10 +13,14 @@ fiche:
   label_en: Context
   valeur: Exercice théorique, École Polytechnique Fédérale de Lausanne
   valeur_en: Theoretical exercise, École Polytechnique Fédérale de Lausanne
-- label: Studio / laboratoire
-  label_en: Studio / laboratory
-  valeur: Atelier Scheidegger & Keller
-  valeur_en: Scheidegger & Keller studio
+- label: Studio / Laboratoire / Atelier
+  label_en: Studio / Laboratory
+  valeur: Atelier Scheidegger & Keller EPFL
+  valeur_en: Scheidegger & Keller studio, EPFL
+- label: Collaborateurs
+  label_en: Collaborators
+  valeur: Matteo Schurmann
+  valeur_en: Matteo Schurmann
 - label: Année
   label_en: Year
   valeur: Automne 2025
@@ -26,8 +30,8 @@ fiche:
   valeur: Lausanne, Vaud, Suisse
   valeur_en: Lausanne, Vaud, Switzerland
 - label: Programme
-  valeur: 2 colocations de 8 étudiants chacune, 25 m² / personne
-  valeur_en: 2 shared flats of 8 students each, 25 m² / person
+  valeur: 12 logements étudiants, 96 étudiants, 2 colocations par étage, 25 m²/pers.
+  valeur_en: 12 student flats, 96 students, 2 shared flats per floor, 25 m²/person
 figures:
 - images:
   - /assets/img/its-about-space/01-diagrammes.webp

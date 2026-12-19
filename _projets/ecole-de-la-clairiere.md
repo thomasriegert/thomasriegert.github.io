@@ -20,13 +20,18 @@ fiche:
   label_en: Context
   valeur: Concours de projets à un degré, procédure ouverte (SIA 142)
   valeur_en: Single-stage project competition, open procedure (SIA 142)
-- label: Maître de l'ouvrage
-  label_en: Client
-  valeur: Commune de Saxon
-  valeur_en: Municipality of Saxon
+- label: Studio / Laboratoire / Atelier
+  label_en: Studio / Laboratory
+  valeur: Laboratoire LDM EPFL
+  valeur_en: LDM laboratory, EPFL
+- label: Collaborateurs
+  label_en: Collaborators
+  valeur: Raphaël Hadorn
+  valeur_en: Raphaël Hadorn
 - label: Année
   label_en: Year
-  valeur: '2026'
+  valeur: Automne 2026
+  valeur_en: Autumn 2026
 - label: Lieu
   label_en: Location
   valeur: Saxon, Valais, Suisse

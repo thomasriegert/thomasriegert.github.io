@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.collection == 'projets' and page.couverture %}<link rel="expect" href="#hero" blocking="render">{% endif %}
+  {% if page.collection == 'projets' and page.couverture and page.chantier != true %}<link rel="expect" href="#hero" blocking="render">{% endif %}
   <script>
     document.documentElement.classList.add('js');
     // Retour sur l'accueil depuis une page projet (lien, logo, menu ou bouton retour) : les fenêtres se dévoilent
@@ -21,11 +21,14 @@
       if (d && html.dataset.vue === 'accueil') html.classList.add('retour-accueil');
       if (html.dataset.vue === 'scene') addEventListener('pagehide', () => { try { sessionStorage.setItem('depuis-projet', '1'); } catch (e) {} });
     })();
-    // Seule l'arrivée sur une page projet est animée ; le retour à l'accueil se fait sans animation.
+    // Seule l'arrivée sur une page projet passe par la transition ; le retour à l'accueil a sa propre animation.
     addEventListener('pagereveal', e => {
       if (!e.viewTransition) return;
       if (document.documentElement.dataset.vue !== 'scene') { e.viewTransition.skipTransition(); return; }
-      document.documentElement.classList.add('vt-aller', 'arrivee');
+      // depuis l'accueil (clic sur une fenêtre) : l'image se place puis le titre apparaît ;
+      // depuis un autre projet (précédent / suivant) : le titre et l'image apparaissent ensemble
+      const html = document.documentElement;
+      html.classList.add('vt-aller', html.classList.contains('arrivee') ? 'arrivee' : 'arrivee-suite');
       e.viewTransition.finished.finally(() => document.documentElement.classList.remove('vt-aller'));
     });
 

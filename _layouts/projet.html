@@ -19,7 +19,17 @@ layout: default
       <h1>{{ page.title }}</h1>
       <p class="chapeau">{{ page.sous_titre }}{% if page.labo %} – {{ page.labo }}{% endif %}, {% if page.saison %}{{ page.saison }} {% endif %}{{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
-    {% if page.couverture %}
+    {% if page.chantier %}
+    <div class="chantier" role="status">
+      <div class="chantier-ruban" aria-hidden="true"></div>
+      <div class="chantier-texte">
+        <p class="chantier-titre">Chantier en cours <span lang="en">/ Under construction</span></p>
+        <p>Cette page en est encore au gros œuvre : les dessins arriveront dès que le béton aura séché. Merci de garder votre casque.</p>
+        <p lang="en">This page is still at the structural work stage: the drawings will arrive once the concrete has cured. Please keep your hard hat on.</p>
+      </div>
+      <div class="chantier-ruban" aria-hidden="true"></div>
+    </div>
+    {% elsif page.couverture %}
     {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}
     {% assign zs = '' %}{% if page.zone_couverture %}{% assign z = page.zone_couverture %}{% capture zs %}--rw: {{ z[2] | minus: z[0] }}; --rh: {{ z[3] | minus: z[1] }}; --cx: {{ z[0] | plus: z[2] | divided_by: 2.0 }}; --cy: {{ z[1] | plus: z[3] | divided_by: 2.0 }}; --ratio: {{ ratio }};{% endcapture %}{% endif %}
     <figure class="couverture{% if page.zone_couverture %} zone{% elsif page.couverture_pleine or ratio >= 1.3 and ratio <= 2.0 %} pleine{% endif %}"{% if page.zone_couverture %} style="{{ zs }}"{% endif %}>
@@ -27,6 +37,7 @@ layout: default
     </figure>
     {% endif %}
   </section>
+  {% unless page.chantier %}
 
   {% comment %} Écran 2 : fiche et texte en deux colonnes {% endcomment %}
   {% assign langues = blocs[0] | split: '<!-- en -->' %}
@@ -75,6 +86,7 @@ layout: default
   </section>
   {% endfor %}
 
+  {% endunless %}
   <nav class="suite">
     <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.bilingue %} / <span lang="en">Previous</span>{% endif %}</span><b>{{ prec.title }}</b></a>
     <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.bilingue %} / <span lang="en">Next</span>{% endif %} →</span><b>{{ suiv.title }}</b></a>

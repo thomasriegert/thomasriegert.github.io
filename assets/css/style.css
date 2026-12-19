@@ -338,3 +338,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran-doc .imgs { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--n, 1), minmax(0, 1fr)); gap: 12px; }
   .ecran-doc .imgs img, .ecran-doc .video img { max-height: calc((100cqh - (var(--n, 1) - 1) * 12px) / var(--n, 1)); }
 }
+@media (max-width: 700px) {
+  .ecran-doc figcaption { height: 4.6em; }
+  .legende-fixe { height: 4.6em; font-size: 13px; }
+}

@@ -171,6 +171,7 @@ addEventListener('pageshow', e => {
   if (docs.length) {
     const html = document.documentElement;
     const calme = matchMedia('(prefers-reduced-motion: reduce)');
+    const etroit = matchMedia('(max-width: 700px)');
     const boite = document.createElement('div');
     boite.className = 'legende-fixe';
     boite.setAttribute('aria-hidden', 'true');
@@ -180,7 +181,9 @@ addEventListener('pageshow', e => {
     // Pour chaque document : la ligne du titre (français / anglais) et celle du logiciel
     const lignes = docs.map(d => {
       const c = d.querySelector('figcaption');
-      return [c?.querySelector('b')?.textContent.trim() || '', c?.querySelector('.logiciels')?.textContent.trim() || ''];
+      const titre = c?.querySelector('b')?.textContent.trim() || '', logiciel = c?.querySelector('.logiciels')?.textContent.trim() || '';
+      // sur un écran étroit, le titre français et sa traduction passent sur deux lignes
+      return etroit.matches && titre.includes(' / ') ? [...titre.split(' / ').map((t, i) => i ? '/ ' + t : t), logiciel] : [titre, logiciel];
     });
     const signes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzéèàç0123456789/';
     const hasard = () => signes[Math.floor(Math.random() * signes.length)];
@@ -190,7 +193,7 @@ addEventListener('pageshow', e => {
       el.className = 'legende-couche';
       textes.forEach((t, n) => {
         const l = document.createElement('div');
-        l.className = n ? 'pal-ligne logiciels' : 'pal-ligne';
+        l.className = n === textes.length - 1 && n ? 'pal-ligne logiciels' : 'pal-ligne';
         for (const ch of t) {
           const c = document.createElement('span');
           c.className = 'pal';

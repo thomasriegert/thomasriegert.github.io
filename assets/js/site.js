@@ -36,7 +36,10 @@
   const pos = v => ({ left: 0, top: 0, center: .5, right: 1, bottom: 1 }[v] ?? (parseFloat(v) / 100 || 0));
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   let clone = null;
-  const reset = () => { clone?.remove(); clone = null; document.body.classList.remove('ouverture'); };
+  const reset = () => {
+    clone?.remove(); clone = null; document.body.classList.remove('ouverture');
+    document.querySelectorAll('.fenetre img').forEach(i => { i.style.transition = i.style.transform = i.style.filter = ''; });
+  };
 
   document.querySelectorAll('.fenetre[data-vt]').forEach(a => a.addEventListener('click', async e => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calme.matches || clone) return;
@@ -44,20 +47,27 @@
     if (!img.complete || !img.naturalWidth) return;
     e.preventDefault();
 
-    const r = img.getBoundingClientRect();
-    const ratio = img.naturalWidth / img.naturalHeight;
-    const [cx = 'center', cy = 'center'] = (a.dataset.cadrage || 'center').split(/\s+/);
-    const px = pos(cx), py = pos(cy);
-
-    // Taille de l'image dans la fenêtre (rognée), puis taille entière à la même échelle
-    const k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
-    let W = img.naturalWidth * k, H = img.naturalHeight * k;
-    const W0 = W, H0 = H;
+    // Mesures sans l'effet de survol (flou et léger zoom)
+    img.style.transition = 'none'; img.style.transform = 'none'; img.style.filter = 'none';
+    const r = a.getBoundingClientRect();
+    let ir;
+    if (a.classList.contains('zoom')) {
+      // fenêtre cadrée en zoom : l'élément image est déjà l'image entière, à l'échelle de la fenêtre
+      const b = img.getBoundingClientRect();
+      ir = { left: b.left, top: b.top, width: b.width, height: b.height };
+    } else {
+      const [cx = 'center', cy = 'center'] = (a.dataset.cadrage || 'center').split(/\s+/);
+      const px = pos(cx), py = pos(cy);
+      const k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const W0 = img.naturalWidth * k, H0 = img.naturalHeight * k;
+      ir = { left: r.left - (W0 - r.width) * px, top: r.top - (H0 - r.height) * py, width: W0, height: H0 };
+    }
+    // Image entière à la même échelle ; réduite seulement si elle dépasse de l'écran
     const m = Math.max(innerWidth * .04, 16), maxW = innerWidth - 2 * m, maxH = innerHeight - 2 * m;
-    const s = Math.min(1, maxW / W, maxH / H);
-    W *= s; H *= s;
-    // L'image reste où elle est : elle s'ouvre depuis le côté du cadrage, sans sortir de l'écran
-    let x = r.left - (W - r.width) * px, y = r.top - (H - r.height) * py;
+    const s = Math.min(1, maxW / ir.width, maxH / ir.height);
+    const W = ir.width * s, H = ir.height * s;
+    // La partie visible reste en place : l'image se complète autour d'elle, sans sortir de l'écran
+    let x = r.left + (ir.left - r.left) * s, y = r.top + (ir.top - r.top) * s;
     x = Math.min(Math.max(x, m), innerWidth - m - W);
     y = Math.min(Math.max(y, m), innerHeight - m - H);
 
@@ -66,7 +76,8 @@
     clone.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
     const im = new Image();
     im.src = img.currentSrc || img.src; im.alt = '';
-    im.style.cssText = `width:${W0}px;height:${H0}px;left:${-(W0 - r.width) * px}px;top:${-(H0 - r.height) * py}px`;
+    const i0 = { l: ir.left - r.left, t: ir.top - r.top };
+    im.style.cssText = `width:${ir.width}px;height:${ir.height}px;left:${i0.l}px;top:${i0.t}px`;
     const voile = document.createElement('i');
     clone.append(im, voile);
     document.body.append(clone);
@@ -75,7 +86,7 @@
     const t = { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' };
     const anims = [
       clone.animate({ left: [r.left + 'px', x + 'px'], top: [r.top + 'px', y + 'px'], width: [r.width + 'px', W + 'px'], height: [r.height + 'px', H + 'px'] }, t),
-      im.animate({ left: [-(W0 - r.width) * px + 'px', '0px'], top: [-(H0 - r.height) * py + 'px', '0px'], width: [W0 + 'px', W + 'px'], height: [H0 + 'px', H + 'px'] }, t),
+      im.animate({ left: [i0.l + 'px', '0px'], top: [i0.t + 'px', '0px'], width: [ir.width + 'px', W + 'px'], height: [ir.height + 'px', H + 'px'] }, t),
       voile.animate({ opacity: [.62, 0] }, { duration: 350, easing: 'ease-out', fill: 'forwards' })
     ];
     await anims[0].finished;

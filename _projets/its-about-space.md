@@ -4,8 +4,8 @@ categorie: principal
 ordre: 2
 annee: '2025'
 saison: automne
-sous_titre: Exercice théorique
-labo: Atelier Scheidegger & Keller
+sous_titre: 2 logements de 8 étudiants chacun
+labo: Atelier Scheidegger & Keller EPFL
 lieu: Lausanne, Vaud, Suisse
 bilingue: true
 fiche:
@@ -54,13 +54,20 @@ figures:
   - /assets/img/ias_view4.webp
   legende: Vues
   outils: Maquette
-fenetre: /assets/img/its-about-space/maquette-principale.webp
-couverture: /assets/img/its-about-space/maquette-principale.webp
+fenetre: /assets/img/its-about-space/maquette-vue-dessus.webp
+couverture: /assets/img/its-about-space/maquette-vue-dessus.webp
 couverture_largeur: 1078
 couverture_hauteur: 1350
-cadrage: 45% center
-couverture_pleine: true
-cadrage_couverture: center 30%
+zone_fenetre:
+- 0.552
+- 0.093
+- 0.93
+- 0.919
+zone_couverture:
+- 0.062
+- 0.099
+- 0.925
+- 0.542
 ---
 
 La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.

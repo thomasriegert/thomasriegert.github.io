@@ -41,11 +41,16 @@
         if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const fin = fig.getBoundingClientRect();
         const px = v => v + 'px';
-        fig.style.cssText = `position:fixed;z-index:30;margin:0;left:${px(depart.x)};top:${px(depart.y)};width:${px(depart.w)};height:${px(depart.h)}`;
-        fig.animate(
-          { left: [px(depart.x), px(fin.left)], top: [px(depart.y), px(fin.top)], width: [px(depart.w), px(fin.width)], height: [px(depart.h), px(fin.height)] },
-          { duration: 850 * (depart.lent || 1), easing: 'cubic-bezier(.65, 0, .35, 1)' }
-        ).finished.finally(() => { fig.style.cssText = ''; });
+        const base = fig.getAttribute('style') || '';
+        fig.style.cssText = base + `;position:fixed;z-index:30;margin:0;left:${px(depart.x)};top:${px(depart.y)};width:${px(depart.w)};height:${px(depart.h)}`;
+        const kf = { left: [px(depart.x), px(fin.left)], top: [px(depart.y), px(fin.top)], width: [px(depart.w), px(fin.width)], height: [px(depart.h), px(fin.height)] };
+        if (fig.classList.contains('zone')) {
+          // cadrage zoomé : on part de l'image entière et on se resserre sur l'extrait pendant le même mouvement
+          const cs = getComputedStyle(fig);
+          for (const [p, v0] of [['--rw', 1], ['--rh', 1], ['--cx', .5], ['--cy', .5]]) kf[p] = [v0, parseFloat(cs.getPropertyValue(p))];
+        }
+        fig.animate(kf, { duration: 850 * (depart.lent || 1), easing: 'cubic-bezier(.65, 0, .35, 1)' })
+          .finished.finally(() => { if (base) fig.setAttribute('style', base); else fig.removeAttribute('style'); });
       };
       if ('onpagereveal' in window) addEventListener('pagereveal', lancer, { once: true });
       else addEventListener('DOMContentLoaded', lancer, { once: true });

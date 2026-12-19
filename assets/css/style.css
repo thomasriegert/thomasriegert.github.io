@@ -246,3 +246,20 @@ html.vt-aller::view-transition-new(root) { animation: none; }
 /* Retour sur l'accueil : les fenêtres remontent doucement en apparaissant, l'une après l'autre */
 @keyframes monte { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
 .retour-accueil .fenetre { animation: monte 1.1s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 90ms + 60ms) backwards; }
+
+/* Cadrage zoomé sur une zone précise de l'image (fenêtre de l'accueil et image principale du projet).
+   --rw / --rh : largeur et hauteur de la zone, --cx / --cy : son centre, en fractions de l'image entière.
+   Ces valeurs sont animables : pendant l'ouverture, la zone passe de l'image entière à l'extrait choisi. */
+@property --rw { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --rh { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --cx { syntax: '<number>'; inherits: true; initial-value: .5; }
+@property --cy { syntax: '<number>'; inherits: true; initial-value: .5; }
+.fenetre.zoom, .couverture.zone { container-type: size; position: relative; overflow: hidden; }
+.couverture.zone { display: block; }
+.fenetre img.zone-img, .couverture.zone img.zone-img {
+  --W: max(calc(100cqw / var(--rw)), calc(100cqh * var(--ratio) / var(--rh)));
+  position: absolute; max-width: none; max-height: none; object-fit: fill;
+  width: var(--W); height: calc(var(--W) / var(--ratio));
+  left: clamp(calc(100cqw - var(--W)), calc(50cqw - var(--cx) * var(--W)), 0px);
+  top: clamp(calc(100cqh - var(--W) / var(--ratio)), calc(50cqh - var(--cy) * var(--W) / var(--ratio)), 0px);
+}

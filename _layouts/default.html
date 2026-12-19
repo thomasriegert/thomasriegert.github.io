@@ -19,8 +19,9 @@
       try { d = sessionStorage.getItem('depuis-projet'); sessionStorage.removeItem('depuis-projet'); } catch (e) {}
       try {
         const q = new URLSearchParams(location.search).get('anim');
-        if (q === 'a' || q === 'b') localStorage.setItem('anim-retour', q);
-        if (localStorage.getItem('anim-retour') === 'b') html.classList.add('anim-b');
+        if (/^[a-e]$/.test(q || '')) localStorage.setItem('anim-retour', q);
+        const v = localStorage.getItem('anim-retour');
+        html.classList.add('anim-' + (/^[a-e]$/.test(v || '') ? v : 'a'));
       } catch (e) {}
       if (d && html.dataset.vue === 'accueil') html.classList.add('retour-accueil');
       if (html.dataset.vue === 'scene') addEventListener('pagehide', () => { try { sessionStorage.setItem('depuis-projet', '1'); } catch (e) {} });

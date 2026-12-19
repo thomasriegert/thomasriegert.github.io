@@ -2,6 +2,7 @@
 title: Réhabilitation d'une école
 categorie: principal
 chantier: true  # page en travaux : passer à false (ou retirer) pour afficher le contenu
+cadrage_bande: center 75%
 ordre: 4
 annee: '2025'
 sous_titre: Concours en agence, Richter Architectes & associés

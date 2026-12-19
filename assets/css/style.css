@@ -85,7 +85,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
 /* Mode téléphone (écran plus haut que large) : les fenêtres deviennent des carrés empilés, qu'on fait défiler */
 .fenetre .voir-tel { display: none; }
 @media (orientation: portrait) {
-  .plein { padding: 2svh var(--marge) 6svh; place-items: start center; }
+  .plein { padding: clamp(28px, 5svh, 48px) var(--marge) 6svh; place-items: start center; }
   .fenetres {
     grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto;
     width: 75%; max-width: 420px; height: auto;
@@ -342,3 +342,11 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran-doc figcaption { height: 4.6em; }
   .legende-fixe { height: 4.6em; font-size: 13px; }
 }
+
+/* Écrans propres à un mode : en mode téléphone, certaines séries d'images passent une par écran */
+.ecran.seulement-tel { display: none; }
+@media (orientation: portrait) {
+  .ecran.seulement-ordi { display: none; }
+  .ecran.seulement-tel { display: flex; }
+}
+.ecran-doc picture { display: contents; }

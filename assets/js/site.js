@@ -166,9 +166,8 @@ addEventListener('pageshow', e => {
 // les documents glissent derrière, et ses lettres tournent comme les palettes d'un tableau d'affichage
 // pour devenir la légende du document suivant. Au dernier document, elle repart avec lui.
 {
-  const docs = [...document.querySelectorAll('.ecran-doc')];
-  const large = matchMedia('(min-width: 761px)');
-  if (docs.length) {
+  const tous = [...document.querySelectorAll('.ecran-doc')];
+  if (tous.length) {
     const html = document.documentElement;
     const calme = matchMedia('(prefers-reduced-motion: reduce)');
     const etroit = matchMedia('(max-width: 700px)');
@@ -179,12 +178,12 @@ addEventListener('pageshow', e => {
     html.classList.add('legendes-fixes');
 
     // Pour chaque document : la ligne du titre (français / anglais) et celle du logiciel
-    const lignes = docs.map(d => {
+    const lignes = d => {
       const c = d.querySelector('figcaption');
       const titre = c?.querySelector('b')?.textContent.trim() || '', logiciel = c?.querySelector('.logiciels')?.textContent.trim() || '';
       // sur un écran étroit, le titre français et sa traduction passent sur deux lignes
       return etroit.matches && titre.includes(' / ') ? [...titre.split(' / '), logiciel] : [titre, logiciel];
-    });
+    };
     const signes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzéèàç0123456789/';
     const hasard = () => signes[Math.floor(Math.random() * signes.length)];
 
@@ -205,19 +204,23 @@ addEventListener('pageshow', e => {
       return el;
     };
 
-    let actuel = -1, active = null, jeton = 0;
-    const montrer = k => {
-      if (k === actuel) return;
+    let actuel = null, texte = '', active = null, jeton = 0;
+    const montrer = d => {
+      if (d === actuel) return;
       const avant = actuel;
-      actuel = k;
-      boite.classList.toggle('visible', k >= 0);
-      if (k < 0) return;
+      actuel = d;
+      boite.classList.toggle('visible', !!d);
+      if (!d) return;
+      // deux écrans de suite avec la même légende (vues séparées sur téléphone) : elle ne bouge pas
+      const t = lignes(d);
+      if (avant && active && t.join('|') === texte) return;
+      texte = t.join('|');
       const ancienne = active;
-      const nouvelle = couche(lignes[k]);
+      const nouvelle = couche(t);
       boite.append(nouvelle);
       active = nouvelle;
       const moi = ++jeton;
-      if (avant < 0 || !ancienne || calme.matches) { ancienne?.remove(); return; }
+      if (!avant || !ancienne || calme.matches) { ancienne?.remove(); return; }
 
       // les palettes de l'ancienne légende se rabattent, de gauche à droite
       const vieilles = [...ancienne.querySelectorAll('.pal')];
@@ -250,6 +253,9 @@ addEventListener('pageshow', e => {
     let attente = false;
     const mesurer = () => {
       attente = false;
+      // seuls les écrans affichés comptent (certains n'existent qu'en mode ordinateur ou téléphone)
+      const docs = tous.filter(d => d.getClientRects().length);
+      if (!docs.length) return montrer(null);
       const milieu = innerHeight / 2;
       const der = docs[docs.length - 1].getBoundingClientRect();
       let k = docs.findIndex(d => { const r = d.getBoundingClientRect(); return r.top <= milieu && r.bottom > milieu; });
@@ -257,7 +263,7 @@ addEventListener('pageshow', e => {
       if (k < 0 && der.top < milieu && der.bottom > 0) k = docs.length - 1;
       const dy = k === docs.length - 1 ? Math.min(0, der.bottom - innerHeight) : 0;
       boite.style.transform = dy ? `translateY(${dy}px)` : '';
-      montrer(k);
+      montrer(k < 0 ? null : docs[k]);
     };
     addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(mesurer); } }, { passive: true });
     addEventListener('resize', mesurer);

@@ -79,6 +79,7 @@ figures:
   - /assets/img/ecole-de-la-clairiere/06-vue-interieure.webp
   - /assets/img/ecole-de-la-clairiere/07-vue-jardin.webp
   - /assets/img/ecole-de-la-clairiere/08-vue-lisiere.webp
+  telephone: separe
   legende: Vues intérieure et extérieures
   legende_en: Interior and exterior views
   logiciels: ComfyUI

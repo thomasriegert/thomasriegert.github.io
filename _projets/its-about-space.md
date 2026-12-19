@@ -38,6 +38,8 @@ figures:
   legende: Diagrammes
   legende_en: Diagrams
   logiciels: Autocad, Illustrator
+  images_tel:
+  - /assets/img/its-about-space/01-diagrammes-tel.webp
 - images:
   - /assets/img/its-about-space/02-plan-masse.webp
   legende: Plan masse
@@ -55,6 +57,8 @@ figures:
   legende: Coupe et élévations
   legende_en: Section and elevations
   logiciels: Autocad
+  images_tel:
+  - /assets/img/its-about-space/04-coupe-elevations-tel.webp
 - images:
   - /assets/img/its-about-space/05-maquette-vue-dessus.webp
   legende: Maquette, vue de dessus
@@ -67,6 +71,7 @@ figures:
   legende: Vues de la maquette
   legende_en: Model views
   logiciels: Carton blanc, 1/50e
+  telephone: separe
 fenetre: /assets/img/its-about-space/maquette-principale-carree.webp
 couverture: /assets/img/its-about-space/maquette-principale-carree.webp
 couverture_largeur: 2000

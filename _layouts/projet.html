@@ -67,13 +67,16 @@ layout: default
 
   {% comment %} Un écran par document {% endcomment %}
   {% for f in page.figures %}
-  {% if f.videos %}{% assign nb = f.videos.size %}{% else %}{% assign nb = f.images.size %}{% endif %}
-  <section class="ecran ecran-doc">
-    <figure class="fig">
-      <div class="imgs{% if f.etroit and nb == 1 %} etroit{% endif %}" style="--n: {{ nb }}">
-        {% for img in f.images %}
-        <img src="{{ img | relative_url }}" alt="{{ f.legende }}" loading="lazy" data-zoom data-legende="{{ f.legende }}{% if f.legende_en %} / {{ f.legende_en }}{% endif %}{% assign lg = f.logiciels | default: f.outils %}{% if lg %} · {{ lg }}{% endif %}">
-        {% endfor %}
+  {% if f.telephone == 'separe' and f.images.size > 1 %}
+  {% comment %} Mode ordinateur : les images côte à côte ; mode téléphone : une image par écran, même légende {% endcomment %}
+  {% include ecran-doc.html f=f imgs=f.images tel=f.images_tel classe="seulement-ordi" %}
+  {% for img in f.images %}{% assign une = img | split: '|||' %}
+  {% include ecran-doc.html f=f imgs=une classe="seulement-tel" %}
+  {% endfor %}
+  {% else %}
+  {% include ecran-doc.html f=f imgs=f.images tel=f.images_tel %}
+  {% endif %}
+  {% endfor %}
         {% for v in f.videos %}
         <a class="video" href="{{ v.url }}" target="_blank" rel="noopener">
           <img src="{{ v.image | relative_url }}" alt="{{ f.legende }}" loading="lazy">

@@ -3,20 +3,31 @@ title: It's about space!
 categorie: principal
 ordre: 2
 annee: '2025'
-statut: en cours
-sous_titre: Master 1, studio Scheidegger & Keller, EPFL
-lieu: Lausanne, Suisse
+saison: automne
+sous_titre: Exercice théorique
+labo: Atelier Scheidegger & Keller
+lieu: Lausanne, Vaud, Suisse
+bilingue: true
 fiche:
 - label: Cadre
-  valeur: Master 1, EPFL, studio invité Scheidegger & Keller
+  label_en: Context
+  valeur: Exercice théorique, École Polytechnique Fédérale de Lausanne
+  valeur_en: Theoretical exercise, École Polytechnique Fédérale de Lausanne
+- label: Studio / laboratoire
+  label_en: Studio / laboratory
+  valeur: Atelier Scheidegger & Keller
+  valeur_en: Scheidegger & Keller studio
 - label: Année
-  valeur: 2025, en cours
+  label_en: Year
+  valeur: Automne 2025
+  valeur_en: Autumn 2025
 - label: Lieu
-  valeur: Lausanne, Suisse
+  label_en: Location
+  valeur: Lausanne, Vaud, Suisse
+  valeur_en: Lausanne, Vaud, Switzerland
 - label: Programme
-  valeur: Résidence étudiante, deux colocations de huit étudiants par étage
-- label: Outils
-  valeur: Autocad, Rhino, Grasshopper, maquette
+  valeur: 2 colocations de 8 étudiants chacune, 25 m² / personne
+  valeur_en: 2 shared flats of 8 students each, 25 m² / person
 figures:
 - images:
   - /assets/img/ias_model.webp
@@ -52,6 +63,12 @@ couverture_pleine: true
 cadrage_couverture: center 30%
 ---
 
-La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif clair : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.
+La maîtrise de la densité constitue un enjeu essentiel dans la conception d'une résidence étudiante. Le projet réunit deux colocations de huit étudiants par étage, organisées autour d'un objectif : offrir 25 m² par personne tout en développant des espaces riches et diversifiés.
 
 Afin d'éviter la monotonie des espaces, nous avons généré un chaos contrôlé grâce à l'outil paramétrique. Les salles de bains sont disposées et orientées de manière à former un mur structurant. Celui-ci génère des chambres originales et détermine l'implantation des espaces de vie. Les deux appartements se faisant face, l'un dialogue avec l'autre : c'est à ces intersections que se trouvent des espaces partagés aux fonctions bonus. Ces espaces assurent des continuités spatiales, rendant possible une lecture unifiée des deux logements en un espace de vie commun.
+
+<!-- en -->
+
+Controlling density is a key issue in the design of a student residence. The project brings together two shared flats of eight students per floor, organised around one objective: to offer 25 m² per person while developing rich and varied spaces.
+
+To avoid monotonous spaces, we generated a controlled chaos using parametric tools. The bathrooms are arranged and oriented so as to form a structuring wall. This wall creates unusual bedrooms and determines where the living spaces are placed. As the two flats face each other, one enters into dialogue with the other: it is at these intersections that shared spaces with bonus functions are found. These spaces create spatial continuities, so that the two dwellings can be read as a single shared living space.

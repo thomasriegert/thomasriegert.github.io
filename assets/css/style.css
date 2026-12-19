@@ -210,7 +210,7 @@ html.defile { scroll-snap-type: y mandatory; scroll-padding-top: var(--haut-ente
 
 /* En arrivant depuis l'accueil : le titre apparaît une fois l'image en place */
 @keyframes apparait { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.arrivee .apparait { animation: apparait .7s cubic-bezier(.16, 1, .3, 1) .7s both; }
+.arrivee .apparait { animation: apparait .8s cubic-bezier(.16, 1, .3, 1) .85s both; }
 
 /* Transition entre l'accueil et la page projet */
 @view-transition { navigation: auto; }
@@ -304,8 +304,3 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .legende-couche .logiciels { color: var(--gris); }
   .legende-couche .pal { display: inline-block; text-align: center; backface-visibility: hidden; transform-origin: 50% 55%; }
 }
-
-/* Palettes (voir site.js) */
-.mot { display: inline-block; white-space: nowrap; perspective: 300px; }
-.pal { display: inline-block; text-align: center; backface-visibility: hidden; transform-origin: 50% 55%; }
-.js.arrivee .ecran-titre .chapeau:not(.pal-pret), .js.arrivee-suite .ecran-titre .chapeau:not(.pal-pret) { opacity: 0; }

@@ -1,53 +1,3 @@
-// Palettes : les lettres d'un texte tournent comme sur un tableau d'affichage avant de se fixer.
-// Sert au sous-titre d'un projet, aux informations de la fiche et à la légende des documents.
-const PAL_SIGNES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzéèàç0123456789';
-const palHasard = () => PAL_SIGNES[Math.floor(Math.random() * PAL_SIGNES.length)];
-const palCalme = matchMedia('(prefers-reduced-motion: reduce)');
-function palDecouper(el) {
-  if (el.dataset.pal) return;
-  el.dataset.pal = '1';
-  const marche = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  const noeuds = [];
-  while (marche.nextNode()) noeuds.push(marche.currentNode);
-  noeuds.forEach(n => {
-    const frag = document.createDocumentFragment();
-    n.textContent.split(/(\s+)/).forEach(m => {
-      if (!m) return;
-      if (/^\s+$/.test(m)) { frag.append(m); return; }
-      const mot = document.createElement('span');
-      mot.className = 'mot';
-      for (const ch of m) {
-        const c = document.createElement('span');
-        c.className = 'pal';
-        c.textContent = ch;
-        c.dataset.f = ch;
-        mot.append(c);
-      }
-      frag.append(mot);
-    });
-    n.replaceWith(frag);
-  });
-}
-function palettes(el, attente = 0, pas = 14) {
-  palDecouper(el);
-  const jeton = (el._palJeton = (el._palJeton || 0) + 1);
-  const pals = [...el.querySelectorAll('.pal')];
-  pals.forEach(c => { c.textContent = c.dataset.f; c.style.width = ''; c.style.opacity = ''; });
-  el.classList.add('pal-pret');
-  if (palCalme.matches) return;
-  pals.forEach(c => { c.style.width = c.getBoundingClientRect().width + 'px'; c.style.opacity = 0; });
-  pals.forEach((c, i) => {
-    const tours = 2 + Math.floor(Math.random() * 2);
-    const depart = attente + Math.min(i * pas, 420);
-    for (let t = 0; t <= tours; t++) setTimeout(() => {
-      if (el._palJeton !== jeton) return;
-      c.style.opacity = '';
-      c.textContent = t === tours ? c.dataset.f : palHasard();
-      c.animate({ transform: ['rotateX(-90deg)', 'rotateX(0)'] }, { duration: 85, easing: 'ease-out' });
-    }, depart + t * 85);
-  });
-}
-
 // Visionneuse : clic sur une image d'un projet pour l'agrandir, flèches pour naviguer, Échap pour fermer.
 {
   const lb = document.getElementById('lb');
@@ -174,7 +124,7 @@ addEventListener('pageshow', () => document.documentElement.classList.remove('vt
     // et se remet en attente une fois l'écran sorti de la vue.
     const vu = new IntersectionObserver(es => es.forEach(e => {
       const s = e.target;
-      if (e.intersectionRatio >= .3) { if (!s.classList.contains('vu')) s.dispatchEvent(new Event('ecran-vu')); s.classList.add('vu'); }
+      if (e.intersectionRatio >= .3) s.classList.add('vu');
       else if (e.intersectionRatio === 0) {
         s.classList.remove('vu');
         s.dataset.sens = e.boundingClientRect.top < 0 ? 'haut' : 'bas';
@@ -296,18 +246,3 @@ addEventListener('pageshow', e => {
     mesurer();
   }
 }
-
-// Arrivée sur un projet : le sous-titre se compose en palettes juste après le titre
-{
-  const html = document.documentElement;
-  const chapeau = document.querySelector('.ecran-titre .chapeau');
-  if (chapeau && (html.classList.contains('arrivee') || html.classList.contains('arrivee-suite')))
-    palettes(chapeau, html.classList.contains('arrivee') ? 1050 : 380, 12);
-}
-
-// Écran de texte : à chaque arrivée, les informations de la fiche (pas les intitulés) se composent en palettes
-document.querySelectorAll('.ecran-texte').forEach(s => {
-  const dds = [...s.querySelectorAll('dd')];
-  if (!dds.length) return;
-  s.addEventListener('ecran-vu', () => dds.forEach((dd, j) => palettes(dd, 140 + (j % 6) * 70 + (dd.closest('.en') ? 220 : 0), 10)));
-});

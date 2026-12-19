@@ -63,8 +63,8 @@ figures:
   legende: Vues de la maquette
   legende_en: Model views
   logiciels: Carton blanc, 1/50e
-fenetre: /assets/img/its-about-space/maquette-principale.webp
-couverture: /assets/img/its-about-space/maquette-principale.webp
+fenetre: /assets/img/its-about-space/maquette-principale-carree.webp
+couverture: /assets/img/its-about-space/maquette-principale-carree.webp
 couverture_largeur: 2000
 couverture_hauteur: 2000
 zone_fenetre:

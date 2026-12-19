@@ -353,3 +353,4 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran.seulement-tel { display: flex; }
 }
 .ecran-doc picture { display: contents; }
+.ecran-doc picture source { display: none; }

@@ -22,11 +22,24 @@
     lb.addEventListener('click', e => { if (e.target === lb || e.target === big) close(); });
     addEventListener('keydown', e => {
       if (lb.hidden) return;
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
       if (e.key === 'ArrowLeft') open(i - 1);
       if (e.key === 'ArrowRight') open(i + 1);
     });
   }
+}
+
+// Page d'un projet : Échap ramène à la liste des projets (si la visionneuse est ouverte, Échap la ferme d'abord).
+{
+  const retour = document.querySelector('.p-tete .retour');
+  if (retour) addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const lb = document.getElementById('lb');
+    if (lb && !lb.hidden) return;
+    if (document.activeElement?.matches('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+    location.href = retour.href;
+  });
 }
 
 // Ouverture d'un projet depuis l'accueil, en deux temps :

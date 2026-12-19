@@ -7,8 +7,7 @@
     <div class="info">
       <span class="annee">{% if p.saison %}{{ p.saison | capitalize }} {% endif %}{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
       <h2>{{ p.title }}</h2>
-      <p>{{ p.sous_titre }}</p>
-      {% if p.labo %}<p>{{ p.labo }}</p>{% endif %}
+      <p>{{ p.sous_titre }}{% if p.labo %}<br>{{ p.labo }}{% endif %}</p>
       <p class="lieu">{{ p.lieu }}</p>
       <span class="voir">Voir le projet →</span>
     </div>

@@ -176,6 +176,7 @@ html.defile { scroll-snap-type: y mandatory; scroll-padding-top: var(--haut-ente
 /* Écran 1 : le titre, puis l'image qui occupe tout le reste de l'écran */
 .ecran-titre { height: calc(100svh - var(--haut-entete)); min-height: 420px; justify-content: flex-start; gap: 2.5svh; padding: 2svh 0 4svh; }
 .ecran-titre .p-tete { padding: 0; }
+.ecran-titre .chapeau { margin-top: 2px; line-height: 1.3; }
 .ecran-titre .p-tete .retour { margin-bottom: 4px; }
 .couverture { flex: 1; min-height: 0; margin: 0; container-type: size; display: grid; place-items: center; }
 .couverture img { width: min(100cqw, calc(100cqh * var(--ratio, 1.5))); height: auto; cursor: zoom-in; }

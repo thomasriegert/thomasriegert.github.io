@@ -77,17 +77,6 @@ layout: default
   {% include ecran-doc.html f=f imgs=f.images tel=f.images_tel %}
   {% endif %}
   {% endfor %}
-        {% for v in f.videos %}
-        <a class="video" href="{{ v.url }}" target="_blank" rel="noopener">
-          <img src="{{ v.image | relative_url }}" alt="{{ f.legende }}" loading="lazy">
-          <em>Voir la vidéo ↗</em>
-        </a>
-        {% endfor %}
-      </div>
-      <figcaption><b>{{ f.legende }}{% if f.legende_en %} / <span lang="en">{{ f.legende_en }}</span>{% endif %}</b>{% assign lg = f.logiciels | default: f.outils %}{% if lg %}<span class="logiciels">{{ lg }}</span>{% endif %}</figcaption>
-    </figure>
-  </section>
-  {% endfor %}
 
   {% endunless %}
   <nav class="suite">

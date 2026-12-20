@@ -68,6 +68,7 @@ figures:
   legende: Plans et coupes, Commugny
   legende_en: Plans and sections, Commugny
   logiciels: Autocad
+  haut: true
 - images:
   - /assets/img/sentient-city/rolle-bureau-v3.webp
   images_tel:
@@ -75,6 +76,7 @@ figures:
   legende: Plans et coupes, Rolle
   legende_en: Plans and sections, Rolle
   logiciels: Autocad
+  haut: true
 - images:
   - /assets/img/sentient-city/villeneuve-bureau-v3.webp
   images_tel:
@@ -82,6 +84,7 @@ figures:
   legende: Plans et coupes, Villeneuve
   legende_en: Plans and sections, Villeneuve
   logiciels: Autocad
+  haut: true
 - film: /assets/img/sentient-city/sequences-bureau.mp4
   legende: Axonométries tournoyantes
   legende_en: Whirling axonometries

@@ -351,8 +351,7 @@ html.vt-aller::view-transition-new(root) { animation: none; }
   .ecran-doc .imgs img, .ecran-doc .video img { max-height: calc((100cqh - (var(--n, 1) - 1) * 12px) / var(--n, 1)); }
 }
 /* Documents remontés (champ « haut » de la figure) */
-.ecran-doc .imgs.haut { align-items: start; align-content: start; }
-.ecran-doc .imgs.haut img { transform: translateY(-2svh); }
+.ecran-doc .imgs.haut img { transform: translateY(-1.5svh); }
 @media (max-width: 700px) {
   .ecran-doc figcaption { height: 4.6em; font-size: 13px; margin-top: 10px; }
   /* sur téléphone, la légende descend près du bas de l'écran et laisse plus de place aux documents */

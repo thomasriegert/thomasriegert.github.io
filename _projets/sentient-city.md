@@ -112,6 +112,29 @@ figures:
     hauteur: 732
   largeur: 2400
   hauteur: 704
+- images:
+  - /assets/img/sentient-city/maquette-commugny.webp
+  - /assets/img/sentient-city/maquette-rolle.webp
+  - /assets/img/sentient-city/maquette-villeneuve.webp
+  legende: OVNIs
+  legende_en: UFOs
+  logiciels: Maquette, impression 3D
+  ecrans_tel:
+  - images:
+    - /assets/img/sentient-city/maquette-commugny.webp
+    legende: OVNI Commugny
+    legende_en: UFO Commugny
+    logiciels: Maquette, impression 3D
+  - images:
+    - /assets/img/sentient-city/maquette-rolle.webp
+    legende: OVNI Rolle
+    legende_en: UFO Rolle
+    logiciels: Maquette, impression 3D
+  - images:
+    - /assets/img/sentient-city/maquette-villeneuve.webp
+    legende: OVNI Villeneuve
+    legende_en: UFO Villeneuve
+    logiciels: Maquette, impression 3D
 ---
 
 Sur la rive nord du Léman, plus de 325 églises et temples jalonnent le territoire, mais les fidèles s'en éloignent : en vingt ans, les pratiquants ont diminué de près des deux tiers. Ce sont surtout les plus jeunes qui ne s'y retrouvent plus. Plutôt qu'un lieu chargé de sens, ils cherchent des espaces sans définition ni connotation, ouverts à des usages pluriels : au-delà du tiers-lieu, peut-être un « quatrième lieu ».

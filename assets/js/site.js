@@ -406,7 +406,17 @@ addEventListener('pageshow', e => {
 (function () {
   var vids = document.querySelectorAll('video.film');
   if (!vids.length) return;
-  function lire(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  /* Si le téléphone refuse la lecture automatique (iPhone en économie d'énergie…), la vidéo est montrée
+     comme une image animée : Safari lit le MP4 dans une balise img, en boucle et sans clic. */
+  function enImage(v) {
+    if (v.dataset.enImage) return; v.dataset.enImage = '1';
+    var i = new Image(); i.className = 'film';
+    i.alt = v.getAttribute('aria-label') || '';
+    if (v.getAttribute('width')) { i.width = +v.getAttribute('width'); i.height = +v.getAttribute('height'); }
+    i.onload = function () { if (io) io.unobserve(v); v.replaceWith(i); };
+    i.src = v.currentSrc || v.src;
+  }
+  function lire(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () { enImage(v); }); }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) lire(e.target); });
   }, { threshold: 0.1 }) : null;

@@ -49,13 +49,13 @@ figures:
   logiciels: Dessin à la main
   etroit: true
 - images:
-  - /assets/img/ecole-de-la-clairiere/01-plan-masse.webp
+  - /assets/img/ecole-de-la-clairiere/01-plan-masse-v2.webp
   legende: Plan masse
   legende_en: Site plan
   logiciels: Archicad
   etroit: true
 - images:
-  - /assets/img/ecole-de-la-clairiere/02-plan-rdc.webp
+  - /assets/img/ecole-de-la-clairiere/02-plan-rdc-v2.webp
   legende: Plan du rez-de-chaussée
   legende_en: Ground floor plan
   logiciels: Autocad

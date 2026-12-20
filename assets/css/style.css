@@ -425,5 +425,5 @@ main[data-effet="pate"] .ecran-titre h1 { position: relative; }
 .suite b[data-effet="phare"] { position: relative; display: inline-block; }
 main[data-effet="phare"] .ecran-titre h1 { position: relative; }
 phare-h { position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 50%; opacity: 0; mix-blend-mode: multiply;
-  background: radial-gradient(circle, rgba(178, 236, 238, .78) 0%, rgba(178, 236, 238, .62) 52%, rgba(178, 236, 238, .3) 62%, rgba(178, 236, 238, 0) 69%); }
+  background: radial-gradient(circle, rgba(236, 233, 225, .9) 0%, rgba(236, 233, 225, .8) 54%, rgba(236, 233, 225, .4) 63%, rgba(236, 233, 225, 0) 69%); }
 phare-h.phare-page { position: fixed; z-index: 40; }

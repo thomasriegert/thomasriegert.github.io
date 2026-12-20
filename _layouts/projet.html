@@ -10,7 +10,8 @@ layout: default
 {% assign suiv = liste[is] %}
 {% assign blocs = content | split: '<!-- ecran -->' %}
 
-<main class="projet"{% if page.ovni %} data-ovni{% endif %}{% if page.effet %} data-effet="{{ page.effet }}"{% endif %}>
+<main class="projet"{% if page.effet %} data-effet="{{ page.effet }}"{% endif %}>
+{% if page.effet == 'machina' or prec.effet == 'machina' or suiv.effet == 'machina' %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bungee&family=Cinzel+Decorative:wght@700&family=Lobster&family=Major+Mono+Display&family=Monoton&family=Pacifico&family=Press+Start+2P&family=Righteous&family=Shrikhand&family=UnifrakturMaguntia&family=VT323&display=swap">{% endif %}
   {% comment %} Écran 1 : titre, sous-titre et image principale, rien d'autre {% endcomment %}
   <section class="ecran ecran-titre">
     <div class="p-tete apparait">
@@ -89,7 +90,7 @@ layout: default
 
   {% endunless %}
   <nav class="suite">
-    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.bilingue %} / <span lang="en">Previous</span>{% endif %}</span><b>{{ prec.title }}</b></a>
-    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.bilingue %} / <span lang="en">Next</span>{% endif %} →</span><b>{{ suiv.title }}</b></a>
+    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.bilingue %} / <span lang="en">Previous</span>{% endif %}</span><b{% if prec.effet %} data-effet="{{ prec.effet }}"{% endif %}>{{ prec.title }}</b></a>
+    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.bilingue %} / <span lang="en">Next</span>{% endif %} →</span><b{% if suiv.effet %} data-effet="{{ suiv.effet }}"{% endif %}>{{ suiv.title }}</b></a>
   </nav>
 </main>

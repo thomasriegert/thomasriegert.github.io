@@ -388,11 +388,42 @@ a.lien-labo:hover, a.lien-labo:focus-visible { text-decoration-color: currentCol
 .ecran-doc video.film, .ecran-doc img.film { display: block; max-width: 100%; width: auto; height: auto; max-height: 100cqh; background: #fff; }
 .ecran-doc img.film { width: 100%; object-fit: contain; }
 /* Sentient City : lettres non identifiées (la vraie lettre reste, invisible ; la remplaçante est posée dessus) */
-html.ovni :is(.entete, main.projet) { font-kerning: none; font-variant-ligatures: none; }
+html.ovni :is(.entete, main.projet), .suite b[data-effet="ovni"] { font-kerning: none; font-variant-ligatures: none; }
 ovni-l { display: inline !important; position: relative; color: transparent !important; }
 ovni-l::after { content: attr(data-c); position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: var(--c); font: inherit; letter-spacing: 0; }
 /* It's about space! : titre malaxé par deux « mains » (canevas WebGL posé sur le titre, le texte reste en place) */
 main[data-effet="pate"] .ecran-titre h1 { position: relative; }
-main[data-effet="pate"] .suite b { position: relative; display: inline-block; }
+.suite b[data-effet="pate"] { position: relative; display: inline-block; }
 .pate-pret { color: transparent !important; }
 .pate-toile { position: absolute; pointer-events: none; }
+/* Competition Ex Machina : typographie changeante et brouillage de diffusion vintage */
+.suite b[data-effet="machina"] { display: inline-block; }
+.machina { display: inline-block; white-space: nowrap; position: relative; vertical-align: baseline; transform-origin: 0 70%; transform: scaleX(var(--sx, 1)); }
+.machina::after { content: ""; position: absolute; inset: -14% -4%; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, 140px 140px; }
+.machina.brouille { animation: brouille .4s steps(1, end); }
+.machina.brouille::after { animation: neige .4s steps(1, end); }
+@keyframes brouille {
+  0%   { transform: translate(-3px, 0) skewX(-6deg) scaleX(var(--sx, 1)); text-shadow: 2px 0 rgba(255,0,60,.75), -2px 0 rgba(0,190,255,.75); filter: blur(.4px); clip-path: inset(0 0 55% 0); }
+  12%  { transform: translate(5px, 1px) scaleX(var(--sx, 1)); clip-path: inset(42% 0 0 0); opacity: .7; }
+  24%  { transform: translate(-8px, -1px) skewX(10deg) scaleX(calc(var(--sx, 1) * 1.04)); clip-path: inset(15% 0 30% 0); text-shadow: -3px 0 rgba(255,0,60,.8), 3px 0 rgba(0,190,255,.8); opacity: 1; }
+  36%  { transform: translate(2px, 0) scaleX(var(--sx, 1)); clip-path: none; opacity: .35; filter: blur(1.2px); }
+  48%  { transform: translate(0, -2px) scaleY(1.12) scaleX(var(--sx, 1)); opacity: .9; filter: contrast(2) blur(.3px); text-shadow: none; }
+  60%  { transform: translate(4px, 0) skewX(-4deg) scaleX(var(--sx, 1)); clip-path: inset(0 0 22% 0); text-shadow: 2px 0 rgba(255,0,60,.6), -2px 0 rgba(0,190,255,.6); }
+  76%  { transform: translate(-1px, 0) scaleX(var(--sx, 1)); clip-path: none; opacity: .8; text-shadow: none; filter: blur(.4px); }
+  100% { transform: scaleX(var(--sx, 1)); text-shadow: none; filter: none; clip-path: none; opacity: 1; }
+}
+@keyframes neige {
+  0%   { opacity: .9; background-position: 0 0, 0 0; }
+  20%  { opacity: .7; background-position: 0 1px, 37px 61px; }
+  40%  { opacity: 1;  background-position: 0 2px, -53px 17px; }
+  60%  { opacity: .6; background-position: 0 0, 23px -41px; }
+  80%  { opacity: .35; background-position: 0 1px, -11px 29px; }
+  100% { opacity: 0; }
+}
+/* Document volontairement réduit (champ « reduit » de la figure), en mode ordinateur */
+@media (orientation: landscape) and (min-width: 761px) {
+  .ecran-doc .imgs[style*="--reduit"] img { max-height: calc(100cqh * var(--reduit)); max-width: calc(100% * var(--reduit)); }
+}

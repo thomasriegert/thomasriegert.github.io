@@ -431,21 +431,23 @@ addEventListener('pageshow', e => {
 /* Sentient City : des lettres sont « non identifiées » un instant (souvent « ? »), aux couleurs de l'image principale.
    La vraie lettre reste en place (invisible) et la remplaçante est posée par-dessus : rien ne bouge. */
 (function () {
-  var main = document.querySelector('main[data-ovni]');
+  var main = document.querySelector('main.projet');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('ovni');
+  var page = main.dataset.effet === 'ovni';                          // la page Sentient City elle-même
+  var lien = main.querySelector('.suite b[data-effet="ovni"]');      // ou un lien précédent / suivant vers elle
+  if (!page && !lien) return;
+  if (page) document.documentElement.classList.add('ovni');
   var COUL = ['#d60600', '#e5db00', '#2cd013', '#21c4df', '#df20de'];
   var LETTRES = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   var LETTRE = /[A-Za-zÀ-ÿ]/;
   /* par groupe : sélecteur, nombre moyen de lettres changées à chaque battement */
-  var GROUPES = [
+  var GROUPES = (page ? [
     ['.ecran-titre h1, .ecran-titre .chapeau, .ecran-titre .retour', 0.9],
     ['.ecran-texte .p-texte p', 4.5],                 /* texte (colonne de droite) : très présent */
     ['.ecran-texte dt, .ecran-texte dd', 1.2],       /* informations (colonne de gauche) : discret */
     ['.legende-fixe', 0.8],
-    ['.entete', 0.6],
-    ['.suite', 1]
-  ];
+    ['.entete', 0.6]
+  ] : []).concat([['.suite b[data-effet="ovni"]', 1]]);
   var hasard = function (n) { return Math.floor(Math.random() * n); };
   var visible = function (el) {
     var r = el.getBoundingClientRect();
@@ -494,9 +496,10 @@ addEventListener('pageshow', e => {
 /* It's about space! : le titre est malaxé par deux « mains » à des endroits au hasard (tirer, comprimer, étirer, tordre).
    Le vrai texte reste en place (transparent) ; un canevas WebGL posé dessus dessine sa version déformée. */
 (function () {
-  var main = document.querySelector('main[data-effet="pate"]');
+  var main = document.querySelector('main.projet');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  main.querySelectorAll('.ecran-titre h1, .suite b').forEach(malaxe);
+  if (main.dataset.effet === 'pate') malaxe(main.querySelector('.ecran-titre h1'));
+  main.querySelectorAll('.suite b[data-effet="pate"]').forEach(malaxe);
   function malaxe(h1) {
   var toile = document.createElement('canvas'); toile.className = 'pate-toile'; toile.setAttribute('aria-hidden', 'true');
   var gl = toile.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true });
@@ -578,4 +581,59 @@ addEventListener('pageshow', e => {
     if (lien) ['mouseenter', 'mouseleave'].forEach(function (ev) { lien.addEventListener(ev, function () { requestAnimationFrame(prepare); }); });
   });
   }
+})();
+
+/* Competition Ex Machina : « Ex Machina » change de typographie chaque seconde, avec un brouillage de diffusion
+   façon vieille télévision. Le titre garde sa place : sa hauteur est figée et le mot tient toujours dans sa largeur d'origine. */
+(function () {
+  var main = document.querySelector('main.projet');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cibles = [];
+  if (main.dataset.effet === 'machina') cibles.push(main.querySelector('.ecran-titre h1'));
+  main.querySelectorAll('.suite b[data-effet="machina"]').forEach(function (b) { cibles.push(b); });
+  if (!cibles.length) return;
+  var POLICES = ['', 'Pacifico', 'Monoton', 'Shrikhand', 'VT323', 'UnifrakturMaguntia', 'Bungee', 'Abril Fatface',
+    'Major Mono Display', 'Righteous', 'Cinzel Decorative', 'Press Start 2P', 'Lobster', 'Courier New'];
+  POLICES.forEach(function (f) { if (f && document.fonts) document.fonts.load('40px "' + f + '"', 'Ex Machina').catch(function () {}); });
+  function enveloppe(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+    while ((t = w.nextNode())) {
+      var i = t.data.indexOf('Ex Machina');
+      if (i < 0) continue;
+      var m = t.splitText(i); m.splitText('Ex Machina'.length);
+      var s = document.createElement('span'); s.className = 'machina'; s.textContent = m.data;
+      m.parentNode.replaceChild(s, m); return s;
+    }
+    var s2 = document.createElement('span'); s2.className = 'machina';
+    while (el.firstChild) s2.appendChild(el.firstChild); el.appendChild(s2); return s2;
+  }
+  function installe(el) {
+    var s = enveloppe(el), W0, police = '';
+    function mesure() {
+      s.style.fontFamily = ''; s.style.width = 'auto'; s.style.setProperty('--sx', 1); el.style.height = '';
+      W0 = s.offsetWidth; el.style.height = el.getBoundingClientRect().height + 'px'; s.style.width = W0 + 'px';
+      if (police) applique(police);
+    }
+    function applique(f) {
+      police = f;
+      s.style.width = 'auto'; s.style.fontFamily = f ? '"' + f + '", serif' : '';
+      var w = s.offsetWidth; s.style.width = W0 + 'px';
+      s.style.setProperty('--sx', Math.min(1, W0 / w).toFixed(3));
+    }
+    function brouille() {
+      var r = el.getBoundingClientRect();
+      if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+      s.classList.remove('brouille'); void s.offsetWidth; s.classList.add('brouille');
+      setTimeout(function () {
+        var f; do { f = POLICES[Math.floor(Math.random() * POLICES.length)]; } while (f === police);
+        applique(f);
+      }, 150);
+      setTimeout(function () { s.classList.remove('brouille'); }, 400);
+    }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+      mesure(); setInterval(brouille, 1000);
+      var minuteur; addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(mesure, 150); });
+    });
+  }
+  cibles.forEach(installe);
 })();

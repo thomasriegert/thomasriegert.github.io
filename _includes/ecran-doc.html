@@ -3,7 +3,7 @@
 {% assign lg = include.f.logiciels | default: include.f.outils %}
 <section class="ecran ecran-doc {{ include.classe }}">
   <figure class="fig">
-    <div class="imgs{% if include.f.etroit and nb == 1 %} etroit{% endif %}{% if include.f.haut %} haut{% endif %}" style="--n: {{ nb }}">
+    <div class="imgs{% if include.f.etroit and nb == 1 %} etroit{% endif %}{% if include.f.haut %} haut{% endif %}" style="--n: {{ nb }};{% if include.f.reduit %} --reduit: {{ include.f.reduit }};{% endif %}">
       {% for img in include.imgs %}{% assign img_tel = nil %}{% if include.tel %}{% assign img_tel = include.tel[forloop.index0] %}{% endif %}
       {% if img_tel %}<picture><source media="(orientation: portrait)" srcset="{{ img_tel | relative_url }}">{% endif %}<img src="{{ img | relative_url }}" alt="{{ include.f.legende }}" loading="lazy" data-zoom data-legende="{{ include.f.legende }}{% if include.f.legende_en %} / {{ include.f.legende_en }}{% endif %}{% if lg %} · {{ lg }}{% endif %}">{% if img_tel %}</picture>{% endif %}
       {% endfor %}

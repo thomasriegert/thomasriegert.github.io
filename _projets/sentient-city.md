@@ -1,5 +1,5 @@
 ---
-ovni: true
+effet: ovni
 title: Sentient City
 categorie: principal
 ordre: 1

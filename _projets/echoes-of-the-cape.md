@@ -43,30 +43,31 @@ figures:
   legende: Schéma d'implantation
   legende_en: Site diagram
   logiciels: Autocad
+  reduit: 0.5
 - images:
   - /assets/img/echoes-of-the-cape/02-plan-rez-de-chaussee-v2.webp
-  legende: Plan étendu, rez-de-chaussée
-  legende_en: Extended plan, ground floor
+  legende: Plan du rez-de-chaussée
+  legende_en: Ground floor plan
   logiciels: Autocad
 - images:
   - /assets/img/echoes-of-the-cape/03-phare-etages.webp
-  legende: Phare, premier et deuxième étages
-  legende_en: Lighthouse, first and second floors
+  legende: 1er et 2nd étages
+  legende_en: First and second floors
   logiciels: Autocad
 - images:
   - /assets/img/echoes-of-the-cape/04-coupe-deployee.webp
-  legende: Coupe déployée
-  legende_en: Unfolded section
+  legende: Coupe en baïonnette
+  legende_en: Offset section
   logiciels: Autocad
 - images:
   - /assets/img/echoes-of-the-cape/05-axonometrie-phare.webp
-  legende: Axonométrie du phare, circulation et exposition
-  legende_en: Lighthouse axonometry, circulation and exhibition
+  legende: Axonométrie du phare
+  legende_en: Lighthouse axonometry
   logiciels: Autocad
 - images:
   - /assets/img/echoes-of-the-cape/06-vue-du-cap.webp
-  legende: Vue du cap
-  legende_en: View of the cape
+  legende: Vue du promontoire
+  legende_en: View of the promontory
   logiciels: Rhino 8, D5 Render, Photoshop
 fenetre: /assets/img/echoes-of-the-cape/atelier-peintre.webp
 couverture: /assets/img/echoes-of-the-cape/atelier-peintre.webp

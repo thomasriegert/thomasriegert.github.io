@@ -1,4 +1,5 @@
 ---
+effet: machina
 title: Competition Ex Machina
 categorie: principal
 ordre: 0

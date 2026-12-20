@@ -601,10 +601,10 @@ addEventListener('pageshow', e => {
       var i = t.data.indexOf('Ex Machina');
       if (i < 0) continue;
       var m = t.splitText(i); m.splitText('Ex Machina'.length);
-      var s = document.createElement('span'); s.className = 'machina'; s.textContent = m.data;
+      var s = document.createElement('ex-machina'); s.className = 'machina'; s.textContent = m.data;
       m.parentNode.replaceChild(s, m); return s;
     }
-    var s2 = document.createElement('span'); s2.className = 'machina';
+    var s2 = document.createElement('ex-machina'); s2.className = 'machina';
     while (el.firstChild) s2.appendChild(el.firstChild); el.appendChild(s2); return s2;
   }
   function installe(el) {

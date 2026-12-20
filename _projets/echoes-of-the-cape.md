@@ -8,6 +8,7 @@ annee: '2025'
 saison: printemps
 sous_titre: Concours personnel, résidence d'artistes
 labo: Reuse Italy
+labo_url: https://www.reuseitaly.com
 bilingue: true
 nature: Résidence d'artistes
 atelier: Concours personnel
@@ -18,16 +19,26 @@ fiche:
   label_en: Context
   valeur: Concours personnel
   valeur_en: Personal competition
+- label: Studio / Laboratoire / Atelier
+  label_en: Studio / Laboratory
+  valeur: Reuse Italy
+  valeur_en: Reuse Italy
+  lien: https://www.reuseitaly.com
+- label: Collaborateurs
+  label_en: Collaborators
+  valeur: <a class="lien-labo" href="https://linktr.ee/thomascany" target="_blank" rel="noopener">Thomas Cany</a>
+  valeur_en: <a class="lien-labo" href="https://linktr.ee/thomascany" target="_blank" rel="noopener">Thomas Cany</a>
 - label: Année
   label_en: Year
   valeur: Printemps 2025
   valeur_en: Spring 2025
 - label: Lieu
+  label_en: Location
   valeur: Punta Campanella, Italie
+  valeur_en: Punta Campanella, Italy
 - label: Programme
-  valeur: Résidence pour quatre artistes, réemploi d'un ancien phare et de ses alentours
-- label: Sites
-  valeur: '1. Ancien temple d''Athéna : scène en plein air, studio de danse<br>2. Ancien phare : atelier de sculpture et de peinture, espace d''exposition, phare<br>3. Ancienne demeure romaine : annexe partagée, terrasse publique<br>4. Anciennes tours de guet, grotte des Sirènes : logements (du bas vers le haut : peintre, sculpteur ; danseur, écrivain)'
+  valeur: Quatre logements d'artistes, quatre ateliers consacrés chacun à un art différent, une pièce de vie commune et un espace d'exposition
+  valeur_en: Four artists' homes, four studios each devoted to a different art, a shared living room and an exhibition space
 figures:
 - images:
   - /assets/img/eoc_axo.webp

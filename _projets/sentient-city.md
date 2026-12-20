@@ -113,25 +113,25 @@ figures:
   largeur: 2400
   hauteur: 704
 - images:
-  - /assets/img/sentient-city/maquette-commugny.webp
-  - /assets/img/sentient-city/maquette-rolle.webp
-  - /assets/img/sentient-city/maquette-villeneuve.webp
+  - /assets/img/sentient-city/maquette-commugny-v2.webp
+  - /assets/img/sentient-city/maquette-rolle-v2.webp
+  - /assets/img/sentient-city/maquette-villeneuve-v2.webp
   legende: OVNIs
   legende_en: UFOs
   logiciels: Maquette, impression 3D
   ecrans_tel:
   - images:
-    - /assets/img/sentient-city/maquette-commugny.webp
+    - /assets/img/sentient-city/maquette-commugny-v2.webp
     legende: OVNI Commugny
     legende_en: UFO Commugny
     logiciels: Maquette, impression 3D
   - images:
-    - /assets/img/sentient-city/maquette-rolle.webp
+    - /assets/img/sentient-city/maquette-rolle-v2.webp
     legende: OVNI Rolle
     legende_en: UFO Rolle
     logiciels: Maquette, impression 3D
   - images:
-    - /assets/img/sentient-city/maquette-villeneuve.webp
+    - /assets/img/sentient-city/maquette-villeneuve-v2.webp
     legende: OVNI Villeneuve
     legende_en: UFO Villeneuve
     logiciels: Maquette, impression 3D

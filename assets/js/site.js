@@ -490,3 +490,89 @@ addEventListener('pageshow', e => {
     setTimeout(boucle, 180 + hasard(420));
   })();
 })();
+
+/* It's about space! : le titre est malaxé par deux « mains » à des endroits au hasard (tirer, comprimer, étirer, tordre).
+   Le vrai texte reste en place (transparent) ; un canevas WebGL posé dessus dessine sa version déformée. */
+(function () {
+  var main = document.querySelector('main[data-effet="pate"]');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h1 = main.querySelector('.ecran-titre h1');
+  if (!h1) return;
+  var toile = document.createElement('canvas'); toile.className = 'pate-toile'; toile.setAttribute('aria-hidden', 'true');
+  var gl = toile.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true });
+  if (!gl) return;
+  var VS = 'attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;uv.y=1.-uv.y;gl_Position=vec4(a,0.,1.);}';
+  var FS = 'precision highp float;uniform sampler2D t;uniform vec2 r;uniform vec4 m1,m2,o1,o2;varying vec2 uv;' +
+    'vec2 main_(vec2 p,vec4 m,vec4 o){vec2 d=p-m.xy;float w=exp(-dot(d,d)/(m.z*m.z))*m.w;float a=-w*o.z;' +
+    'vec2 q=mat2(cos(a),sin(a),-sin(a),cos(a))*d/(1.+w*o.w);return m.xy+q-w*o.xy;}' +
+    'void main(){vec2 p=uv*r;p=main_(p,m1,o1);p=main_(p,m2,o2);gl_FragColor=texture2D(t,p/r);}';
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+  var U = {}; ['t', 'r', 'm1', 'm2', 'o1', 'o2'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+  var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+
+  var W, H, M, taille, lettres = [];
+  function prepare() {
+    var cs = getComputedStyle(h1), dpr = Math.min(devicePixelRatio || 1, 3);
+    taille = parseFloat(cs.fontSize); M = Math.round(taille * .45);
+    var b = h1.getBoundingClientRect(); W = b.width + 2 * M; H = b.height + 2 * M;
+    toile.style.left = -M + 'px'; toile.style.top = -M + 'px'; toile.style.width = W + 'px'; toile.style.height = H + 'px';
+    toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr);
+    var c = document.createElement('canvas'); c.width = toile.width; c.height = toile.height;
+    var x = c.getContext('2d'); x.scale(dpr, dpr);
+    x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    x.fillStyle = h1.dataset.couleur || cs.color; h1.dataset.couleur = x.fillStyle;
+    x.textBaseline = 'alphabetic';
+    var asc = x.measureText('Hg').fontBoundingBoxAscent;
+    lettres = [];
+    var w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    while ((n = w.nextNode())) for (var i = 0; i < n.data.length; i++) {
+      if (!n.data[i].trim()) continue;
+      rg.setStart(n, i); rg.setEnd(n, i + 1); var r = rg.getBoundingClientRect();
+      var lx = r.left - b.left + M, top = r.top - b.top + M;
+      x.fillText(n.data[i], lx, top + (asc || r.height * .8));
+      lettres.push([lx + r.width / 2, top + r.height * .55]);
+    }
+    gl.viewport(0, 0, toile.width, toile.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+  }
+  /* une main : un endroit, un geste, une durée ; l'intensité monte puis redescend doucement */
+  var hasard = function (a, b) { return a + Math.random() * (b - a); };
+  function nouvelleMain(t, retard) {
+    var l = lettres[Math.floor(Math.random() * lettres.length)] || [W / 2, H / 2], g = Math.random(), o = [0, 0, 0, 0], k = taille;
+    if (g < .3) { var an = hasard(0, 6.283); o = [Math.cos(an) * k * .16, Math.sin(an) * k * .16, 0, 0]; }   // tirer
+    else if (g < .55) o = [0, 0, 0, hasard(-.28, -.18)];                                                       // comprimer
+    else if (g < .75) o = [0, 0, 0, hasard(.22, .34)];                                                         // étirer
+    else o = [0, 0, (Math.random() < .5 ? -1 : 1) * hasard(.25, .4), 0];                                       // tordre
+    return { x: l[0] + hasard(-.2, .2) * k, y: l[1] + hasard(-.15, .15) * k, r: k * hasard(.45, .7), o: o,
+      t0: t + (retard || 0), d: hasard(2200, 3600) };
+  }
+  var mains = [], actif = false, demarre = false;
+  function image(t) {
+    if (!actif) { demarre = false; return; }
+    for (var i = 0; i < 2; i++) {
+      var m = mains[i]; if (!m || t > m.t0 + m.d) m = mains[i] = nouvelleMain(t, hasard(200, 1200));
+      var u = Math.max(0, Math.min(1, (t - m.t0) / m.d)), e = Math.pow(Math.sin(Math.PI * u), 2);
+      gl.uniform4f(i ? U.m2 : U.m1, m.x, m.y, m.r, e);
+      gl.uniform4f(i ? U.o2 : U.o1, m.o[0], m.o[1], m.o[2], m.o[3]);
+    }
+    gl.uniform2f(U.r, W, H); gl.uniform1i(U.t, 0);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(image);
+  }
+  function lance() { if (actif && !demarre) { demarre = true; requestAnimationFrame(image); } }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    prepare(); h1.appendChild(toile); h1.classList.add('pate-pret');
+    var minuteur; addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { prepare(); mains = []; }, 150); });
+    new IntersectionObserver(function (es) { actif = es[0].isIntersecting && !document.hidden; lance(); }).observe(h1);
+    document.addEventListener('visibilitychange', function () { actif = !document.hidden; lance(); });
+  });
+})();

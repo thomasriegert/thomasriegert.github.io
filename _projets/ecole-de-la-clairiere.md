@@ -60,7 +60,7 @@ figures:
   legende_en: Ground floor plan
   logiciels: Autocad
 - images:
-  - /assets/img/ecole-de-la-clairiere/03-plan-r1-coupe.webp
+  - /assets/img/ecole-de-la-clairiere/03-plan-r1-coupe-v2.webp
   legende: Plan du 1er étage et coupe
   legende_en: First floor plan and section
   logiciels: Autocad

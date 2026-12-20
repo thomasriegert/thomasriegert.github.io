@@ -7,7 +7,7 @@
     <img src="{{ p.fenetre | relative_url }}" alt="{{ p.title }}"{% if p.zone_fenetre %} class="zone-img"{% endif %}{% if p.cadrage or p.cadrage_carre %} style="{% if p.cadrage %}--cadrage: {{ p.cadrage }};{% endif %}{% if p.cadrage_carre %} --cadrage-carre: {{ p.cadrage_carre }};{% endif %}"{% endif %}>
     <div class="info">
       <span class="annee">{% if p.saison %}{{ p.saison | capitalize }} {% endif %}{{ p.annee }}{% if p.statut %} · {{ p.statut }}{% endif %}</span>
-      <h2>{{ p.title }}</h2>
+      <h2>{% if p.titre_court %}{{ p.title | remove: p.titre_court | strip }}<br>{{ p.titre_court }}{% else %}{{ p.title }}{% endif %}</h2>
       {% comment %} nature du projet, atelier ou laboratoire, école {% endcomment %}
       <p>{{ p.nature | default: p.sous_titre }}{% assign at = p.atelier | default: p.labo %}{% if at %}<br>{{ at }}{% endif %}{% if p.ecole %}<br>{{ p.ecole }}{% endif %}</p>
       <span class="voir">Voir en détail</span>

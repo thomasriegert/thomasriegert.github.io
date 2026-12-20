@@ -266,8 +266,7 @@ addEventListener('pageshow', e => {
 });
 
 // Légende unique des documents (grand écran) : elle reste en place en bas de l'écran pendant que
-// les documents glissent derrière, et ses lettres tournent comme les palettes d'un tableau d'affichage
-// pour devenir la légende du document suivant. Au dernier document, elle repart avec lui.
+// les documents glissent derrière, et passe d'un titre à l'autre par un fondu rapide. Au dernier document, elle repart avec lui.
 {
   const tous = [...document.querySelectorAll('.ecran-doc')];
   if (tous.length) {
@@ -329,32 +328,10 @@ addEventListener('pageshow', e => {
       const moi = ++jeton;
       if (!avant || !ancienne || calme.matches) { ancienne?.remove(); return; }
 
-      // les palettes de l'ancienne légende se rabattent, de gauche à droite
-      const vieilles = [...ancienne.querySelectorAll('.pal')];
-      vieilles.forEach((c, i) => c.animate(
-        { transform: ['rotateX(0)', 'rotateX(90deg)'], opacity: [1, 0] },
-        { duration: 110, delay: Math.min(i * 9, 260), easing: 'ease-in', fill: 'forwards' }));
-      setTimeout(() => ancienne.remove(), 420);
-
-      // puis chaque palette de la nouvelle tourne deux ou trois fois avant de s'arrêter sur la bonne lettre
-      [...nouvelle.querySelectorAll('.pal-ligne')].forEach((l, n) => {
-        [...l.children].forEach((c, i) => {
-          const fin = c.textContent;
-          c.style.width = c.getBoundingClientRect().width + 'px';   // la palette garde la largeur de sa lettre
-          if (fin === '\u00a0') return;
-          c.style.opacity = 0;
-          const tours = 2 + Math.floor(Math.random() * 2);
-          const depart = 90 + Math.min(i * 14, 380) + n * 60;
-          for (let t = 0; t <= tours; t++) {
-            setTimeout(() => {
-              if (moi !== jeton && !nouvelle.isConnected) return;
-              c.style.opacity = '';
-              c.textContent = t === tours ? fin : hasard();
-              c.animate({ transform: ['rotateX(-90deg)', 'rotateX(0)'] }, { duration: 85, easing: 'ease-out' });
-            }, depart + t * 85);
-          }
-        });
-      });
+      // fondu enchaîné rapide : l'ancienne légende s'efface pendant que la nouvelle apparaît
+      ancienne.animate({ opacity: [1, 0] }, { duration: 160, easing: 'ease-out', fill: 'forwards' });
+      setTimeout(() => ancienne.remove(), 200);
+      nouvelle.animate({ opacity: [0, 1] }, { duration: 200, delay: 60, easing: 'ease-in-out', fill: 'backwards' });
     };
 
     let attente = false;

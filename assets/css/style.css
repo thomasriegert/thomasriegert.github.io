@@ -425,11 +425,11 @@ main[data-effet="pate"] .ecran-titre h1 { position: relative; }
 .suite b[data-effet="phare"] { position: relative; display: inline-block; }
 main[data-effet="phare"] .ecran-titre h1 { position: relative; }
 phare-h { position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 50%; opacity: 0; mix-blend-mode: multiply;
-  background: radial-gradient(closest-side, rgba(255, 251, 226, .95) 0%, rgba(255, 251, 226, .85) 75%, rgba(255, 251, 226, .4) 90%, rgba(255, 251, 226, 0) 100%); }
+  background: radial-gradient(closest-side, rgba(255, 248, 188, .95) 0%, rgba(255, 248, 188, .85) 75%, rgba(255, 248, 188, .4) 90%, rgba(255, 248, 188, 0) 100%); }
 phare-h.phare-mot { z-index: 0; }
 /* le phare prend vie : faisceaux tournants, jaune très pâle */
 .ecran-doc .imgs { position: relative; }
-phare-scene { position: absolute; pointer-events: none; overflow: hidden; mix-blend-mode: multiply; container-type: size; --jaune: 255, 246, 205; }
+phare-scene { position: absolute; pointer-events: none; overflow: visible; mix-blend-mode: multiply; container-type: size; --jaune: 255, 246, 205; }
 phare-scene i { position: absolute; display: block; }
 phare-scene .pivot { left: var(--x); top: var(--y); width: 0; height: 0; }
 phare-scene.axo .pivot { transform: scaleY(.58); }
@@ -440,19 +440,6 @@ phare-scene.vivant .faisceau { animation: faisceau-on 1.2s ease .3s forwards, to
 phare-scene.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tourne-y 6s linear -2.7s infinite; }
 phare-scene.axo.vivant .faisceau { animation: faisceau-on 1.2s ease .3s forwards, tourne-z 6s linear .3s infinite; }
 phare-scene.axo.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tourne-z 6s linear -2.7s infinite; }
-/* vue du promontoire : la nuit tombe, puis le phare s'allume */
-phare-scene.nuit { mix-blend-mode: normal; --jaune: 255, 244, 200; }
-phare-scene.nuit .ombre { inset: 0; opacity: 0; background: rgba(8, 16, 42, .38);
-  -webkit-backdrop-filter: brightness(.42) saturate(.55); backdrop-filter: brightness(.42) saturate(.55); }
-phare-scene.nuit .lampe { left: var(--x); top: var(--y); width: 7cqw; height: 4.2cqw; transform: translate(-50%, -50%); border-radius: 40%; opacity: 0;
-  background: radial-gradient(closest-side, rgba(255, 250, 225, 1) 0%, rgba(var(--jaune), .75) 45%, rgba(var(--jaune), 0) 100%); }
-phare-scene.nuit .faisceau { width: 55cqw; height: 6cqw; margin-top: -3cqw;
-  background: linear-gradient(90deg, rgba(var(--jaune), .75), rgba(var(--jaune), .25) 55%, rgba(var(--jaune), 0)); }
-phare-scene.nuit.vivant .ombre { animation: tombe 4s ease-in-out .8s forwards; }
-phare-scene.nuit.vivant .lampe { animation: faisceau-on 1.5s ease 5s forwards; }
-phare-scene.nuit.vivant .faisceau { animation: faisceau-on 1.5s ease 5.6s forwards, tourne-y 7s linear 5.6s infinite; }
-phare-scene.nuit.vivant .f2 { animation: faisceau-on 1.5s ease 5.6s forwards, tourne-y 7s linear 2.1s infinite; }
-@keyframes tombe { to { opacity: 1; } }
 @keyframes faisceau-on { to { opacity: 1; } }
 @keyframes tourne-y { from { transform: perspective(900px) rotateY(0deg); } to { transform: perspective(900px) rotateY(-360deg); } }
 @keyframes tourne-z { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

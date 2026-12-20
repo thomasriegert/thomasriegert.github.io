@@ -62,7 +62,7 @@ layout: default
       <div class="p-texte">{{ langues[1] }}</div>
     </div>
     {% endif %}
-    <button class="texte-ouvrir" type="button">Développer le texte{% if langues.size > 1 %} / anglais{% endif %}</button>
+    <button class="texte-ouvrir" type="button" data-titre="{{ page.title | escape }}">Développer le texte{% if langues.size > 1 %} / <span lang="en">English</span>{% endif %}</button>
   </section>
 
   {% comment %} Écrans suivants du texte : séparés par un commentaire « ecran » dans le fichier du projet {% endcomment %}

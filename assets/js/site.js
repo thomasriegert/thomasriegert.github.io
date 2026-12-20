@@ -424,7 +424,10 @@ addEventListener('pageshow', e => {
     ['.ecran-texte .p-texte p', 4.5],                 /* texte (colonne de droite) : très présent */
     ['.ecran-texte dt, .ecran-texte dd', 1.2],       /* informations (colonne de gauche) : discret */
     ['.legende-fixe', 0.8],
-    ['.entete', 0.6]
+    ['.entete', 0.6],
+    ['.texte-feuille-titre', 0.9],
+    ['.texte-feuille .p-texte p', 4.5],
+    ['.texte-feuille dt, .texte-feuille dd', 1.2]
   ] : []).concat([['.suite b[data-effet="ovni"]', 1]]);
   var hasard = function (n) { return Math.floor(Math.random() * n); };
   var visible = function (el) {
@@ -478,6 +481,7 @@ addEventListener('pageshow', e => {
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (main.dataset.effet === 'pate') malaxe(main.querySelector('.ecran-titre h1'));
   main.querySelectorAll('.suite b[data-effet="pate"]').forEach(malaxe);
+  if (main.dataset.effet === 'pate') document.addEventListener('feuille', function (e) { if (e.detail.ouverte) malaxe(e.detail.titre); });
   function malaxe(h1) {
   var toile = document.createElement('canvas'); toile.className = 'pate-toile'; toile.setAttribute('aria-hidden', 'true');
   var gl = toile.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true });
@@ -538,7 +542,7 @@ addEventListener('pageshow', e => {
   }
   var mains = [], actif = false, demarre = false;
   function image(t) {
-    if (!actif) { demarre = false; return; }
+    if (!actif || !h1.isConnected) { demarre = false; return; }
     for (var i = 0; i < 2; i++) {
       var m = mains[i]; if (!m || t > m.t0 + m.d) m = mains[i] = nouvelleMain(t, hasard(200, 1200));
       var u = Math.max(0, Math.min(1, (t - m.t0) / m.d)), e = Math.pow(Math.sin(Math.PI * u), 2);
@@ -596,7 +600,9 @@ addEventListener('pageshow', e => {
       v.style.setProperty('--sx', Math.min(1, W0 / w).toFixed(3));
       v.style.setProperty('--dy', (r0.offsetTop - r1.offsetTop) + 'px');      // même ligne de base que le vrai mot
     }
+    var minuterie;
     function brouille() {
+      if (!el.isConnected) { clearInterval(minuterie); return; }
       var r = el.getBoundingClientRect();
       if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
       v.classList.remove('brouille'); void v.offsetWidth; v.classList.add('brouille');
@@ -607,11 +613,12 @@ addEventListener('pageshow', e => {
       setTimeout(function () { v.classList.remove('brouille'); }, 400);
     }
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-      s.classList.add('pret'); applique(''); setInterval(brouille, 1000);
+      s.classList.add('pret'); applique(''); minuterie = setInterval(brouille, 1000);
       var minuteur; addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { applique(police); }, 150); });
     });
   }
   cibles.forEach(installe);
+  if (main.dataset.effet === 'machina') document.addEventListener('feuille', function (e) { if (e.detail.ouverte) installe(e.detail.titre); });
 })();
 
 /* Echo IV : un projecteur, comme des extraterrestres qui cherchent activement quelqu'un.
@@ -659,11 +666,12 @@ addEventListener('pageshow', e => {
   var cibles = [];
   if (page) cibles.push(main.querySelector('.ecran-titre h1'));
   main.querySelectorAll('.suite b[data-effet="phare"]').forEach(function (b) { cibles.push(b); });
-  cibles.forEach(function (el) {
+  function projecteurTitre(el) {
     var h = document.createElement('phare-h'); h.setAttribute('aria-hidden', 'true'); el.appendChild(h);
     (async function boucle() {
       await dort(hasard(300, 1500));
       for (;;) {
+        if (!el.isConnected) return;
         var r = el.getBoundingClientRect();
         if (document.hidden || r.bottom < 0 || r.top > innerHeight) { await dort(500); continue; }
         var fs = parseFloat(getComputedStyle(el).fontSize);
@@ -673,13 +681,13 @@ addEventListener('pageshow', e => {
         await dort(hasard(4000, 6000));                                                          // obscurité : 4 à 6 s
       }
     })();
-  });
+  }
+  cibles.forEach(projecteurTitre);
   if (!page) return;
   var vu = function (el, f) { new IntersectionObserver(function (es) { f(es[0].isIntersecting); }, { threshold: .6 }).observe(el); };
 
   /* Écran du texte : le projecteur (le même que sur le titre, bien rond) suit un parcours écrit d'avance, de mot en mot */
-  var bloc = main.querySelector('.ecran-texte .p-texte');
-  if (bloc) {
+  function projecteurTexte(bloc) {
     bloc.style.position = 'relative';
     var ht = document.createElement('phare-h'); ht.className = 'phare-mot'; ht.setAttribute('aria-hidden', 'true'); bloc.appendChild(ht);
     var D = 0;
@@ -737,10 +745,19 @@ addEventListener('pageshow', e => {
         await dort(5000);
       }
     };
-    vu(main.querySelector('.ecran-texte'), function (oui) {
+    return function (oui) {
       jeton++; if (oui) parcours(jeton); else { ht.getAnimations().forEach(function (a) { a.cancel(); }); ht.style.opacity = 0; ici = null; }
-    });
+    };
   }
+  var blocPage = main.querySelector('.ecran-texte .p-texte');
+  if (blocPage) vu(main.querySelector('.ecran-texte'), projecteurTexte(blocPage));
+  var arretFeuille = null;
+  document.addEventListener('feuille', function (e) {                 // la feuille du texte (téléphone) a les mêmes effets
+    if (e.detail.ouverte) {
+      projecteurTitre(e.detail.titre);
+      var b = e.detail.feuille.querySelector('.p-texte'); if (b) { arretFeuille = projecteurTexte(b); arretFeuille(true); }
+    } else if (arretFeuille) { arretFeuille(false); arretFeuille = null; }
+  });
 
   /* Coupe et axonométrie : le phare prend vie (lanterne qui s'allume, faisceaux qui tournent) */
   main.querySelectorAll('phare-scene').forEach(function (sc) {
@@ -760,38 +777,62 @@ addEventListener('pageshow', e => {
   });
 })();
 
-/* Téléphone : l'écran du texte ne montre que la fiche en français ; le texte et la version anglaise
-   s'ouvrent dans une feuille détachée de la page, qu'on referme d'un geste. */
+/* Téléphone : l'écran du texte ne montre que la fiche en français ; la fiche, le texte et la version anglaise
+   s'ouvrent dans une feuille détachée de la page, avec les mêmes effets que la page. */
 (function () {
   var bouton = document.querySelector('.texte-ouvrir');
   if (!bouton) return;
   var ecran = bouton.closest('.ecran-texte'), html = document.documentElement, feuille = null;
+  var annonce = function (f, ouverte) {
+    document.dispatchEvent(new CustomEvent('feuille', { detail: { feuille: f, titre: f.querySelector('.texte-feuille-titre'), ouverte: ouverte } }));
+  };
   function ferme() {
     if (!feuille) return;
-    var f = feuille; feuille = null;
+    var f = feuille; feuille = null; annonce(f, false);
     f.animate({ transform: ['translateY(0)', 'translateY(100%)'] }, { duration: 320, easing: 'cubic-bezier(.4, 0, .9, .6)', fill: 'forwards' })
       .finished.then(function () { f.remove(); });
     html.classList.remove('lb-ouvert'); bouton.focus({ preventScroll: true });
   }
+  var propre = function (n) {                                       // copie sans les éléments ajoutés par les effets
+    n.querySelectorAll('ovni-l').forEach(function (o) { o.replaceWith(document.createTextNode(o.textContent)); });
+    n.querySelectorAll('.fin-texte, phare-h').forEach(function (o) { o.remove(); });
+    n.normalize(); return n;
+  };
   bouton.addEventListener('click', function () {
     feuille = document.createElement('div'); feuille.className = 'texte-feuille'; feuille.setAttribute('role', 'dialog'); feuille.setAttribute('aria-modal', 'true');
     var haut = document.createElement('div'); haut.className = 'texte-feuille-haut';
-    var titre = document.createElement('span'); titre.textContent = (document.querySelector('.ecran-titre h1') || {}).innerText || '';
-    var fermer = document.createElement('button'); fermer.type = 'button'; fermer.className = 'texte-fermer'; fermer.innerHTML = 'Fermer <span lang="en">/ Close</span>';
+    var titre = document.createElement('div'); titre.className = 'texte-feuille-titre'; titre.textContent = bouton.dataset.titre || '';
+    var fermer = document.createElement('button'); fermer.type = 'button'; fermer.className = 'texte-fermer'; fermer.setAttribute('aria-label', 'Fermer / Close'); fermer.textContent = '×';
     fermer.addEventListener('click', ferme);
     haut.append(titre, fermer);
     var corps = document.createElement('div'); corps.className = 'texte-feuille-corps';
-    var fr = ecran.querySelector('.p-corps:not(.en) .p-texte'), en = ecran.querySelector('.p-corps.en');
-    if (fr) corps.appendChild(fr.cloneNode(true));
-    if (en) corps.appendChild(en.cloneNode(true));
-    corps.querySelectorAll('.fin-texte, phare-h, ovni-l').forEach(function (n) { n.remove(); });
+    ecran.querySelectorAll('.p-corps').forEach(function (c) { corps.appendChild(propre(c.cloneNode(true))); });
     feuille.append(haut, corps);
     document.body.appendChild(feuille);
     html.classList.add('lb-ouvert');
     feuille.animate({ transform: ['translateY(100%)', 'translateY(0)'] }, { duration: 380, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    if (window.ajusteLignes) window.ajusteLignes(feuille);
+    annonce(feuille, true);
     fermer.focus({ preventScroll: true });
   });
   addEventListener('keydown', function (e) {                       // Échap referme la feuille (et ne quitte pas le projet)
     if (feuille && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); ferme(); }
   }, true);
+})();
+
+/* Phrases qui doivent tenir sur une seule ligne quoi qu'il arrive : réduites juste assez si la colonne est trop étroite */
+(function () {
+  function ajuste(racine) {
+    (racine || document).querySelectorAll('.une-ligne').forEach(function (s) {
+      s.style.fontSize = '';
+      var pw = s.parentElement.clientWidth; if (!pw) return;
+      var w = s.getBoundingClientRect().width;
+      if (w > pw) s.style.fontSize = (parseFloat(getComputedStyle(s).fontSize) * pw / w * .98) + 'px';
+    });
+  }
+  window.ajusteLignes = ajuste;
+  var m; addEventListener('resize', function () { clearTimeout(m); m = setTimeout(function () { ajuste(); }, 120); });
+  addEventListener('load', function () { ajuste(); });
+  if (document.fonts) document.fonts.ready.then(function () { ajuste(); });
+  ajuste();
 })();

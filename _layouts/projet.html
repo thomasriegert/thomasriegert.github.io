@@ -18,7 +18,7 @@ layout: default
       <h1>{{ page.title }}</h1>
       <p class="chapeau">{{ page.sous_titre }}{% if page.labo %} – {% if page.labo_url %}<a class="lien-labo" href="{{ page.labo_url }}" target="_blank" rel="noopener">{{ page.labo }}</a>{% else %}{{ page.labo }}{% endif %}{% endif %}, {% if page.saison %}{{ page.saison }} {% endif %}{{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
-    {% if page.chantier %}
+    {% capture chantier_html %}
     <div class="chantier" role="status">
       <div class="chantier-ruban" aria-hidden="true"></div>
       <div class="chantier-texte">
@@ -28,6 +28,9 @@ layout: default
       </div>
       <div class="chantier-ruban" aria-hidden="true"></div>
     </div>
+    {% endcapture %}
+    {% if page.chantier and page.chantier_image != true %}
+    {{ chantier_html }}
     {% elsif page.couverture %}
     {% assign ratio = page.couverture_largeur | times: 1.0 | divided_by: page.couverture_hauteur %}
     {% assign zs = '' %}{% if page.zone_couverture %}{% assign z = page.zone_couverture %}{% capture zs %}--rw: {{ z[2] | minus: z[0] }}; --rh: {{ z[3] | minus: z[1] }}; --cx: {{ z[0] | plus: z[2] | divided_by: 2.0 }}; --cy: {{ z[1] | plus: z[3] | divided_by: 2.0 }}; --ratio: {{ ratio }};{% endcapture %}{% endif %}
@@ -36,6 +39,9 @@ layout: default
     </figure>
     {% endif %}
   </section>
+  {% if page.chantier and page.chantier_image %}<section class="ecran ecran-chantier">
+{{ chantier_html }}
+  </section>{% endif %}
   {% unless page.chantier %}
 
   {% comment %} Écran 2 : fiche et texte en deux colonnes {% endcomment %}

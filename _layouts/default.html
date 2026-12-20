@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% if page.collection == 'projets' and page.couverture and page.chantier != true %}<link rel="expect" href="#hero" blocking="render">{% endif %}
+  {% if page.collection == 'projets' and page.couverture %}{% if page.chantier != true or page.chantier_image %}<link rel="expect" href="#hero" blocking="render">{% endif %}{% endif %}
   <script>
     document.documentElement.classList.add('js');
     // une page projet s'ouvre toujours en haut, sur l'écran du titre (sauf retour arrière)

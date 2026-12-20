@@ -1,19 +1,27 @@
 ---
 title: Echoes of the Cape
 categorie: principal
-chantier: true  # page en travaux : passer à false (ou retirer) pour afficher le contenu
-cadrage_carre: center 73%
+chantier: true
+chantier_image: true
 ordre: 3
 annee: '2025'
-sous_titre: Concours personnel « Reuse Italy »
+saison: printemps
+sous_titre: Concours personnel, résidence d'artistes
+labo: Reuse Italy
+bilingue: true
+nature: Résidence d'artistes
+atelier: Concours personnel
+ecole: Reuse Italy
 lieu: Punta Campanella, Italie
-couverture: /assets/img/eoc_render.webp
-legende_couverture: Simulation, vue aérienne · Rhino 8, D5 Render, Photoshop
 fiche:
 - label: Cadre
-  valeur: Concours personnel « Reuse Italy »
+  label_en: Context
+  valeur: Concours personnel
+  valeur_en: Personal competition
 - label: Année
-  valeur: '2025'
+  label_en: Year
+  valeur: Printemps 2025
+  valeur_en: Spring 2025
 - label: Lieu
   valeur: Punta Campanella, Italie
 - label: Programme
@@ -35,9 +43,26 @@ figures:
   - /assets/img/eoc_section1.webp
   legende: Coupe longitudinale
   outils: Autocad
-fenetre: /assets/img/fenetres/echoes-of-the-cape.webp
-couverture_largeur: 2200
-couverture_hauteur: 1319
+fenetre: /assets/img/echoes-of-the-cape/atelier-peintre.webp
+couverture: /assets/img/echoes-of-the-cape/atelier-peintre.webp
+legende_couverture: Atelier du peintre
+couverture_largeur: 3000
+couverture_hauteur: 2085
+zone_fenetre:
+- 0.345
+- 0.187
+- 0.559
+- 0.957
+zone_couverture:
+- 0.241
+- 0.327
+- 0.927
+- 0.809
+zone_carre:
+- 0.399
+- 0.315
+- 0.764
+- 0.853
 ---
 
 Ce projet est une proposition au concours « Reuse Italy », 2025. Il visait à redonner vie à un lieu chargé de mythes, en créant des espaces dédiés à quatre artistes : le danseur sur le promontoire, le sculpteur au contact de la pierre et de la terre, l'écrivain dans un espace suspendu, et le peintre ouvert sur le grand paysage. Chaque espace reflète l'inspiration de ses occupants tout en s'inscrivant dans la cohérence du site.

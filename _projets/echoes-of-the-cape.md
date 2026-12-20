@@ -73,6 +73,10 @@ figures:
   legende: Vue du promontoire
   legende_en: View of the promontory
   logiciels: Rhino 8, D5 Render, Photoshop
+  phare:
+  - 0.5756
+  - 0.553
+  phare_vue: nuit
 fenetre: /assets/img/echoes-of-the-cape/atelier-peintre.webp
 couverture: /assets/img/echoes-of-the-cape/atelier-peintre.webp
 legende_couverture: Atelier du peintre

@@ -677,61 +677,63 @@ addEventListener('pageshow', e => {
   if (!page) return;
   var vu = function (el, f) { new IntersectionObserver(function (es) { f(es[0].isIntersecting); }, { threshold: .6 }).observe(el); };
 
-  /* Écran du texte : le projecteur suit un parcours écrit d'avance, de mot en mot */
+  /* Écran du texte : le projecteur (le même que sur le titre, bien rond) suit un parcours écrit d'avance, de mot en mot */
   var bloc = main.querySelector('.ecran-texte .p-texte');
   if (bloc) {
     bloc.style.position = 'relative';
     var ht = document.createElement('phare-h'); ht.className = 'phare-mot'; ht.setAttribute('aria-hidden', 'true'); bloc.appendChild(ht);
-    var mot = function (phrase, m) {                       // le mot m, dans la première occurrence de la phrase
+    var D = 0;
+    var mot = function (phrase, m) {                       // centre du mot m, dans la première occurrence de la phrase
       var w = document.createTreeWalker(bloc, NodeFilter.SHOW_TEXT), t;
       while ((t = w.nextNode())) {
         var i = t.data.indexOf(phrase); if (i < 0) continue;
         var k = i + phrase.indexOf(m), rg = document.createRange(); rg.setStart(t, k); rg.setEnd(t, k + m.length);
-        var r = rg.getBoundingClientRect(), b = bloc.getBoundingClientRect(), fs = parseFloat(getComputedStyle(t.parentNode).fontSize);
-        var lw = r.width + fs * 1.1, lh = fs * 1.9;
-        return { x: r.left - b.left + r.width / 2 - lw / 2, y: r.top - b.top + r.height / 2 - lh / 2, w: lw, h: lh };
+        var r = rg.getBoundingClientRect(), b = bloc.getBoundingClientRect();
+        D = parseFloat(getComputedStyle(t.parentNode).fontSize) * 3.6;
+        return [r.left - b.left + r.width / 2 - D / 2, r.top - b.top + r.height / 2 - D / 2];
       }
       return null;
     };
-    var cadre = function (z, j) { return { transform: 'translate(' + (z.x + hasard(-j, j)) + 'px,' + (z.y + hasard(-j, j)) + 'px)', width: z.w + 'px', height: z.h + 'px' }; };
     var ici = null, jeton = 0;
-    var vers = function (z, ms) {                                       // glisse en tremblant vers une nouvelle zone
-      var k = [], a = ici || z;
-      for (var i = 0; i <= 6; i++) {
-        var u = i / 6, j = (i === 0 || i === 6) ? 0 : z.h * .12;
-        k.push(cadre({ x: a.x + (z.x - a.x) * u, y: a.y + (z.y - a.y) * u, w: a.w + (z.w - a.w) * u, h: a.h + (z.h - a.h) * u }, j));
-      }
-      ici = z; return ht.animate(k, { duration: ms, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' }).finished;
+    var bond = async function (q) {                                    // bond nerveux puis hésitation tremblante
+      await ht.animate(trajet(ici[0], ici[1], q[0], q[1], D * .04, 6), { duration: hasard(320, 520), easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' }).finished;
+      ici = q;
     };
-    var reste = function (ms) {                                         // reste sur le mot, en tremblant un peu
-      var k = []; for (var i = 0; i <= 8; i++) k.push(cadre(ici, i === 0 || i === 8 ? 0 : ici.h * .05));
-      return ht.animate(k, { duration: ms, fill: 'forwards' }).finished;
+    var hesite = function (ms) { return ht.animate(trajet(ici[0], ici[1], ici[0], ici[1], D * .03, 7), { duration: ms, fill: 'forwards' }).finished; };
+    var allume = function (q) {
+      ici = q; ht.style.width = ht.style.height = D + 'px';
+      ht.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)';
+      return ht.animate({ opacity: [0, 1] }, { duration: 50, fill: 'forwards' }).finished;   // s'allume d'un coup
     };
-    var allume = function (z) { ici = z; ht.animate([cadre(z, 0), cadre(z, 0)], { duration: 1, fill: 'forwards' }); return ht.animate({ opacity: [0, 1] }, { duration: 60, fill: 'forwards' }).finished; };
-    var eteint = function (ms) { return ht.animate({ opacity: [1, 0] }, { duration: ms || 180, fill: 'forwards' }).finished; };
+    var echappe = async function () {                                  // s'échappe comme sur le titre
+      var a = hasard(0, 6.283), loin = D * hasard(2.5, 4);
+      var e = ht.animate(trajet(ici[0], ici[1], ici[0] + Math.cos(a) * loin, ici[1] + Math.sin(a) * loin, D * .08, 8),
+        { duration: 650, easing: 'cubic-bezier(.5, 0, .9, .5)', fill: 'forwards' });
+      ht.animate({ opacity: [1, 1, 0] }, { duration: 650, fill: 'forwards' });
+      await e.finished; ht.getAnimations().forEach(function (x) { x.cancel(); }); ht.style.opacity = 0;
+    };
     var parcours = async function (moi) {
       var ok = function () { return moi === jeton; };
-      var suite = async function (mots) {                                // s'allume sur le premier, puis passe aux suivants
-        var z = mot.apply(null, mots[0]); if (!z || !ok()) return; await allume(z); await reste(1100);
-        for (var i = 1; i < mots.length; i++) { if (!ok()) return; var z2 = mot.apply(null, mots[i]); if (!z2) continue; await vers(z2, hasard(420, 600)); await reste(1100); }
-        if (ok()) await eteint();
+      var suite = async function (mots) {
+        var q = mot.apply(null, mots[0]); if (!q || !ok()) return; await allume(q); await hesite(1000);
+        for (var i = 1; i < mots.length; i++) { if (!ok()) return; var q2 = mot.apply(null, mots[i]); if (!q2) continue; await bond(q2); await hesite(1000); }
+        if (ok()) await echappe();
       };
       while (ok()) {
         await dort(2000); if (!ok()) return;
         await suite([['quatre artistes', 'quatre'], ['quatre artistes', 'artistes']]);
         await dort(1000); if (!ok()) return;
-        await suite([['le sculpteur', 'sculpteur'], ['le peintre', 'peintre']]);
+        await suite([['le sculpteur', 'sculpteur'], ["l'écrivain", 'écrivain'], ['le danseur', 'danseur'], ['le peintre', 'peintre']]);
         await dort(2000); if (!ok()) return;
-        await suite([['tour restaurée', 'tour'], ['tour restaurée', 'restaurée'], ['ruban de circulation', 'ruban de circulation']]);
+        await suite([['tour restaurée', 'tour'], ['tour restaurée', 'restaurée'], ['ruban de circulation', 'ruban'], ['ruban de circulation', 'circulation']]);
         await dort(3000); if (!ok()) return;
-        var z = mot('un écho', 'écho'); if (!z) return;                 // l'écho, de façon dramatique
-        ici = z;
-        ht.animate([{ transform: 'translate(' + z.x + 'px,' + z.y + 'px) scale(3)', width: z.w + 'px', height: z.h + 'px' },
-          { transform: 'translate(' + z.x + 'px,' + z.y + 'px) scale(1)', width: z.w + 'px', height: z.h + 'px' }],
+        var q = mot('un écho', 'écho'); if (!q) return;                   // l'écho, de façon dramatique
+        ici = q; ht.style.width = ht.style.height = D + 'px';
+        ht.animate([{ transform: 'translate(' + q[0] + 'px,' + q[1] + 'px) scale(2.6)' }, { transform: 'translate(' + q[0] + 'px,' + q[1] + 'px) scale(1)' }],
           { duration: 700, easing: 'cubic-bezier(.2, .8, .2, 1.15)', fill: 'forwards' });
-        await ht.animate({ opacity: [0, 1, .25, 1, .5, 1] }, { duration: 700, fill: 'forwards' }).finished;
-        if (!ok()) return; await reste(3200); if (!ok()) return;
-        await eteint(700);
+        await ht.animate({ opacity: [0, 1, .3, 1, .55, 1] }, { duration: 700, fill: 'forwards' }).finished;
+        if (!ok()) return; await hesite(3200); if (!ok()) return;
+        await echappe();
         await dort(5000);
       }
     };

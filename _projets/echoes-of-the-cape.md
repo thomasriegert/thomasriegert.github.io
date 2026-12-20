@@ -55,11 +55,19 @@ figures:
   legende: Coupe en baïonnette
   legende_en: Offset section
   logiciels: Autocad
+  phare:
+  - 0.323
+  - 0.13
+  phare_vue: coupe
 - images:
   - /assets/img/echoes-of-the-cape/05-axonometrie-phare.webp
   legende: Axonométrie du phare
   legende_en: Lighthouse axonometry
   logiciels: Autocad
+  phare:
+  - 0.392
+  - 0.29
+  phare_vue: axo
 - images:
   - /assets/img/echoes-of-the-cape/06-vue-du-cap.webp
   legende: Vue du promontoire

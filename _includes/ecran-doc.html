@@ -7,6 +7,7 @@
       {% for img in include.imgs %}{% assign img_tel = nil %}{% if include.tel %}{% assign img_tel = include.tel[forloop.index0] %}{% endif %}
       {% if img_tel %}<picture><source media="(orientation: portrait)" srcset="{{ img_tel | relative_url }}">{% endif %}<img src="{{ img | relative_url }}" alt="{{ include.f.legende }}" loading="lazy" data-zoom data-legende="{{ include.f.legende }}{% if include.f.legende_en %} / {{ include.f.legende_en }}{% endif %}{% if lg %} · {{ lg }}{% endif %}">{% if img_tel %}</picture>{% endif %}
       {% endfor %}
+      {% if include.f.phare %}<phare-scene class="{{ include.f.phare_vue }}" aria-hidden="true" style="--x: {{ include.f.phare[0] | times: 100 }}%; --y: {{ include.f.phare[1] | times: 100 }}%;"><i class="lueur"></i><i class="pivot"><i class="faisceau"></i><i class="faisceau f2"></i></i></phare-scene>{% endif %}
       {% if include.f.film %}<video class="film" src="{{ include.f.film | relative_url }}" poster="{{ include.f.film | replace: '.mp4', '-affiche.webp' | relative_url }}" data-anim="{{ include.f.film | replace: '.mp4', '-anim.webp' | relative_url }}"{% if include.f.largeur %} width="{{ include.f.largeur }}" height="{{ include.f.hauteur }}"{% endif %} autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="{{ include.f.legende }}"></video>{% endif %}
       {% for v in include.f.videos %}
       <a class="video" href="{{ v.url }}" target="_blank" rel="noopener">

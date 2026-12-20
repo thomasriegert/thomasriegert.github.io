@@ -425,5 +425,29 @@ main[data-effet="pate"] .ecran-titre h1 { position: relative; }
 .suite b[data-effet="phare"] { position: relative; display: inline-block; }
 main[data-effet="phare"] .ecran-titre h1 { position: relative; }
 phare-h { position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 50%; opacity: 0; mix-blend-mode: multiply;
-  background: radial-gradient(circle, rgba(236, 233, 225, .9) 0%, rgba(236, 233, 225, .8) 54%, rgba(236, 233, 225, .4) 63%, rgba(236, 233, 225, 0) 69%); }
-phare-h.phare-page { position: fixed; z-index: 40; }
+  background: radial-gradient(closest-side, rgba(255, 243, 170, .95) 0%, rgba(255, 243, 170, .85) 75%, rgba(255, 243, 170, .4) 90%, rgba(255, 243, 170, 0) 100%); }
+phare-h.phare-mot { z-index: 0; }
+/* le phare prend vie : lanterne et faisceaux tournants, en jaune pâle */
+.ecran-doc .imgs { position: relative; }
+phare-scene { position: absolute; pointer-events: none; overflow: hidden; mix-blend-mode: multiply; --jaune: 255, 238, 150; }
+phare-scene i { position: absolute; display: block; }
+phare-scene .lueur { left: var(--x); top: var(--y); width: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, rgba(var(--jaune), 1) 0%, rgba(var(--jaune), .7) 35%, rgba(var(--jaune), 0) 100%); }
+phare-scene.axo .lueur { width: 34%; }
+phare-scene .pivot { left: var(--x); top: var(--y); width: 0; height: 0; }
+phare-scene.axo .pivot { transform: scaleY(.58); }
+phare-scene .faisceau { left: 0; top: 0; width: 60cqw; height: 9cqw; margin-top: -4.5cqw; transform-origin: 0 50%; opacity: 0;
+  background: linear-gradient(90deg, rgba(var(--jaune), .95), rgba(var(--jaune), .35) 60%, rgba(var(--jaune), 0));
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%); }
+phare-scene { container-type: size; }
+phare-scene.vivant .lueur { animation: lanterne-on 1.1s steps(1, end) forwards, lanterne 3.2s ease-in-out 1.1s infinite; }
+phare-scene.vivant .faisceau { animation: faisceau-on .8s ease 1s forwards, tourne-y 6s linear 1s infinite; }
+phare-scene.vivant .f2 { animation: faisceau-on .8s ease 1s forwards, tourne-y 6s linear -2s infinite; }
+phare-scene.axo.vivant .faisceau { animation: faisceau-on .8s ease 1s forwards, tourne-z 6s linear 1s infinite; }
+phare-scene.axo.vivant .f2 { animation: faisceau-on .8s ease 1s forwards, tourne-z 6s linear -2s infinite; }
+@keyframes lanterne-on { 0% { opacity: .9; } 10% { opacity: 0; } 22% { opacity: .7; } 30% { opacity: .1; } 45% { opacity: 1; } 55% { opacity: .4; } 70%, 100% { opacity: 1; } }
+@keyframes lanterne { 0%, 100% { opacity: 1; } 50% { opacity: .75; } }
+@keyframes faisceau-on { to { opacity: 1; } }
+@keyframes tourne-y { from { transform: perspective(900px) rotateY(0deg); } to { transform: perspective(900px) rotateY(-360deg); } }
+@keyframes tourne-z { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { phare-scene { display: none; } }

@@ -674,17 +674,86 @@ addEventListener('pageshow', e => {
       }
     })();
   });
-  /* de temps en temps, n'importe où sur l'écran de la page Echo IV (pas sur le premier écran, qui a déjà son titre) */
   if (!page) return;
-  var hp = document.createElement('phare-h'); hp.className = 'phare-page'; hp.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(hp);
-  var titre = main.querySelector('.ecran-titre');
-  (async function () {
-    for (;;) {
-      await dort(hasard(9000, 20000));
-      if (document.hidden || titre.getBoundingClientRect().bottom > innerHeight * .3) continue;
-      var m = 80;
-      await recherche(hp, { x: m, y: m + 40, w: innerWidth - 2 * m, h: innerHeight - 2 * m - 40 }, hasard(170, 240));
-    }
-  })();
+  var vu = function (el, f) { new IntersectionObserver(function (es) { f(es[0].isIntersecting); }, { threshold: .6 }).observe(el); };
+
+  /* Écran du texte : le projecteur suit un parcours écrit d'avance, de mot en mot */
+  var bloc = main.querySelector('.ecran-texte .p-texte');
+  if (bloc) {
+    bloc.style.position = 'relative';
+    var ht = document.createElement('phare-h'); ht.className = 'phare-mot'; ht.setAttribute('aria-hidden', 'true'); bloc.appendChild(ht);
+    var mot = function (phrase, m) {                       // le mot m, dans la première occurrence de la phrase
+      var w = document.createTreeWalker(bloc, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) {
+        var i = t.data.indexOf(phrase); if (i < 0) continue;
+        var k = i + phrase.indexOf(m), rg = document.createRange(); rg.setStart(t, k); rg.setEnd(t, k + m.length);
+        var r = rg.getBoundingClientRect(), b = bloc.getBoundingClientRect(), fs = parseFloat(getComputedStyle(t.parentNode).fontSize);
+        var lw = r.width + fs * 1.1, lh = fs * 1.9;
+        return { x: r.left - b.left + r.width / 2 - lw / 2, y: r.top - b.top + r.height / 2 - lh / 2, w: lw, h: lh };
+      }
+      return null;
+    };
+    var cadre = function (z, j) { return { transform: 'translate(' + (z.x + hasard(-j, j)) + 'px,' + (z.y + hasard(-j, j)) + 'px)', width: z.w + 'px', height: z.h + 'px' }; };
+    var ici = null, jeton = 0;
+    var vers = function (z, ms) {                                       // glisse en tremblant vers une nouvelle zone
+      var k = [], a = ici || z;
+      for (var i = 0; i <= 6; i++) {
+        var u = i / 6, j = (i === 0 || i === 6) ? 0 : z.h * .12;
+        k.push(cadre({ x: a.x + (z.x - a.x) * u, y: a.y + (z.y - a.y) * u, w: a.w + (z.w - a.w) * u, h: a.h + (z.h - a.h) * u }, j));
+      }
+      ici = z; return ht.animate(k, { duration: ms, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' }).finished;
+    };
+    var reste = function (ms) {                                         // reste sur le mot, en tremblant un peu
+      var k = []; for (var i = 0; i <= 8; i++) k.push(cadre(ici, i === 0 || i === 8 ? 0 : ici.h * .05));
+      return ht.animate(k, { duration: ms, fill: 'forwards' }).finished;
+    };
+    var allume = function (z) { ici = z; ht.animate([cadre(z, 0), cadre(z, 0)], { duration: 1, fill: 'forwards' }); return ht.animate({ opacity: [0, 1] }, { duration: 60, fill: 'forwards' }).finished; };
+    var eteint = function (ms) { return ht.animate({ opacity: [1, 0] }, { duration: ms || 180, fill: 'forwards' }).finished; };
+    var parcours = async function (moi) {
+      var ok = function () { return moi === jeton; };
+      var suite = async function (mots) {                                // s'allume sur le premier, puis passe aux suivants
+        var z = mot.apply(null, mots[0]); if (!z || !ok()) return; await allume(z); await reste(1100);
+        for (var i = 1; i < mots.length; i++) { if (!ok()) return; var z2 = mot.apply(null, mots[i]); if (!z2) continue; await vers(z2, hasard(420, 600)); await reste(1100); }
+        if (ok()) await eteint();
+      };
+      while (ok()) {
+        await dort(2000); if (!ok()) return;
+        await suite([['quatre artistes', 'quatre'], ['quatre artistes', 'artistes']]);
+        await dort(1000); if (!ok()) return;
+        await suite([['le sculpteur', 'sculpteur'], ['le peintre', 'peintre']]);
+        await dort(2000); if (!ok()) return;
+        await suite([['tour restaurée', 'tour'], ['tour restaurée', 'restaurée'], ['ruban de circulation', 'ruban de circulation']]);
+        await dort(3000); if (!ok()) return;
+        var z = mot('un écho', 'écho'); if (!z) return;                 // l'écho, de façon dramatique
+        ici = z;
+        ht.animate([{ transform: 'translate(' + z.x + 'px,' + z.y + 'px) scale(3)', width: z.w + 'px', height: z.h + 'px' },
+          { transform: 'translate(' + z.x + 'px,' + z.y + 'px) scale(1)', width: z.w + 'px', height: z.h + 'px' }],
+          { duration: 700, easing: 'cubic-bezier(.2, .8, .2, 1.15)', fill: 'forwards' });
+        await ht.animate({ opacity: [0, 1, .25, 1, .5, 1] }, { duration: 700, fill: 'forwards' }).finished;
+        if (!ok()) return; await reste(3200); if (!ok()) return;
+        await eteint(700);
+        await dort(5000);
+      }
+    };
+    vu(main.querySelector('.ecran-texte'), function (oui) {
+      jeton++; if (oui) parcours(jeton); else { ht.getAnimations().forEach(function (a) { a.cancel(); }); ht.style.opacity = 0; ici = null; }
+    });
+  }
+
+  /* Coupe et axonométrie : le phare prend vie (lanterne qui s'allume, faisceaux qui tournent) */
+  main.querySelectorAll('phare-scene').forEach(function (sc) {
+    var img = sc.parentNode.querySelector('img'), ecran = sc.closest('.ecran-doc');
+    var place = function () {
+      sc.style.left = img.offsetLeft + 'px'; sc.style.top = img.offsetTop + 'px';
+      sc.style.width = img.offsetWidth + 'px'; sc.style.height = img.offsetHeight + 'px';
+    };
+    if (window.ResizeObserver) new ResizeObserver(place).observe(img);
+    img.addEventListener('load', place); place();
+    var minuteur;
+    vu(ecran, function (oui) {
+      clearTimeout(minuteur);
+      if (oui) { place(); minuteur = setTimeout(function () { sc.classList.add('vivant'); }, 700); }
+      else sc.classList.remove('vivant');
+    });
+  });
 })();

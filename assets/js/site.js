@@ -635,8 +635,11 @@ addEventListener('pageshow', e => {
         var r = el.getBoundingClientRect();
         if (document.hidden || r.bottom < 0 || r.top > innerHeight) { await dort(500); continue; }
         var fs = parseFloat(getComputedStyle(el).fontSize), d = fs * 1.9;
+        var rg = document.createRange(); rg.setStartBefore(el.firstChild); rg.setEndBefore(h);
+        var t = rg.getBoundingClientRect();                                                     // l'étendue du texte lui-même
         h.style.width = h.style.height = d + 'px';
-        h.style.left = (hasard(0, r.width) - d / 2) + 'px'; h.style.top = (r.height / 2 + hasard(-.25, .25) * fs - d / 2) + 'px';
+        h.style.left = (t.left - r.left + hasard(0, t.width) - d / 2) + 'px';
+        h.style.top = (t.top - r.top + t.height / 2 + hasard(-.25, .25) * fs - d / 2) + 'px';
         h.animate({ opacity: [0, 1] }, { duration: 70, fill: 'forwards' });                    // s'allume d'un coup
         await dort(1000);                                                                        // reste immobile
         var a = hasard(0, 6.283), loin = fs * hasard(2.5, 4);

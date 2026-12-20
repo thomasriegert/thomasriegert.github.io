@@ -29,6 +29,7 @@ fiche:
   label_en: Collaborators
   valeur: Raphaël Hadorn
   valeur_en: Raphaël Hadorn
+  lien: https://livingarchives.epfl.ch/projects/?type=Project&sort=date%E2%96%BC&search=Rapha%C3%ABl+Pascal+Hadorn
 - label: Année
   label_en: Year
   valeur: Automne 2026

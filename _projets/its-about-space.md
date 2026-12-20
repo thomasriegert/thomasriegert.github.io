@@ -20,8 +20,9 @@ fiche:
   lien: https://www.scheideggerkeller.ch
 - label: Collaborateurs
   label_en: Collaborators
-  valeur: Matteo Schurmann
-  valeur_en: Matteo Schurmann
+  valeur: Matteo Schürmann
+  valeur_en: Matteo Schürmann
+  lien: https://livingarchives.epfl.ch/projects/?author=5260
 - label: Année
   label_en: Year
   valeur: Automne 2025

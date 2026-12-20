@@ -4,11 +4,11 @@ categorie: principal
 ordre: 1
 annee: '2026'
 saison: printemps
-sous_titre: Exercice théorique, réhabilitation de lieux de culte
+sous_titre: Exercice théorique, lieux en devenir
 labo: Laboratoire LDM, EPFL
 labo_url: https://www.epfl.ch/labs/ldm/
 bilingue: true
-nature: Réhabilitation de lieux de culte
+nature: Lieux en devenir
 atelier: Laboratoire LDM
 ecole: EPFL
 fiche:
@@ -29,6 +29,13 @@ fiche:
   label_en: Year
   valeur: Printemps 2026
   valeur_en: Spring 2026
+- label: Lieu
+  label_en: Location
+  valeur: Arc lémanique nord, Genève & Vaud, Suisse
+  valeur_en: Northern Lake Geneva arc, Geneva & Vaud, Switzerland
+- label: Programme
+  valeur: Non défini
+  valeur_en: Undefined
 fenetre: /assets/img/sentient-city/axonometrie-principale.webp
 couverture: /assets/img/sentient-city/axonometrie-principale.webp
 couverture_largeur: 4961
@@ -48,6 +55,7 @@ zone_carre:
 - 0.413
 - 0.577
 - 0.682
+lieu: Arc lémanique nord, Genève & Vaud, Suisse
 ---
 
 <!-- en -->

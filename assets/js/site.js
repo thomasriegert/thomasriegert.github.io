@@ -440,7 +440,8 @@ addEventListener('pageshow', e => {
   /* par groupe : sélecteur, nombre moyen de lettres changées à chaque battement */
   var GROUPES = [
     ['.ecran-titre h1, .ecran-titre .chapeau, .ecran-titre .retour', 0.9],
-    ['.ecran-texte dt, .ecran-texte dd, .ecran-texte p', 5],
+    ['.ecran-texte .p-texte p', 11],                 /* texte (colonne de droite) : très présent */
+    ['.ecran-texte dt, .ecran-texte dd', 1.2],       /* informations (colonne de gauche) : discret */
     ['.legende-fixe', 0.8],
     ['.entete', 0.6],
     ['.suite', 1]

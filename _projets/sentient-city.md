@@ -4,11 +4,11 @@ categorie: principal
 ordre: 1
 annee: '2026'
 saison: printemps
-sous_titre: Exercice théorique, ce qui n'a pas encore de nom
+sous_titre: Exercice théorique, non identifié
 labo: Laboratoire LDM, EPFL
 labo_url: https://www.epfl.ch/labs/ldm/
 bilingue: true
-nature: Ce qui n'a pas encore de nom
+nature: Non identifié
 atelier: Laboratoire LDM
 ecole: EPFL
 fiche:
@@ -36,8 +36,8 @@ fiche:
 - label: Programme
   valeur: Non défini
   valeur_en: Undefined
-fenetre: /assets/img/sentient-city/axonometrie-principale.webp
-couverture: /assets/img/sentient-city/axonometrie-principale.webp
+fenetre: /assets/img/sentient-city/axonometrie-principale-v2.webp
+couverture: /assets/img/sentient-city/axonometrie-principale-v2.webp
 couverture_largeur: 4961
 couverture_hauteur: 3508
 zone_fenetre:

@@ -62,42 +62,42 @@ figures:
   legende_en: Module axonometry
   logiciels: Rhino
 - images:
-  - /assets/img/sentient-city/commugny-bureau-v2.webp
+  - /assets/img/sentient-city/commugny-bureau-v3.webp
   images_tel:
-  - /assets/img/sentient-city/commugny-tel-v2.webp
+  - /assets/img/sentient-city/commugny-tel-v3.webp
   legende: Plans et coupes, Commugny
   legende_en: Plans and sections, Commugny
   logiciels: Autocad
 - images:
-  - /assets/img/sentient-city/rolle-bureau-v2.webp
+  - /assets/img/sentient-city/rolle-bureau-v3.webp
   images_tel:
-  - /assets/img/sentient-city/rolle-tel-v2.webp
+  - /assets/img/sentient-city/rolle-tel-v3.webp
   legende: Plans et coupes, Rolle
   legende_en: Plans and sections, Rolle
   logiciels: Autocad
 - images:
-  - /assets/img/sentient-city/villeneuve-bureau-v2.webp
+  - /assets/img/sentient-city/villeneuve-bureau-v3.webp
   images_tel:
-  - /assets/img/sentient-city/villeneuve-tel-v2.webp
+  - /assets/img/sentient-city/villeneuve-tel-v3.webp
   legende: Plans et coupes, Villeneuve
   legende_en: Plans and sections, Villeneuve
   logiciels: Autocad
 - film: /assets/img/sentient-city/sequences-bureau.mp4
-  legende: Axonométries, Commugny, Rolle et Villeneuve
-  legende_en: Axonometries, Commugny, Rolle and Villeneuve
+  legende: Axonométries tournoyantes
+  legende_en: Whirling axonometries
   logiciels: Rhino
   films_tel:
   - film: /assets/img/sentient-city/sequence-commugny-tel.mp4
-    legende: Axonométrie, Commugny
-    legende_en: Axonometry, Commugny
+    legende: Axonométrie tournoyante, Commugny
+    legende_en: Whirling axonometry, Commugny
     logiciels: Rhino
   - film: /assets/img/sentient-city/sequence-rolle-tel.mp4
-    legende: Axonométrie, Rolle
-    legende_en: Axonometry, Rolle
+    legende: Axonométrie tournoyante, Rolle
+    legende_en: Whirling axonometry, Rolle
     logiciels: Rhino
   - film: /assets/img/sentient-city/sequence-villeneuve-tel.mp4
-    legende: Axonométrie, Villeneuve
-    legende_en: Axonometry, Villeneuve
+    legende: Axonométrie tournoyante, Villeneuve
+    legende_en: Whirling axonometry, Villeneuve
     logiciels: Rhino
 ---
 

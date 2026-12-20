@@ -386,3 +386,4 @@ a.lien-labo:hover, a.lien-labo:focus-visible { text-decoration-color: currentCol
 
 /* Film en boucle dans un écran de document (comme une image) */
 .ecran-doc video.film, .ecran-doc img.film { display: block; max-width: 100%; width: auto; height: auto; max-height: 100cqh; background: #fff; }
+.ecran-doc img.film { width: 100%; object-fit: contain; }

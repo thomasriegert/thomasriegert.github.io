@@ -10,7 +10,7 @@ layout: default
 {% assign suiv = liste[is] %}
 {% assign blocs = content | split: '<!-- ecran -->' %}
 
-<main class="projet">
+<main class="projet"{% if page.ovni %} data-ovni{% endif %}>
 
   {% comment %} Écran 1 : titre, sous-titre et image principale, rien d'autre {% endcomment %}
   <section class="ecran ecran-titre">

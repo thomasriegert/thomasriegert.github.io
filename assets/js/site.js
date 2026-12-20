@@ -427,3 +427,50 @@ addEventListener('pageshow', e => {
     v.addEventListener('click', function () { lire(v); });
   });
 })();
+
+/* Sentient City : des lettres sont « non identifiées » un instant (souvent « ? »), aux couleurs de l'image principale */
+(function () {
+  var main = document.querySelector('main[data-ovni]');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var COUL = ['#d60600', '#e5db00', '#2cd013', '#21c4df', '#df20de'];
+  var LETTRES = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var CIBLES = 'h1, .chapeau, .retour, .ecran-texte dt, .ecran-texte dd, .ecran-texte p, .legende-fixe, .suite';
+  var hasard = function (n) { return Math.floor(Math.random() * n); };
+  var visible = function (el) {
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+  };
+  function noeuds() {
+    var res = [];
+    main.querySelectorAll(CIBLES).forEach(function (el) {
+      if (!visible(el)) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) {
+        if (t.parentNode.closest('.ovni-lettre')) continue;
+        if (/[A-Za-zÀ-ÿ]/.test(t.data)) res.push(t);
+      }
+    });
+    return res;
+  }
+  function change() {
+    var ns = noeuds(); if (!ns.length) return;
+    var t = ns[hasard(ns.length)], pos = [];
+    for (var i = 0; i < t.data.length; i++) if (/[A-Za-zÀ-ÿ]/.test(t.data[i])) pos.push(i);
+    if (!pos.length) return;
+    var i0 = pos[hasard(pos.length)], orig = t.data[i0];
+    var milieu = t.splitText(i0); milieu.splitText(1);
+    var s = document.createElement('span'); s.className = 'ovni-lettre'; s.textContent = orig;
+    milieu.parentNode.replaceChild(s, milieu);
+    s.style.width = s.getBoundingClientRect().width + 'px';         // même largeur : le texte ne bouge pas
+    var c = Math.random() < 0.45 ? '?' : LETTRES[hasard(LETTRES.length)];
+    s.textContent = c; s.style.color = COUL[hasard(COUL.length)];
+    setTimeout(function () {
+      if (!s.isConnected) return;
+      var p = s.parentNode; p.replaceChild(document.createTextNode(orig), s); p.normalize();
+    }, 350 + hasard(1100));
+  }
+  (function boucle() {
+    if (!document.hidden) { change(); if (Math.random() < 0.3) change(); }
+    setTimeout(boucle, 180 + hasard(420));
+  })();
+})();

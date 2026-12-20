@@ -34,10 +34,10 @@ fiche:
   valeur: Arc lémanique nord, Genève & Vaud, Suisse
   valeur_en: Northern Lake Geneva arc, Geneva & Vaud, Switzerland
 - label: Programme
-  valeur: Non défini
-  valeur_en: Undefined
-fenetre: /assets/img/sentient-city/axonometrie-principale-v2.webp
-couverture: /assets/img/sentient-city/axonometrie-principale-v2.webp
+  valeur: Objet volant non identifié, OVNI
+  valeur_en: Unidentified flying object, UFO
+fenetre: /assets/img/sentient-city/axonometrie-principale-v3.webp
+couverture: /assets/img/sentient-city/axonometrie-principale-v3.webp
 couverture_largeur: 4961
 couverture_hauteur: 3508
 zone_fenetre:

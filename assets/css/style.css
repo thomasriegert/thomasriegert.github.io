@@ -450,7 +450,7 @@ phare-scene.axo.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tour
 @media (max-width: 760px), (orientation: portrait) {
   .ecran-texte .p-corps:not(.en) .p-texte, .ecran-texte .p-corps.en { display: none; }
   .texte-ouvrir { display: block; margin: 18px 0 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
-    font: 14px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; scroll-snap-align: end; }
+    font: 14px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
 }
 .texte-feuille { position: fixed; inset: 0; z-index: 60; background: var(--fond); display: flex; flex-direction: column; }
 .texte-feuille-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px var(--marge) 14px; border-bottom: 1px solid var(--trait); }

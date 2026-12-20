@@ -1,4 +1,5 @@
 ---
+effet: phare
 title: Echo IV
 categorie: principal
 ordre: 3

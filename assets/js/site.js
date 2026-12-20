@@ -613,3 +613,50 @@ addEventListener('pageshow', e => {
   }
   cibles.forEach(installe);
 })();
+
+/* Echo IV : la lumière du phare.
+   - Titre (et mentions d'Echo IV en précédent / suivant) : un halo rond s'allume d'un coup à un endroit au hasard,
+     reste une seconde, puis s'échappe dans une direction au hasard en s'éteignant ; deux secondes d'obscurité, et ça recommence.
+   - Sur ordinateur, sur la page Echo IV : un halo suit la souris tant qu'elle bouge (sauf sur le premier écran). */
+(function () {
+  var main = document.querySelector('main.projet');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var page = main.dataset.effet === 'phare';
+  var cibles = [];
+  if (page) cibles.push(main.querySelector('.ecran-titre h1'));
+  main.querySelectorAll('.suite b[data-effet="phare"]').forEach(function (b) { cibles.push(b); });
+  var hasard = function (a, b) { return a + Math.random() * (b - a); };
+  var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  cibles.forEach(function (el) {
+    var h = document.createElement('phare-h'); h.setAttribute('aria-hidden', 'true'); el.appendChild(h);
+    (async function boucle() {
+      await dort(hasard(300, 1500));
+      for (;;) {
+        var r = el.getBoundingClientRect();
+        if (document.hidden || r.bottom < 0 || r.top > innerHeight) { await dort(500); continue; }
+        var fs = parseFloat(getComputedStyle(el).fontSize), d = fs * 1.9;
+        h.style.width = h.style.height = d + 'px';
+        h.style.left = (hasard(0, r.width) - d / 2) + 'px'; h.style.top = (r.height / 2 + hasard(-.25, .25) * fs - d / 2) + 'px';
+        h.animate({ opacity: [0, 1] }, { duration: 70, fill: 'forwards' });                    // s'allume d'un coup
+        await dort(1000);                                                                        // reste immobile
+        var a = hasard(0, 6.283), loin = fs * hasard(2.5, 4);
+        await h.animate({ transform: ['translate(0,0)', 'translate(' + Math.cos(a) * loin + 'px,' + Math.sin(a) * loin + 'px)'], opacity: [1, 0] },
+          { duration: 750, easing: 'cubic-bezier(.4, 0, .9, .6)', fill: 'forwards' }).finished;  // s'échappe
+        h.getAnimations().forEach(function (x) { x.cancel(); }); h.style.opacity = 0;
+        await dort(2000);                                                                        // obscurité
+      }
+    })();
+  });
+  /* halo qui suit la souris (ordinateur seulement, page Echo IV) */
+  if (!page || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var halo = document.createElement('div'); halo.className = 'phare-souris'; halo.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(halo);
+  var minuteur;
+  addEventListener('mousemove', function (e) {
+    halo.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    var titre = document.elementsFromPoint(e.clientX, e.clientY).some(function (n) { return n.classList && n.classList.contains('ecran-titre'); });
+    halo.classList.toggle('allume', !titre);
+    clearTimeout(minuteur); minuteur = setTimeout(function () { halo.classList.remove('allume'); }, 220);
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { halo.classList.remove('allume'); });
+})();

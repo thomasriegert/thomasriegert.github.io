@@ -82,6 +82,23 @@ figures:
   legende: Plans et coupes, Villeneuve
   legende_en: Plans and sections, Villeneuve
   logiciels: Autocad
+- film: /assets/img/sentient-city/sequences-bureau.mp4
+  legende: Axonométries, Commugny, Rolle et Villeneuve
+  legende_en: Axonometries, Commugny, Rolle and Villeneuve
+  logiciels: Rhino
+  films_tel:
+  - film: /assets/img/sentient-city/sequence-commugny-tel.mp4
+    legende: Axonométrie, Commugny
+    legende_en: Axonometry, Commugny
+    logiciels: Rhino
+  - film: /assets/img/sentient-city/sequence-rolle-tel.mp4
+    legende: Axonométrie, Rolle
+    legende_en: Axonometry, Rolle
+    logiciels: Rhino
+  - film: /assets/img/sentient-city/sequence-villeneuve-tel.mp4
+    legende: Axonométrie, Villeneuve
+    legende_en: Axonometry, Villeneuve
+    logiciels: Rhino
 ---
 
 Sur la rive nord du Léman, plus de 325 églises et temples jalonnent le territoire, mais les fidèles s'en éloignent : en vingt ans, les pratiquants ont diminué de près des deux tiers. Ce sont surtout les plus jeunes qui ne s'y retrouvent plus. Plutôt qu'un lieu chargé de sens, ils cherchent des espaces sans définition ni connotation, ouverts à des usages pluriels : au-delà du tiers-lieu, peut-être un « quatrième lieu ».

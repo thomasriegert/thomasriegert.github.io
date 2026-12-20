@@ -67,7 +67,10 @@ layout: default
 
   {% comment %} Un écran par document {% endcomment %}
   {% for f in page.figures %}
-  {% if f.telephone == 'separe' and f.images.size > 1 %}
+  {% if f.films_tel %}
+  {% include ecran-doc.html f=f classe="seulement-ordi" %}
+  {% for t in f.films_tel %}{% include ecran-doc.html f=t classe="seulement-tel" %}{% endfor %}
+  {% elsif f.telephone == 'separe' and f.images.size > 1 %}
   {% comment %} Mode ordinateur : les images côte à côte ; mode téléphone : une image par écran, même légende {% endcomment %}
   {% include ecran-doc.html f=f imgs=f.images tel=f.images_tel classe="seulement-ordi" %}
   {% for img in f.images %}{% assign une = img | split: '|||' %}

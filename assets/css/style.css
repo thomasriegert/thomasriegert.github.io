@@ -391,3 +391,7 @@ a.lien-labo:hover, a.lien-labo:focus-visible { text-decoration-color: currentCol
 html.ovni :is(.entete, main.projet) { font-kerning: none; font-variant-ligatures: none; }
 ovni-l { display: inline !important; position: relative; color: transparent !important; }
 ovni-l::after { content: attr(data-c); position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: var(--c); font: inherit; letter-spacing: 0; }
+/* It's about space! : titre malaxé comme de la pâte à modeler */
+.filtres { position: absolute; width: 0; height: 0; overflow: hidden; }
+main[data-effet="pate"] .ecran-titre h1 { filter: url(#pate); }
+@media (prefers-reduced-motion: reduce) { main[data-effet="pate"] .ecran-titre h1 { filter: none; } }

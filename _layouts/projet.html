@@ -10,7 +10,20 @@ layout: default
 {% assign suiv = liste[is] %}
 {% assign blocs = content | split: '<!-- ecran -->' %}
 
-<main class="projet"{% if page.ovni %} data-ovni{% endif %}>
+<main class="projet"{% if page.ovni %} data-ovni{% endif %}{% if page.effet %} data-effet="{{ page.effet }}"{% endif %}>
+{% if page.effet == 'pate' %}
+  {% comment %} It's about space! : le titre se malaxe comme de la pâte à modeler (effet visuel seulement, rien ne bouge autour) {% endcomment %}
+  <svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="pate" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="4" result="bruit">
+        <animate attributeName="baseFrequency" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" keyTimes="0;.35;.7;1" values="0.011 0.017;0.017 0.01;0.009 0.014;0.011 0.017"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="bruit" xChannelSelector="R" yChannelSelector="G" scale="7">
+        <animate attributeName="scale" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="5;9;5"/>
+      </feDisplacementMap>
+    </filter>
+  </svg>
+{% endif %}
 
   {% comment %} Écran 1 : titre, sous-titre et image principale, rien d'autre {% endcomment %}
   <section class="ecran ecran-titre">

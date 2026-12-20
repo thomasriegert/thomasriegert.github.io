@@ -616,7 +616,7 @@ addEventListener('pageshow', e => {
 
 /* Echo IV : un projecteur, comme des extraterrestres qui cherchent activement quelqu'un.
    Le halo s'allume d'un coup, fouille par petits bonds tremblants, puis s'échappe dans une direction au hasard ;
-   deux secondes d'obscurité, et ça recommence. Sur le titre (et les mentions d'Echo IV en précédent / suivant),
+   quatre à six secondes d'obscurité, et ça recommence. Sur le titre (et les mentions d'Echo IV en précédent / suivant),
    et de temps en temps, sur la page Echo IV, n'importe où sur l'écran que l'on regarde. */
 (function () {
   var main = document.querySelector('main.projet');
@@ -670,7 +670,7 @@ addEventListener('pageshow', e => {
         var rg = document.createRange(); rg.setStartBefore(el.firstChild); rg.setEndBefore(h);
         var t = rg.getBoundingClientRect();
         await recherche(h, { x: t.left - r.left, y: t.top - r.top + t.height / 2 - fs * .3, w: t.width, h: fs * .6 }, fs * 1.5);
-        await dort(2000);
+        await dort(hasard(4000, 6000));                                                          // obscurité : 4 à 6 s
       }
     })();
   });

@@ -50,11 +50,6 @@ figures:
   legende_en: Ground floor plan
   logiciels: Autocad
 - images:
-  - /assets/img/echoes-of-the-cape/03-phare-etages-v2.webp
-  legende: 1er et 2nd étages
-  legende_en: First and second floors
-  logiciels: Autocad
-- images:
   - /assets/img/echoes-of-the-cape/04-coupe-deployee.webp
   legende: Coupe en baïonnette
   legende_en: Offset section

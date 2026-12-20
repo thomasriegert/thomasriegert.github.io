@@ -217,7 +217,8 @@
     const anims = [
       clone.animate({ left: [r.left + 'px', x + 'px'], top: [r.top + 'px', y + 'px'], width: [r.width + 'px', W + 'px'], height: [r.height + 'px', H + 'px'] }, t),
       im.animate({ left: [i0.l + 'px', '0px'], top: [i0.t + 'px', '0px'], width: [ir.width + 'px', W + 'px'], height: [ir.height + 'px', H + 'px'] }, t),
-      voile.animate({ opacity: [.62, 0] }, { duration: 350, easing: 'ease-out', fill: 'forwards' })
+      voile.animate({ opacity: [.62, 0] }, { duration: 350, easing: 'ease-out', fill: 'forwards' }),
+      im.animate({ filter: ['grayscale(1)', 'grayscale(0)'] }, t)          // l'image prend sa couleur en se déroulant
     ];
     await anims[0].finished;
     await new Promise(res => setTimeout(res, 150));

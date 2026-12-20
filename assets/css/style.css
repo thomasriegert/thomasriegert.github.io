@@ -59,7 +59,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
   margin-bottom: calc(var(--haut-entete) / 2);
 }
 .fenetre { position: relative; overflow: hidden; display: block; text-decoration: none; background: var(--panneau); }
-.fenetre img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage, center); transition: filter .5s ease, transform .7s ease; }
+.fenetre img { width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage, center); filter: grayscale(1); transition: filter .5s ease, transform .7s ease; }
 .fenetre .info {
   position: absolute; inset: 0; padding: clamp(12px, 1.2vw, 18px);
   display: flex; flex-direction: column; justify-content: flex-end; gap: 5px;
@@ -74,12 +74,12 @@ h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; }
 .fenetre::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
 .fenetre .info { z-index: 1; color: var(--encre); }
 @media (hover: hover) {
-  .fenetre:hover img, .fenetre:focus-visible img { filter: blur(12px) saturate(.75); transform: scale(1.08); }
+  .fenetre:hover img, .fenetre:focus-visible img { filter: grayscale(1) blur(12px); transform: scale(1.08); }
   .fenetre:hover::after, .fenetre:focus-visible::after { opacity: .62; }
   .fenetre:hover .info, .fenetre:focus-visible .info { opacity: 1; }
 }
 /* Écran tactile : un premier toucher floute l'image et montre le projet, un second l'ouvre (voir site.js) */
-.fenetre.revele img { filter: blur(12px) saturate(.75); transform: scale(1.08); }
+.fenetre.revele img { filter: grayscale(1) blur(12px); transform: scale(1.08); }
 .fenetre.revele::after { opacity: .62; }
 .fenetre.revele .info { opacity: 1; }
 .fenetre:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -398,7 +398,7 @@ main[data-effet="pate"] .ecran-titre h1 { position: relative; }
 .pate-toile { position: absolute; pointer-events: none; }
 /* Competition Ex Machina : typographie changeante et brouillage de diffusion vintage
    (le vrai mot reste en place, invisible ; la version changeante est posée dessus) */
-.machina { position: relative; }
+.machina { position: relative; white-space: nowrap; }
 .machina-r { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .machina-v { display: none; }
 .machina.pret { visibility: hidden; }

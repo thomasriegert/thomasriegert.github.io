@@ -49,6 +49,7 @@
         const html = document.documentElement;
         html.style.scrollSnapType = 'none';
         scrollTo(0, 0);
+        setTimeout(() => { html.style.scrollSnapType = ''; }, 850 * (depart.lent || 1) + 600);   // sécurité
         const fin = fig.getBoundingClientRect();
         const px = v => v + 'px';
         const base = fig.getAttribute('style') || '';

@@ -496,8 +496,8 @@ addEventListener('pageshow', e => {
 (function () {
   var main = document.querySelector('main[data-effet="pate"]');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var h1 = main.querySelector('.ecran-titre h1');
-  if (!h1) return;
+  main.querySelectorAll('.ecran-titre h1, .suite b').forEach(malaxe);
+  function malaxe(h1) {
   var toile = document.createElement('canvas'); toile.className = 'pate-toile'; toile.setAttribute('aria-hidden', 'true');
   var gl = toile.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true });
   if (!gl) return;
@@ -529,7 +529,7 @@ addEventListener('pageshow', e => {
     var c = document.createElement('canvas'); c.width = toile.width; c.height = toile.height;
     var x = c.getContext('2d'); x.scale(dpr, dpr);
     x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-    x.fillStyle = h1.dataset.couleur || cs.color; h1.dataset.couleur = x.fillStyle;
+    h1.classList.remove('pate-pret'); x.fillStyle = getComputedStyle(h1).color; if (toile.isConnected) h1.classList.add('pate-pret');
     x.textBaseline = 'alphabetic';
     var asc = x.measureText('Hg').fontBoundingBoxAscent;
     lettres = [];
@@ -574,5 +574,8 @@ addEventListener('pageshow', e => {
     var minuteur; addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { prepare(); mains = []; }, 150); });
     new IntersectionObserver(function (es) { actif = es[0].isIntersecting && !document.hidden; lance(); }).observe(h1);
     document.addEventListener('visibilitychange', function () { actif = !document.hidden; lance(); });
+    var lien = h1.closest('a');                                   // survol d'un lien : la couleur change, on redessine
+    if (lien) ['mouseenter', 'mouseleave'].forEach(function (ev) { lien.addEventListener(ev, function () { requestAnimationFrame(prepare); }); });
   });
+  }
 })();

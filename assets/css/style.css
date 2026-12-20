@@ -393,5 +393,6 @@ ovni-l { display: inline !important; position: relative; color: transparent !imp
 ovni-l::after { content: attr(data-c); position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: var(--c); font: inherit; letter-spacing: 0; }
 /* It's about space! : titre malaxé par deux « mains » (canevas WebGL posé sur le titre, le texte reste en place) */
 main[data-effet="pate"] .ecran-titre h1 { position: relative; }
-h1.pate-pret { color: transparent; }
+main[data-effet="pate"] .suite b { position: relative; display: inline-block; }
+.pate-pret { color: transparent !important; }
 .pate-toile { position: absolute; pointer-events: none; }

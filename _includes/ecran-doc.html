@@ -1,5 +1,5 @@
 {% comment %} Un écran de document. Paramètres : f (la figure), imgs (les images à montrer), tel (versions téléphone, même ordre), classe {% endcomment %}
-{% if include.f.videos %}{% assign nb = include.f.videos.size %}{% else %}{% assign nb = include.imgs.size %}{% endif %}
+{% if include.f.videos %}{% assign nb = include.f.videos.size %}{% elsif include.f.film %}{% assign nb = 1 %}{% else %}{% assign nb = include.imgs.size %}{% endif %}
 {% assign lg = include.f.logiciels | default: include.f.outils %}
 <section class="ecran ecran-doc {{ include.classe }}">
   <figure class="fig">
@@ -7,6 +7,7 @@
       {% for img in include.imgs %}{% assign t = include.tel[forloop.index0] %}
       {% if t %}<picture><source media="(orientation: portrait)" srcset="{{ t | relative_url }}">{% endif %}<img src="{{ img | relative_url }}" alt="{{ include.f.legende }}" loading="lazy" data-zoom data-legende="{{ include.f.legende }}{% if include.f.legende_en %} / {{ include.f.legende_en }}{% endif %}{% if lg %} · {{ lg }}{% endif %}">{% if t %}</picture>{% endif %}
       {% endfor %}
+      {% if include.f.film %}<video class="film" src="{{ include.f.film | relative_url }}" autoplay muted loop playsinline preload="auto" aria-label="{{ include.f.legende }}"></video>{% endif %}
       {% for v in include.f.videos %}
       <a class="video" href="{{ v.url }}" target="_blank" rel="noopener">
         <img src="{{ v.image | relative_url }}" alt="{{ include.f.legende }}" loading="lazy">

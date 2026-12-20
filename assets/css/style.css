@@ -381,3 +381,6 @@ a.lien-labo { color: inherit; text-decoration: underline; text-decoration-thickn
 a.lien-labo:hover, a.lien-labo:focus-visible { text-decoration-color: currentColor; }
 
 .fin-texte { pointer-events: none; }
+
+/* Film en boucle dans un écran de document (comme une image) */
+.ecran-doc video.film { display: block; max-width: 100%; width: auto; height: auto; max-height: 100cqh; background: #fff; }

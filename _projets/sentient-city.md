@@ -56,6 +56,11 @@ zone_carre:
 - 0.577
 - 0.682
 lieu: Arc lémanique nord, Genève & Vaud, Suisse
+figures:
+- film: /assets/img/sentient-city/modules-rotation.mp4
+  legende: Axonométrie des modules
+  legende_en: Module axonometry
+  logiciels: Rhino
 ---
 
 Sur la rive nord du Léman, plus de 325 églises et temples jalonnent le territoire, mais les fidèles s'en éloignent : en vingt ans, les pratiquants ont diminué de près des deux tiers. Ce sont surtout les plus jeunes qui ne s'y retrouvent plus. Plutôt qu'un lieu chargé de sens, ils cherchent des espaces sans définition ni connotation, ouverts à des usages pluriels : au-delà du tiers-lieu, peut-être un « quatrième lieu ».

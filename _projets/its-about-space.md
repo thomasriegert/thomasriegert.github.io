@@ -49,7 +49,7 @@ figures:
   etroit: true
   logiciels: Archicad
 - images:
-  - /assets/img/its-about-space/03-plan-etage.webp
+  - /assets/img/its-about-space/03-plan-etage-colocation.webp
   legende: Plan d'étage
   legende_en: Floor plan
   etroit: true

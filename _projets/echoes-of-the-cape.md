@@ -35,8 +35,8 @@ fiche:
   valeur: Punta Campanella, Italie
   valeur_en: Punta Campanella, Italy
 - label: Programme
-  valeur: Quatre logements d'artistes, quatre ateliers consacrés chacun à un art différent, une pièce de vie commune et un espace d'exposition
-  valeur_en: Four artists' homes, four studios each devoted to a different art, a shared living room and an exhibition space
+  valeur: Quatre logements et quatre ateliers d'artistes, une pièce de vie commune, un espace d'exposition
+  valeur_en: Four artists' homes and studios, a shared living room, an exhibition space
 figures:
 - images:
   - /assets/img/eoc_axo.webp

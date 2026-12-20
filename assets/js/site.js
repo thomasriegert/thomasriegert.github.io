@@ -759,3 +759,39 @@ addEventListener('pageshow', e => {
     });
   });
 })();
+
+/* Téléphone : l'écran du texte ne montre que la fiche en français ; le texte et la version anglaise
+   s'ouvrent dans une feuille détachée de la page, qu'on referme d'un geste. */
+(function () {
+  var bouton = document.querySelector('.texte-ouvrir');
+  if (!bouton) return;
+  var ecran = bouton.closest('.ecran-texte'), html = document.documentElement, feuille = null;
+  function ferme() {
+    if (!feuille) return;
+    var f = feuille; feuille = null;
+    f.animate({ transform: ['translateY(0)', 'translateY(100%)'] }, { duration: 320, easing: 'cubic-bezier(.4, 0, .9, .6)', fill: 'forwards' })
+      .finished.then(function () { f.remove(); });
+    html.classList.remove('lb-ouvert'); bouton.focus({ preventScroll: true });
+  }
+  bouton.addEventListener('click', function () {
+    feuille = document.createElement('div'); feuille.className = 'texte-feuille'; feuille.setAttribute('role', 'dialog'); feuille.setAttribute('aria-modal', 'true');
+    var haut = document.createElement('div'); haut.className = 'texte-feuille-haut';
+    var titre = document.createElement('span'); titre.textContent = (document.querySelector('.ecran-titre h1') || {}).innerText || '';
+    var fermer = document.createElement('button'); fermer.type = 'button'; fermer.className = 'texte-fermer'; fermer.innerHTML = 'Fermer <span lang="en">/ Close</span>';
+    fermer.addEventListener('click', ferme);
+    haut.append(titre, fermer);
+    var corps = document.createElement('div'); corps.className = 'texte-feuille-corps';
+    var fr = ecran.querySelector('.p-corps:not(.en) .p-texte'), en = ecran.querySelector('.p-corps.en');
+    if (fr) corps.appendChild(fr.cloneNode(true));
+    if (en) corps.appendChild(en.cloneNode(true));
+    corps.querySelectorAll('.fin-texte, phare-h, ovni-l').forEach(function (n) { n.remove(); });
+    feuille.append(haut, corps);
+    document.body.appendChild(feuille);
+    html.classList.add('lb-ouvert');
+    feuille.animate({ transform: ['translateY(100%)', 'translateY(0)'] }, { duration: 380, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    fermer.focus({ preventScroll: true });
+  });
+  addEventListener('keydown', function (e) {                       // Échap referme la feuille (et ne quitte pas le projet)
+    if (feuille && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); ferme(); }
+  }, true);
+})();

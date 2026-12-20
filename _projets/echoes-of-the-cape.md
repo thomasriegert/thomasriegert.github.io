@@ -1,8 +1,6 @@
 ---
 title: Echoes of the Cape
 categorie: principal
-chantier: true
-chantier_image: true
 ordre: 3
 annee: '2025'
 saison: printemps
@@ -76,6 +74,12 @@ zone_carre:
 - 0.853
 ---
 
-Ce projet est une proposition au concours « Reuse Italy », 2025. Il visait à redonner vie à un lieu chargé de mythes, en créant des espaces dédiés à quatre artistes : le danseur sur le promontoire, le sculpteur au contact de la pierre et de la terre, l'écrivain dans un espace suspendu, et le peintre ouvert sur le grand paysage. Chaque espace reflète l'inspiration de ses occupants tout en s'inscrivant dans la cohérence du site.
+Au-dessus de la grotte des Sirènes, sur la pointe de Punta Campanella, une ancienne tour de guet veille sur la mer, témoin silencieux du mythe et du temps. Le projet y installe une résidence pour quatre artistes, chacun inspiré par une figure de la légende : le sculpteur par Ulysse, le danseur par Athéna, l'écrivain par les Sirènes et le peintre par Amphitrite.
 
-Le parcours est structuré par un ruban de circulation qui relie les espaces et organise la déambulation. L'ancien phare est conservé et réhabilité, tandis que les nouvelles constructions en pisé s'intègrent à l'identité du lieu. À l'intérieur, les murs creusés de la tour accompagnent le mouvement et révèlent progressivement le panorama, jusqu'à l'ouverture au sommet qui offre une vue sur la mer et l'Italie.
+Cinq gestes structurent l'ensemble : la tour restaurée, le promontoire d'Athéna, les quatre demeures d'artistes, un espace collectif et un pont qui les relie. Le pisé des nouvelles constructions prolonge la pierre du cap, et un ruban de circulation tisse le parcours d'un lieu à l'autre, comme un écho entre l'architecture et ses récits.
+
+<!-- en -->
+
+Above the Cave of the Sirens, on the tip of Punta Campanella, an old watchtower stands over the sea, a silent witness to myth and time. The project turns it into a residency for four artists, each inspired by a figure of the legend: the sculptor by Ulysses, the dancer by Athena, the writer by the Sirens and the painter by Amphitrite.
+
+Five gestures structure the whole: the restored tower, Athena's promontory, the four artists' dwellings, a shared space and a bridge that unites them. The rammed earth of the new buildings extends the stone of the cape, while a ribbon of circulation weaves the path from one place to the next, like an echo between architecture and its stories.

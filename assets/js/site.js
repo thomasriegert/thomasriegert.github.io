@@ -614,19 +614,51 @@ addEventListener('pageshow', e => {
   cibles.forEach(installe);
 })();
 
-/* Echo IV : la lumière du phare.
-   - Titre (et mentions d'Echo IV en précédent / suivant) : un halo rond s'allume d'un coup à un endroit au hasard,
-     reste une seconde, puis s'échappe dans une direction au hasard en s'éteignant ; deux secondes d'obscurité, et ça recommence.
-   - Sur ordinateur, sur la page Echo IV : un halo suit la souris tant qu'elle bouge (sauf sur le premier écran). */
+/* Echo IV : un projecteur, comme des extraterrestres qui cherchent activement quelqu'un.
+   Le halo s'allume d'un coup, fouille par petits bonds tremblants, puis s'échappe dans une direction au hasard ;
+   deux secondes d'obscurité, et ça recommence. Sur le titre (et les mentions d'Echo IV en précédent / suivant),
+   et de temps en temps, sur la page Echo IV, n'importe où sur l'écran que l'on regarde. */
 (function () {
   var main = document.querySelector('main.projet');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var page = main.dataset.effet === 'phare';
+  var hasard = function (a, b) { return a + Math.random() * (b - a); };
+  var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  /* un trajet tremblant de (x0,y0) à (x1,y1) */
+  function trajet(x0, y0, x1, y1, tremble, n) {
+    var k = [];
+    for (var i = 0; i <= n; i++) {
+      var u = i / n, j = (i === 0 || i === n) ? 0 : tremble;
+      k.push({ transform: 'translate(' + (x0 + (x1 - x0) * u + hasard(-j, j)) + 'px,' + (y0 + (y1 - y0) * u + hasard(-j, j)) + 'px)' });
+    }
+    return k;
+  }
+  /* une recherche complète ; zone = {x, y, w, h} dans le repère du halo, d = diamètre */
+  async function recherche(h, zone, d) {
+    var pt = function () { return [zone.x + hasard(0, zone.w) - d / 2, zone.y + hasard(0, zone.h) - d / 2]; };
+    var p = pt();
+    h.style.width = h.style.height = d + 'px';
+    h.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+    h.animate({ opacity: [0, 1] }, { duration: 50, fill: 'forwards' });                         // s'allume d'un coup
+    var bonds = 3 + Math.floor(Math.random() * 3);
+    for (var b = 0; b < bonds; b++) {
+      var q = pt();
+      await h.animate(trajet(p[0], p[1], q[0], q[1], d * .04, 6),
+        { duration: hasard(220, 480), easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' }).finished;   // bond nerveux
+      await h.animate(trajet(q[0], q[1], q[0], q[1], d * .025, 5), { duration: hasard(120, 380), fill: 'forwards' }).finished; // hésite, tremble
+      p = q;
+    }
+    var a = hasard(0, 6.283), loin = d * hasard(2.5, 4);
+    var e = h.animate(trajet(p[0], p[1], p[0] + Math.cos(a) * loin, p[1] + Math.sin(a) * loin, d * .08, 8),
+      { duration: 650, easing: 'cubic-bezier(.5, 0, .9, .5)', fill: 'forwards' });                 // s'échappe
+    h.animate({ opacity: [1, 1, 0] }, { duration: 650, fill: 'forwards' });
+    await e.finished;
+    h.getAnimations().forEach(function (x) { x.cancel(); }); h.style.opacity = 0;
+  }
+  /* sur le titre et ses mentions */
   var cibles = [];
   if (page) cibles.push(main.querySelector('.ecran-titre h1'));
   main.querySelectorAll('.suite b[data-effet="phare"]').forEach(function (b) { cibles.push(b); });
-  var hasard = function (a, b) { return a + Math.random() * (b - a); };
-  var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   cibles.forEach(function (el) {
     var h = document.createElement('phare-h'); h.setAttribute('aria-hidden', 'true'); el.appendChild(h);
     (async function boucle() {
@@ -634,32 +666,25 @@ addEventListener('pageshow', e => {
       for (;;) {
         var r = el.getBoundingClientRect();
         if (document.hidden || r.bottom < 0 || r.top > innerHeight) { await dort(500); continue; }
-        var fs = parseFloat(getComputedStyle(el).fontSize), d = fs * 1.9;
+        var fs = parseFloat(getComputedStyle(el).fontSize);
         var rg = document.createRange(); rg.setStartBefore(el.firstChild); rg.setEndBefore(h);
-        var t = rg.getBoundingClientRect();                                                     // l'étendue du texte lui-même
-        h.style.width = h.style.height = d + 'px';
-        h.style.left = (t.left - r.left + hasard(0, t.width) - d / 2) + 'px';
-        h.style.top = (t.top - r.top + t.height / 2 + hasard(-.25, .25) * fs - d / 2) + 'px';
-        h.animate({ opacity: [0, 1] }, { duration: 70, fill: 'forwards' });                    // s'allume d'un coup
-        await dort(1000);                                                                        // reste immobile
-        var a = hasard(0, 6.283), loin = fs * hasard(2.5, 4);
-        await h.animate({ transform: ['translate(0,0)', 'translate(' + Math.cos(a) * loin + 'px,' + Math.sin(a) * loin + 'px)'], opacity: [1, 0] },
-          { duration: 750, easing: 'cubic-bezier(.4, 0, .9, .6)', fill: 'forwards' }).finished;  // s'échappe
-        h.getAnimations().forEach(function (x) { x.cancel(); }); h.style.opacity = 0;
-        await dort(2000);                                                                        // obscurité
+        var t = rg.getBoundingClientRect();
+        await recherche(h, { x: t.left - r.left, y: t.top - r.top + t.height / 2 - fs * .3, w: t.width, h: fs * .6 }, fs * 1.5);
+        await dort(2000);
       }
     })();
   });
-  /* halo qui suit la souris (ordinateur seulement, page Echo IV) */
-  if (!page || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var halo = document.createElement('div'); halo.className = 'phare-souris'; halo.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(halo);
-  var minuteur;
-  addEventListener('mousemove', function (e) {
-    halo.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-    var titre = document.elementsFromPoint(e.clientX, e.clientY).some(function (n) { return n.classList && n.classList.contains('ecran-titre'); });
-    halo.classList.toggle('allume', !titre);
-    clearTimeout(minuteur); minuteur = setTimeout(function () { halo.classList.remove('allume'); }, 220);
-  }, { passive: true });
-  document.addEventListener('mouseleave', function () { halo.classList.remove('allume'); });
+  /* de temps en temps, n'importe où sur l'écran de la page Echo IV (pas sur le premier écran, qui a déjà son titre) */
+  if (!page) return;
+  var hp = document.createElement('phare-h'); hp.className = 'phare-page'; hp.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(hp);
+  var titre = main.querySelector('.ecran-titre');
+  (async function () {
+    for (;;) {
+      await dort(hasard(9000, 20000));
+      if (document.hidden || titre.getBoundingClientRect().bottom > innerHeight * .3) continue;
+      var m = 80;
+      await recherche(hp, { x: m, y: m + 40, w: innerWidth - 2 * m, h: innerHeight - 2 * m - 40 }, hasard(170, 240));
+    }
+  })();
 })();

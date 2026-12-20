@@ -4,8 +4,8 @@
 <section class="ecran ecran-doc {{ include.classe }}">
   <figure class="fig">
     <div class="imgs{% if include.f.etroit and nb == 1 %} etroit{% endif %}{% if include.f.haut %} haut{% endif %}" style="--n: {{ nb }}">
-      {% for img in include.imgs %}{% assign t = include.tel[forloop.index0] %}
-      {% if t %}<picture><source media="(orientation: portrait)" srcset="{{ t | relative_url }}">{% endif %}<img src="{{ img | relative_url }}" alt="{{ include.f.legende }}" loading="lazy" data-zoom data-legende="{{ include.f.legende }}{% if include.f.legende_en %} / {{ include.f.legende_en }}{% endif %}{% if lg %} · {{ lg }}{% endif %}">{% if t %}</picture>{% endif %}
+      {% for img in include.imgs %}{% assign img_tel = nil %}{% if include.tel %}{% assign img_tel = include.tel[forloop.index0] %}{% endif %}
+      {% if img_tel %}<picture><source media="(orientation: portrait)" srcset="{{ img_tel | relative_url }}">{% endif %}<img src="{{ img | relative_url }}" alt="{{ include.f.legende }}" loading="lazy" data-zoom data-legende="{{ include.f.legende }}{% if include.f.legende_en %} / {{ include.f.legende_en }}{% endif %}{% if lg %} · {{ lg }}{% endif %}">{% if img_tel %}</picture>{% endif %}
       {% endfor %}
       {% if include.f.film %}<video class="film" src="{{ include.f.film | relative_url }}" poster="{{ include.f.film | replace: '.mp4', '-affiche.webp' | relative_url }}" data-anim="{{ include.f.film | replace: '.mp4', '-anim.webp' | relative_url }}"{% if include.f.largeur %} width="{{ include.f.largeur }}" height="{{ include.f.hauteur }}"{% endif %} autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="{{ include.f.legende }}"></video>{% endif %}
       {% for v in include.f.videos %}

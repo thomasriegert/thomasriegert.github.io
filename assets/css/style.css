@@ -419,3 +419,5 @@ main[data-effet="pate"] .ecran-titre h1 { position: relative; }
 @media (orientation: landscape) and (min-width: 761px) {
   .ecran-doc .imgs[style*="--reduit"] img { max-height: calc(100cqh * var(--reduit)); max-width: calc(100% * var(--reduit)); }
 }
+/* Précédent / suivant sur téléphone : titre court (ex. « Ex Machina » sans « Competition ») */
+@media (max-width: 760px), (orientation: portrait) { .suite t-plein { display: none; } }

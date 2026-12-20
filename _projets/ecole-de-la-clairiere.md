@@ -1,6 +1,7 @@
 ---
 effet: machina
 title: Competition Ex Machina
+titre_court: Ex Machina
 categorie: principal
 ordre: 0
 annee: '2026'

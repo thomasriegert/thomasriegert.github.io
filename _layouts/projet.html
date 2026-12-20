@@ -90,7 +90,7 @@ layout: default
 
   {% endunless %}
   <nav class="suite">
-    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.bilingue %} / <span lang="en">Previous</span>{% endif %}</span><b{% if prec.effet %} data-effet="{{ prec.effet }}"{% endif %}>{{ prec.title }}</b></a>
-    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.bilingue %} / <span lang="en">Next</span>{% endif %} →</span><b{% if suiv.effet %} data-effet="{{ suiv.effet }}"{% endif %}>{{ suiv.title }}</b></a>
+    <a href="{{ prec.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>← Précédent{% if page.bilingue %} / <span lang="en">Previous</span>{% endif %}</span><b{% if prec.effet %} data-effet="{{ prec.effet }}"{% endif %}>{% if prec.titre_court %}<t-plein>{{ prec.title | remove: prec.titre_court }}</t-plein>{{ prec.titre_court }}{% else %}{{ prec.title }}{% endif %}</b></a>
+    <a href="{{ suiv.url | relative_url }}?v={{ site.time | date: '%s' }}"><span>Suivant{% if page.bilingue %} / <span lang="en">Next</span>{% endif %} →</span><b{% if suiv.effet %} data-effet="{{ suiv.effet }}"{% endif %}>{% if suiv.titre_court %}<t-plein>{{ suiv.title | remove: suiv.titre_court }}</t-plein>{{ suiv.titre_court }}{% else %}{{ suiv.title }}{% endif %}</b></a>
   </nav>
 </main>

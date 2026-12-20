@@ -61,6 +61,8 @@ figures:
   legende: Axonométrie des modules
   legende_en: Module axonometry
   logiciels: Rhino
+  largeur: 1600
+  hauteur: 1132
 - images:
   - /assets/img/sentient-city/commugny-bureau-v3.webp
   images_tel:
@@ -94,14 +96,22 @@ figures:
     legende: Axonométrie tournoyante, Commugny
     legende_en: Whirling axonometry, Commugny
     logiciels: Rhino
+    largeur: 800
+    hauteur: 732
   - film: /assets/img/sentient-city/sequence-rolle-tel.mp4
     legende: Axonométrie tournoyante, Rolle
     legende_en: Whirling axonometry, Rolle
     logiciels: Rhino
+    largeur: 800
+    hauteur: 732
   - film: /assets/img/sentient-city/sequence-villeneuve-tel.mp4
     legende: Axonométrie tournoyante, Villeneuve
     legende_en: Whirling axonometry, Villeneuve
     logiciels: Rhino
+    largeur: 800
+    hauteur: 732
+  largeur: 2400
+  hauteur: 704
 ---
 
 Sur la rive nord du Léman, plus de 325 églises et temples jalonnent le territoire, mais les fidèles s'en éloignent : en vingt ans, les pratiquants ont diminué de près des deux tiers. Ce sont surtout les plus jeunes qui ne s'y retrouvent plus. Plutôt qu'un lieu chargé de sens, ils cherchent des espaces sans définition ni connotation, ouverts à des usages pluriels : au-delà du tiers-lieu, peut-être un « quatrième lieu ».

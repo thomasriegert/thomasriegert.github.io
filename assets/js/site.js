@@ -401,3 +401,18 @@ addEventListener('pageshow', e => {
     regler();
   }
 }
+
+/* Vidéos : lecture relancée dès qu'elles sont visibles (iPhone, mode économie d'énergie…), un toucher la lance sinon */
+(function () {
+  var vids = document.querySelectorAll('video.film');
+  if (!vids.length) return;
+  function lire(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) lire(e.target); });
+  }, { threshold: 0.1 }) : null;
+  vids.forEach(function (v) {
+    v.setAttribute('muted', '');
+    if (io) io.observe(v); else lire(v);
+    v.addEventListener('click', function () { lire(v); });
+  });
+})();

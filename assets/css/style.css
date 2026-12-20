@@ -444,3 +444,4 @@ phare-scene.axo.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tour
 @keyframes tourne-y { from { transform: perspective(900px) rotateY(0deg); } to { transform: perspective(900px) rotateY(-360deg); } }
 @keyframes tourne-z { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { phare-scene { display: none; } }
+.page-chantier { min-height: calc(100svh - var(--haut-entete)); display: flex; flex-direction: column; padding: 4svh 0; box-sizing: border-box; }

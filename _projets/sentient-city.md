@@ -36,8 +36,8 @@ fiche:
 - label: Programme
   valeur: Objet volant non identifié, OVNI
   valeur_en: Unidentified flying object, UFO
-fenetre: /assets/img/sentient-city/axonometrie-principale-v4.webp
-couverture: /assets/img/sentient-city/axonometrie-principale-v4.webp
+fenetre: /assets/img/sentient-city/axonometrie-principale-v5.webp
+couverture: /assets/img/sentient-city/axonometrie-principale-v5.webp
 couverture_largeur: 4961
 couverture_hauteur: 3508
 zone_fenetre:

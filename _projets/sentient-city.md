@@ -61,6 +61,24 @@ figures:
   legende: Axonométrie des modules
   legende_en: Module axonometry
   logiciels: Rhino
+- images:
+  - /assets/img/sentient-city/commugny-bureau.webp
+  images_tel:
+  - /assets/img/sentient-city/commugny-tel.webp
+  legende: Temple de Commugny, coupes et plans
+  legende_en: Commugny temple, sections and plans
+- images:
+  - /assets/img/sentient-city/rolle-bureau.webp
+  images_tel:
+  - /assets/img/sentient-city/rolle-tel.webp
+  legende: Temple de Rolle, coupes et plans
+  legende_en: Rolle temple, sections and plans
+- images:
+  - /assets/img/sentient-city/villeneuve-bureau.webp
+  images_tel:
+  - /assets/img/sentient-city/villeneuve-tel.webp
+  legende: Église du Sacré-Cœur de Villeneuve, coupes et plans
+  legende_en: Sacred Heart church in Villeneuve, sections and plans
 ---
 
 Sur la rive nord du Léman, plus de 325 églises et temples jalonnent le territoire, mais les fidèles s'en éloignent : en vingt ans, les pratiquants ont diminué de près des deux tiers. Ce sont surtout les plus jeunes qui ne s'y retrouvent plus. Plutôt qu'un lieu chargé de sens, ils cherchent des espaces sans définition ni connotation, ouverts à des usages pluriels : au-delà du tiers-lieu, peut-être un « quatrième lieu ».

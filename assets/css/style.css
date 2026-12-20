@@ -454,7 +454,7 @@ phare-scene.axo.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tour
 }
 .texte-feuille { position: fixed; inset: 0; z-index: 60; background: var(--fond); display: flex; flex-direction: column; }
 .texte-feuille-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px var(--marge) 14px; border-bottom: 1px solid var(--trait); }
-.texte-feuille-haut span { font-weight: 500; font-size: 20px; }
+.texte-feuille-haut > span { font-weight: 500; font-size: 20px; }
 .texte-fermer { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font: 14px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .texte-fermer span { color: var(--gris); }
 .texte-feuille-corps { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 22px var(--marge) 48px; }

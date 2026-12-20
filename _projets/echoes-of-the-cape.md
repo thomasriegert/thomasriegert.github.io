@@ -50,7 +50,7 @@ figures:
   legende_en: Ground floor plan
   logiciels: Autocad
 - images:
-  - /assets/img/echoes-of-the-cape/03-phare-etages.webp
+  - /assets/img/echoes-of-the-cape/03-phare-etages-v2.webp
   legende: 1er et 2nd étages
   legende_en: First and second floors
   logiciels: Autocad

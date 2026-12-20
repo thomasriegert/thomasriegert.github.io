@@ -584,7 +584,8 @@ addEventListener('pageshow', e => {
 })();
 
 /* Competition Ex Machina : « Ex Machina » change de typographie chaque seconde, avec un brouillage de diffusion
-   façon vieille télévision. Le titre garde sa place : sa hauteur est figée et le mot tient toujours dans sa largeur d'origine. */
+   façon vieille télévision. Le vrai mot reste en place (invisible) : la ligne ne bouge jamais ; la version changeante
+   est posée par-dessus, sur la même ligne de base, et resserrée si elle est plus large. */
 (function () {
   var main = document.querySelector('main.projet');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -595,44 +596,41 @@ addEventListener('pageshow', e => {
   var POLICES = ['', 'Pacifico', 'Monoton', 'Shrikhand', 'VT323', 'UnifrakturMaguntia', 'Bungee', 'Abril Fatface',
     'Major Mono Display', 'Righteous', 'Cinzel Decorative', 'Press Start 2P', 'Lobster', 'Courier New'];
   POLICES.forEach(function (f) { if (f && document.fonts) document.fonts.load('40px "' + f + '"', 'Ex Machina').catch(function () {}); });
+  function repere() { var r = document.createElement('ex-r'); r.className = 'machina-r'; return r; }
   function enveloppe(el) {
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t, s = document.createElement('ex-machina');
+    s.className = 'machina';
     while ((t = w.nextNode())) {
-      var i = t.data.indexOf('Ex Machina');
-      if (i < 0) continue;
+      var i = t.data.indexOf('Ex Machina'); if (i < 0) continue;
       var m = t.splitText(i); m.splitText('Ex Machina'.length);
-      var s = document.createElement('ex-machina'); s.className = 'machina'; s.textContent = m.data;
-      m.parentNode.replaceChild(s, m); return s;
+      m.parentNode.replaceChild(s, m); s.appendChild(m); return s;
     }
-    var s2 = document.createElement('ex-machina'); s2.className = 'machina';
-    while (el.firstChild) s2.appendChild(el.firstChild); el.appendChild(s2); return s2;
+    while (el.firstChild) s.appendChild(el.firstChild); el.appendChild(s); return s;
   }
   function installe(el) {
-    var s = enveloppe(el), W0, police = '';
-    function mesure() {
-      s.style.fontFamily = ''; s.style.width = 'auto'; s.style.setProperty('--sx', 1); el.style.height = '';
-      W0 = s.offsetWidth; el.style.height = el.getBoundingClientRect().height + 'px'; s.style.width = W0 + 'px';
-      if (police) applique(police);
-    }
+    var s = enveloppe(el), texte = s.textContent, police = '';
+    var r0 = repere(); s.appendChild(r0);
+    var v = document.createElement('ex-v'); v.className = 'machina-v'; v.setAttribute('aria-hidden', 'true');
+    v.textContent = texte; var r1 = repere(); v.appendChild(r1); s.appendChild(v);
     function applique(f) {
-      police = f;
-      s.style.width = 'auto'; s.style.fontFamily = f ? '"' + f + '", serif' : '';
-      var w = s.offsetWidth; s.style.width = W0 + 'px';
-      s.style.setProperty('--sx', Math.min(1, W0 / w).toFixed(3));
+      police = f; v.style.fontFamily = f ? '"' + f + '", serif' : '';
+      var W0 = s.getBoundingClientRect().width / 1, w = v.offsetWidth;
+      v.style.setProperty('--sx', Math.min(1, W0 / w).toFixed(3));
+      v.style.setProperty('--dy', (r0.offsetTop - r1.offsetTop) + 'px');      // même ligne de base que le vrai mot
     }
     function brouille() {
       var r = el.getBoundingClientRect();
       if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
-      s.classList.remove('brouille'); void s.offsetWidth; s.classList.add('brouille');
+      v.classList.remove('brouille'); void v.offsetWidth; v.classList.add('brouille');
       setTimeout(function () {
         var f; do { f = POLICES[Math.floor(Math.random() * POLICES.length)]; } while (f === police);
         applique(f);
       }, 150);
-      setTimeout(function () { s.classList.remove('brouille'); }, 400);
+      setTimeout(function () { v.classList.remove('brouille'); }, 400);
     }
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-      mesure(); setInterval(brouille, 1000);
-      var minuteur; addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(mesure, 150); });
+      s.classList.add('pret'); applique(''); setInterval(brouille, 1000);
+      var minuteur; addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { applique(police); }, 150); });
     });
   }
   cibles.forEach(installe);

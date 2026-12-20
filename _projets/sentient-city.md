@@ -4,11 +4,11 @@ categorie: principal
 ordre: 1
 annee: '2026'
 saison: printemps
-sous_titre: Exercice théorique, lieux en devenir
+sous_titre: Exercice théorique, ce qui n'a pas encore de nom
 labo: Laboratoire LDM, EPFL
 labo_url: https://www.epfl.ch/labs/ldm/
 bilingue: true
-nature: Lieux en devenir
+nature: Ce qui n'a pas encore de nom
 atelier: Laboratoire LDM
 ecole: EPFL
 fiche:
@@ -23,8 +23,8 @@ fiche:
   lien: https://www.epfl.ch/labs/ldm/
 - label: Collaborateurs
   label_en: Collaborators
-  valeur: <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?search=Dimitri+Victor+Roulet" target="_blank" rel="noopener">Dimitri Roulet</a>, <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?type=Project&amp;sort=date%E2%96%BC&amp;search=Stella+Guicciardi" target="_blank" rel="noopener">Stella Guicciardi</a>
-  valeur_en: <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?search=Dimitri+Victor+Roulet" target="_blank" rel="noopener">Dimitri Roulet</a>, <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?type=Project&amp;sort=date%E2%96%BC&amp;search=Stella+Guicciardi" target="_blank" rel="noopener">Stella Guicciardi</a>
+  valeur: <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?search=Dimitri+Victor+Roulet" target="_blank" rel="noopener">Dimitri Roulet</a>, <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?type=All&amp;sort=date%E2%96%BC&amp;search=Stella+Guicciardi" target="_blank" rel="noopener">Stella Guicciardi</a>
+  valeur_en: <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?search=Dimitri+Victor+Roulet" target="_blank" rel="noopener">Dimitri Roulet</a>, <a class="lien-labo" href="https://livingarchives.epfl.ch/projects/?type=All&amp;sort=date%E2%96%BC&amp;search=Stella+Guicciardi" target="_blank" rel="noopener">Stella Guicciardi</a>
 - label: Année
   label_en: Year
   valeur: Printemps 2026

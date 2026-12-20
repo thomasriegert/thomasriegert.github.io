@@ -62,23 +62,26 @@ figures:
   legende_en: Module axonometry
   logiciels: Rhino
 - images:
-  - /assets/img/sentient-city/commugny-bureau.webp
+  - /assets/img/sentient-city/commugny-bureau-v2.webp
   images_tel:
-  - /assets/img/sentient-city/commugny-tel.webp
-  legende: Temple de Commugny, coupes et plans
-  legende_en: Commugny temple, sections and plans
+  - /assets/img/sentient-city/commugny-tel-v2.webp
+  legende: Plans et coupes, Commugny
+  legende_en: Plans and sections, Commugny
+  logiciels: Autocad
 - images:
-  - /assets/img/sentient-city/rolle-bureau.webp
+  - /assets/img/sentient-city/rolle-bureau-v2.webp
   images_tel:
-  - /assets/img/sentient-city/rolle-tel.webp
-  legende: Temple de Rolle, coupes et plans
-  legende_en: Rolle temple, sections and plans
+  - /assets/img/sentient-city/rolle-tel-v2.webp
+  legende: Plans et coupes, Rolle
+  legende_en: Plans and sections, Rolle
+  logiciels: Autocad
 - images:
-  - /assets/img/sentient-city/villeneuve-bureau.webp
+  - /assets/img/sentient-city/villeneuve-bureau-v2.webp
   images_tel:
-  - /assets/img/sentient-city/villeneuve-tel.webp
-  legende: Église du Sacré-Cœur de Villeneuve, coupes et plans
-  legende_en: Sacred Heart church in Villeneuve, sections and plans
+  - /assets/img/sentient-city/villeneuve-tel-v2.webp
+  legende: Plans et coupes, Villeneuve
+  legende_en: Plans and sections, Villeneuve
+  logiciels: Autocad
 ---
 
 Sur la rive nord du Léman, plus de 325 églises et temples jalonnent le territoire, mais les fidèles s'en éloignent : en vingt ans, les pratiquants ont diminué de près des deux tiers. Ce sont surtout les plus jeunes qui ne s'y retrouvent plus. Plutôt qu'un lieu chargé de sens, ils cherchent des espaces sans définition ni connotation, ouverts à des usages pluriels : au-delà du tiers-lieu, peut-être un « quatrième lieu ».

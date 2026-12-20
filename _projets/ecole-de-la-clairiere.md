@@ -49,7 +49,7 @@ figures:
   logiciels: Dessin à la main
   etroit: true
 - images:
-  - /assets/img/ecole-de-la-clairiere/01-plan-masse-v2.webp
+  - /assets/img/ecole-de-la-clairiere/01-plan-masse-v3.webp
   legende: Plan masse
   legende_en: Site plan
   logiciels: Archicad

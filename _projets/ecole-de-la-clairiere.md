@@ -55,7 +55,7 @@ figures:
   logiciels: Archicad
   etroit: true
 - images:
-  - /assets/img/ecole-de-la-clairiere/02-plan-rdc-v3.webp
+  - /assets/img/ecole-de-la-clairiere/02-plan-rdc-v4.webp
   legende: Plan du rez-de-chaussée
   legende_en: Ground floor plan
   logiciels: Autocad

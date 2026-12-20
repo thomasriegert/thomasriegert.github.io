@@ -384,16 +384,17 @@ addEventListener('pageshow', e => {
 (function () {
   var vids = document.querySelectorAll('video.film');
   if (!vids.length) return;
-  /* Si le téléphone refuse la lecture automatique (iPhone en économie d'énergie…), la vidéo est remplacée
-     par sa version en image animée (WebP), qui tourne en boucle sans clic. */
+  /* Si le téléphone refuse la lecture automatique (iPhone en économie d'énergie…), la vidéo est montrée comme une image :
+     Safari lit le MP4 dans une balise img, en boucle, fluide et sans clic ; sinon, image animée WebP. */
   function enImage(v) {
     if (v.dataset.enImage) return; v.dataset.enImage = '1';
     var i = new Image(); i.className = 'film';
     i.alt = v.getAttribute('aria-label') || '';
     if (v.getAttribute('width')) { i.width = +v.getAttribute('width'); i.height = +v.getAttribute('height'); }
+    var essais = [v.currentSrc || v.src, v.dataset.anim].filter(Boolean);   // d'abord la vidéo elle-même en image (Safari, fluide), sinon l'image animée
     i.onload = function () { if (io) io.unobserve(v); v.replaceWith(i); };
-    if (!v.dataset.anim) return;
-    i.src = v.dataset.anim;
+    i.onerror = function () { if (essais.length) i.src = essais.shift(); };
+    i.src = essais.shift();
   }
   function lire(v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () { enImage(v); }); }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {

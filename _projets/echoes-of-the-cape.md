@@ -44,7 +44,7 @@ figures:
   legende_en: Site diagram
   logiciels: Autocad
 - images:
-  - /assets/img/echoes-of-the-cape/02-plan-rez-de-chaussee.webp
+  - /assets/img/echoes-of-the-cape/02-plan-rez-de-chaussee-v2.webp
   legende: Plan étendu, rez-de-chaussée
   legende_en: Extended plan, ground floor
   logiciels: Autocad

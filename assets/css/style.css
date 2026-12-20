@@ -387,5 +387,7 @@ a.lien-labo:hover, a.lien-labo:focus-visible { text-decoration-color: currentCol
 /* Film en boucle dans un écran de document (comme une image) */
 .ecran-doc video.film, .ecran-doc img.film { display: block; max-width: 100%; width: auto; height: auto; max-height: 100cqh; background: #fff; }
 .ecran-doc img.film { width: 100%; object-fit: contain; }
-/* Sentient City : lettres non identifiées */
-.ovni-lettre { display: inline-block; text-align: center; overflow: visible; white-space: pre; text-indent: 0; }
+/* Sentient City : lettres non identifiées (la vraie lettre reste, invisible ; la remplaçante est posée dessus) */
+html.ovni :is(.entete, main.projet) { font-kerning: none; font-variant-ligatures: none; }
+ovni-l { display: inline !important; position: relative; color: transparent !important; }
+ovni-l::after { content: attr(data-c); position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: var(--c); font: inherit; letter-spacing: 0; }

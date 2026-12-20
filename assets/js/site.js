@@ -428,49 +428,64 @@ addEventListener('pageshow', e => {
   });
 })();
 
-/* Sentient City : des lettres sont « non identifiées » un instant (souvent « ? »), aux couleurs de l'image principale */
+/* Sentient City : des lettres sont « non identifiées » un instant (souvent « ? »), aux couleurs de l'image principale.
+   La vraie lettre reste en place (invisible) et la remplaçante est posée par-dessus : rien ne bouge. */
 (function () {
   var main = document.querySelector('main[data-ovni]');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('ovni');
   var COUL = ['#d60600', '#e5db00', '#2cd013', '#21c4df', '#df20de'];
   var LETTRES = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  var CIBLES = 'h1, .chapeau, .retour, .ecran-texte dt, .ecran-texte dd, .ecran-texte p, .legende-fixe, .suite';
+  var LETTRE = /[A-Za-zÀ-ÿ]/;
+  /* par groupe : sélecteur, nombre moyen de lettres changées à chaque battement */
+  var GROUPES = [
+    ['.ecran-titre h1, .ecran-titre .chapeau, .ecran-titre .retour', 0.9],
+    ['.ecran-texte dt, .ecran-texte dd, .ecran-texte p', 5],
+    ['.legende-fixe', 0.8],
+    ['.entete', 0.6],
+    ['.suite', 1]
+  ];
   var hasard = function (n) { return Math.floor(Math.random() * n); };
   var visible = function (el) {
     var r = el.getBoundingClientRect();
     return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
   };
-  function noeuds() {
+  function noeuds(sel) {
     var res = [];
-    main.querySelectorAll(CIBLES).forEach(function (el) {
+    document.querySelectorAll(sel).forEach(function (el) {
       if (!visible(el)) return;
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
       while ((t = w.nextNode())) {
-        if (t.parentNode.closest('.ovni-lettre')) continue;
-        if (/[A-Za-zÀ-ÿ]/.test(t.data)) res.push(t);
+        if (t.parentNode.nodeName === 'OVNI-L') continue;
+        if (LETTRE.test(t.data)) res.push(t);
       }
     });
     return res;
   }
-  function change() {
-    var ns = noeuds(); if (!ns.length) return;
-    var t = ns[hasard(ns.length)], pos = [];
-    for (var i = 0; i < t.data.length; i++) if (/[A-Za-zÀ-ÿ]/.test(t.data[i])) pos.push(i);
+  function change(ns) {
+    var t = ns[hasard(ns.length)];
+    if (!t.isConnected) return;
+    var pos = [];
+    for (var i = 0; i < t.data.length; i++) if (LETTRE.test(t.data[i])) pos.push(i);
     if (!pos.length) return;
     var i0 = pos[hasard(pos.length)], orig = t.data[i0];
     var milieu = t.splitText(i0); milieu.splitText(1);
-    var s = document.createElement('span'); s.className = 'ovni-lettre'; s.textContent = orig;
+    var s = document.createElement('ovni-l'); s.textContent = orig;
+    s.setAttribute('data-c', Math.random() < 0.45 ? '?' : LETTRES[hasard(LETTRES.length)]);
+    s.style.setProperty('--c', COUL[hasard(COUL.length)]);
     milieu.parentNode.replaceChild(s, milieu);
-    s.style.width = s.getBoundingClientRect().width + 'px';         // même largeur : le texte ne bouge pas
-    var c = Math.random() < 0.45 ? '?' : LETTRES[hasard(LETTRES.length)];
-    s.textContent = c; s.style.color = COUL[hasard(COUL.length)];
     setTimeout(function () {
       if (!s.isConnected) return;
       var p = s.parentNode; p.replaceChild(document.createTextNode(orig), s); p.normalize();
     }, 350 + hasard(1100));
   }
   (function boucle() {
-    if (!document.hidden) { change(); if (Math.random() < 0.3) change(); }
+    if (!document.hidden) GROUPES.forEach(function (g) {
+      var n = Math.floor(g[1]) + (Math.random() < g[1] % 1 ? 1 : 0);
+      if (!n) return;
+      var ns = noeuds(g[0]); if (!ns.length) return;
+      for (var k = 0; k < n; k++) change(ns);
+    });
     setTimeout(boucle, 180 + hasard(420));
   })();
 })();

@@ -994,9 +994,10 @@ addEventListener('pageshow', e => {
   function tombe() {
     if (nb >= MAX) return;
     nb++;
-    var c = au(centres), h0 = haut(c), sig = 12 + h0 * 1.6;
-    var x = c + (Math.random() + Math.random() + Math.random() - 1.5) * sig * 1.3;   // en monticule
-    var tl = hasard(9, 15), h = haut(x), y = sol - h - tl * .35;
+    var c = au(centres), h0 = haut(c), sig = 12 + h0 * 1.6, x, essai = 0;
+    do { x = c + (Math.random() + Math.random() + Math.random() - 1.5) * sig * 1.3; sig *= 1.25; }   // en monticule,
+    while (haut(x) > 20 && ++essai < 8);                                                          // qui s'étale sans jamais monter jusqu'au texte
+    var tl = hasard(9, 15), h = Math.min(haut(x), 20), y = sol - h - tl * .35;
     var b = ecran.getBoundingClientRect(), y0 = -b.top - 40;                          // depuis le haut de l'écran
     var f = feuille(tl, calque); f.style.color = au(DOUX); f.style.left = x + 'px'; f.style.top = '0px';
     var rot = hasard(-75, 75), ech = hasard(.45, .75), x0 = x + hasard(-60, 60), k = [], n = 12;

@@ -940,10 +940,10 @@ addEventListener('pageshow', e => {
       if (tB) {
         var rB = document.createRange(); rB.setStart(tB, iB); rB.setEnd(tB, iB + 1);
         var qb = rB.getBoundingClientRect();
-        var ab = [qb.left - b.left + fs * .02, qb.top - b.top - by + qb.height * .3];
+        var ab = [qb.left - b.left + fs * .02, qb.top - b.top - by + qb.height * .42];
         var gb = groupe(ab, 'b'), bb = [];
-        var eb = rameau(gb, bb, ab, -2.2, fs * .38, 350, true);          // le bout et le milieu du rameau
-        rameau(gb, bb, [(ab[0] + eb[0]) / 2, (ab[1] + eb[1]) / 2], -1.5, fs * .2, 550, false);   // une petite tige de côté
+        var eb = rameau(gb, bb, ab, -2.75, fs * .34, 350, true);          // le bout et le milieu du rameau
+        rameau(gb, bb, [(ab[0] + eb[0]) / 2, (ab[1] + eb[1]) / 2], -2.2, fs * .15, 550, false);   // une petite tige de côté
         bb.push([[ab[0] - fs * .05, ab[1] - fs * .05], 650]);           // et contre le « B »
         feuillage(gb, bb, 2);                                            // deux feuilles à chaque endroit : au moins cinq
       }

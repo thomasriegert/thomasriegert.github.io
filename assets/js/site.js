@@ -1209,6 +1209,15 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '<path d="M48.6 99.4L52.4 99M57.6 99L61.4 99.4M48.4 102L52 101.8M58 101.8L61.6 102" stroke-width=".8"/>' +
   '</g>' +
   '</g>' +
+  // les mains en cœur devant la poitrine
+  '<g class="bras bras-mains-coeur" style="display:none">' +
+  '<path fill="#fff" d="M30 124C33 113 38 105 45 99.6L49.6 104.6C43.6 109 40 115.4 38.6 126Z"/>' +
+  '<path fill="#fff" d="M80 124C77 113 72 105 65 99.6L60.4 104.6C66.4 109 70 115.4 71.4 126Z"/>' +
+  '<g class="mains-coeur">' +
+  '<path fill="#fff" d="M55 112.6C44.6 105 39.8 99.4 42.2 93.4C44.4 88.4 50.8 88.2 55 93.2C59.2 88.2 65.6 88.4 67.8 93.4C70.2 99.4 65.4 105 55 112.6Z"/>' +
+  '<path fill="#f3b3aa" d="M55 106.4C48.8 101.8 46.4 98.4 47.8 95.4C49 93 52.6 93 55 96.4C57.4 93 61 93 62.2 95.4C63.6 98.4 61.2 101.8 55 106.4Z"/>' +
+  '</g>' +
+  '</g>' +
   // la main en visière au-dessus des yeux
   '<g class="bras bras-visiere" style="display:none">' +
   '<path fill="#fff" d="M74 116C83 106 90 96 94.4 83L102.4 86.4C97.6 100 88.6 110.6 80.6 119Z"/>' +
@@ -1600,64 +1609,108 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   });
 })();
 
-/* Les Tilleuls de Jeanne, en précédent / suivant : « Les Tilleuls de » et, à la place du prénom, Jeanne en personne.
-   Elle suit la souris : yeux, tête, buste se tournent vers elle ; elle respire, cligne des yeux,
-   fait coucou du côté de la souris quand celle-ci s'approche, et rosit quand on survole le lien. */
+/* Les Tilleuls de Jeanne, en précédent / suivant : « Les Tilleuls de » et, à la place du prénom, Jeanne en personne,
+   sur la même ligne, sans rien déranger de l'alignement (elle déborde au-dessus, comme une illustration).
+   Avec une souris : elle la suit des yeux, de la tête et du buste, fait coucou de son côté, rosit au survol.
+   Sans souris (téléphone) : elle surgit d'en bas et fait coucou, puis revient faire un cœur avec ses mains, et ainsi de suite. */
 (function () {
   var mentions = Array.prototype.slice.call(document.querySelectorAll('.suite b[data-effet="jeanne"]'));
   if (!mentions.length || typeof JEANNE_DESSIN === 'undefined') return;
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var souris = null, actives = 0;
+  var tactile = matchMedia('(hover: none)').matches;
+  var souris = null;
   var maj = function (e) { souris = { x: e.clientX, y: e.clientY }; };
   addEventListener('pointermove', maj, { passive: true });
-  addEventListener('pointerdown', maj, { passive: true });
   var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
-  var VB = [10, 18, 112, 114];                                 // cadrage : buste, tête et main levée
+  var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var fini = function (a) { return a && a.finished ? a.finished.catch(function () {}) : dort(0); };
+  var VB = [10, 18, 112, 114];
 
   var minis = mentions.map(function (b) {
     var m = document.createElement('jeanne-mini');
     m.setAttribute('aria-label', 'Jeanne'); m.setAttribute('role', 'img');
-    m.innerHTML = JEANNE_DESSIN;
+    if (tactile) m.classList.add('tactile');
+    var f = document.createElement('span'); f.className = 'jm-fenetre';
+    f.innerHTML = JEANNE_DESSIN;
+    m.appendChild(f);
     b.appendChild(m);
-    var svg = m.querySelector('svg'); svg.setAttribute('viewBox', VB.join(' '));
+    var svg = f.querySelector('svg'); svg.setAttribute('viewBox', VB.join(' '));
     var q = function (s) { return svg.querySelector(s); };
     svg.querySelectorAll('.bras').forEach(function (g) { g.style.display = 'none'; });
-    var o = { m: m, lien: b.closest('a'), fig: q('.fig'), tete: q('.tete'), yeux: q('.yeux'), rieurs: q('.yeux-rieurs'), bras: q('.bras-coucou'),
+    q('.gouttes') && (q('.gouttes').style.display = 'none');
+    var o = { m: m, svg: svg, lien: b.closest('a'), fig: q('.fig'), tete: q('.tete'), yeux: q('.yeux'), rieurs: q('.yeux-rieurs'), bras: q('.bras-coucou'),
+      mainsCoeur: q('.bras-mains-coeur'), coeurs: Array.prototype.slice.call(svg.querySelectorAll('.coeurs path')),
       joues: Array.prototype.slice.call(svg.querySelectorAll('.joue')), cur: { ex: 0, ey: 0, rot: 0, hx: 0, pen: 0 }, coucou: 0, survol: false, visible: true };
-    q('.coeurs').style.display = 'none'; q('.gouttes') && (q('.gouttes').style.display = 'none');
-    if (o.lien) {
-      o.lien.addEventListener('pointerenter', function () { o.survol = true; o.rieurs.style.display = ''; o.yeux.style.display = 'none';
-        o.joues.forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 700 }); }); });
-      o.lien.addEventListener('pointerleave', function () { o.survol = false; o.rieurs.style.display = 'none'; o.yeux.style.display = ''; });
+    var heureux = function (v) { o.rieurs.style.display = v ? '' : 'none'; o.yeux.style.display = v ? 'none' : ''; };
+    var rosit = function () { o.joues.forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 700 }); }); };
+    o.heureux = heureux; o.rosit = rosit;
+    if (o.lien && !tactile) {
+      o.lien.addEventListener('pointerenter', function () { o.survol = true; heureux(true); rosit(); });
+      o.lien.addEventListener('pointerleave', function () { o.survol = false; heureux(false); });
     }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { o.visible = es[0].isIntersecting; }).observe(m);
-    // clignements
     (function cligne() {
       setTimeout(function () {
-        if (!o.survol) o.yeux.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 180 });
+        if (!o.survol && o.yeux.style.display !== 'none') o.yeux.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 180 });
         cligne();
       }, 2500 + Math.random() * 3500);
     })();
     return o;
   });
 
+  /* ---- sans souris : coucou d'en bas, puis un cœur avec les mains ---- */
+  if (tactile) {
+    if (calme) return;
+    var vague = function (o) {
+      o.bras.style.display = '';
+      return fini(o.bras.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(0)' }],
+        { duration: 1500, easing: 'ease-in-out' })).then(function () { o.bras.style.display = 'none'; });
+    };
+    var coeurMains = async function (o) {
+      o.mainsCoeur.style.display = ''; o.heureux(true); o.rosit();
+      var mc = o.svg.querySelector('.mains-coeur');
+      mc.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 520, iterations: 3, easing: 'ease-in-out' });
+      o.coeurs.slice(0, 2).forEach(function (c, i) {
+        c.animate([{ transform: 'translate(55px,92px) scale(0)', opacity: 1 }, { transform: 'translate(' + (55 + (i ? 8 : -8)) + 'px,70px) scale(1)', opacity: 1, offset: .5 },
+          { transform: 'translate(' + (55 + (i ? 14 : -14)) + 'px,52px) scale(0)', opacity: 1 }], { duration: 1200, delay: 200 + i * 350, easing: 'ease-out', fill: 'both' });
+      });
+      await dort(1700);
+      o.mainsCoeur.style.display = 'none'; o.heureux(false);
+    };
+    minis.forEach(function (o) {
+      (async function () {
+        var monte = function () { return fini(o.svg.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(-4%)', offset: .8 }, { transform: 'translateY(0)' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' })); };
+        var descend = function () { return fini(o.svg.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], { duration: 450, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' })); };
+        await dort(900);
+        for (var n = 0; ; n++) {
+          while (!o.visible || document.hidden) await dort(400);
+          await monte();
+          if (n % 2 === 0) await vague(o); else await coeurMains(o);
+          await dort(250);
+          await descend();
+          await dort(1100);
+        }
+      })();
+    });
+    return;
+  }
+
+  /* ---- avec une souris : tout se tourne vers elle ---- */
   var t0 = performance.now();
   function image(now) {
     var s = (now - t0) / 1000;
     minis.forEach(function (o) {
       if (!o.visible) return;
-      var r = o.m.getBoundingClientRect(); if (!r.width) return;
+      var r = o.svg.getBoundingClientRect(); if (!r.width) return;
       var k = r.width / VB[2];
-      var hx = r.left + (55 - VB[0]) * k, hy = r.top + (62 - VB[1]) * k;          // milieu du visage, à l'écran
+      var hx = r.left + (55 - VB[0]) * k, hy = r.top + (62 - VB[1]) * k;
       var cible = souris || { x: innerWidth / 2, y: innerHeight / 2 };
       var dx = cible.x - hx, dy = cible.y - hy, d = Math.hypot(dx, dy);
-      // ce qu'elle doit faire : regarder, tourner la tête, se pencher vers la souris
       var t = { ex: cl(dx / 90, -1, 1) * 1.6, ey: cl(dy / 90, -1, 1) * 1.5, rot: cl(dx / 260, -1, 1) * 11 + cl(dy / 400, -1, 1) * (dx < 0 ? -3 : 3),
         hx: cl(dx / 300, -1, 1) * 2.2, pen: cl(dx / 500, -1, 1) * 5 };
-      var c = o.cur, a = 0.14;
-      for (var key in t) c[key] += (t[key] - c[key]) * a;
-      // la souris approche : coucou, du côté de la souris
-      if (!calme && d < Math.max(140, r.height * 3) && now - o.coucou > 4200) {
+      var c = o.cur;
+      for (var key in t) c[key] += (t[key] - c[key]) * 0.14;
+      if (!calme && souris && d < Math.max(140, r.height * 3) && now - o.coucou > 4200) {
         o.coucou = now; o.cote = dx < 0 ? -1 : 1;
         o.bras.style.display = '';
         o.bras.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(0)' }],

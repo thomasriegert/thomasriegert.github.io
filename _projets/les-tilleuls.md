@@ -67,18 +67,21 @@ figures:
   legende_en: Ground floor plan
   logiciels: Richter Architectes & associés
   logiciels_url: https://richterarchitectes.com/residence-les-tilleuls-de-jeanne/
+  reduit: 0.75
 - images:
   - /assets/img/les-tilleuls/03-plan-r1.webp
   legende: Plan du R+1
   legende_en: First floor plan
   logiciels: Richter Architectes & associés
   logiciels_url: https://richterarchitectes.com/residence-les-tilleuls-de-jeanne/
+  reduit: 0.75
 - images:
   - /assets/img/les-tilleuls/04-plan-deux-chambres.webp
   legende: Plan de deux chambres
   legende_en: Plan of two bedrooms
   logiciels: Richter Architectes & associés
   logiciels_url: https://richterarchitectes.com/residence-les-tilleuls-de-jeanne/
+  reduit: 0.75
 - images:
   - /assets/img/les-tilleuls/05-maquette-chambre.webp
   - /assets/img/les-tilleuls/06-maquette-fenetre.webp

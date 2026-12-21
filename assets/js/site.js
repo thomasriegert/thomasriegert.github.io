@@ -972,7 +972,9 @@ addEventListener('pageshow', e => {
     var b = ecran.getBoundingClientRect(), o = [];
     ecran.querySelectorAll('dt, dd, .p-texte p, .texte-ouvrir').forEach(function (n) {
       if (!n.offsetParent) return;
-      [].forEach.call(n.getClientRects(), function (r) { o.push([r.left - b.left - 10, r.top - b.top - 8, r.right - b.left + 10, r.bottom - b.top + 8]); });
+      var dx = 0, dy = 0, a = n.closest('.p-corps > *');           // sans le glissement d'apparition encore en cours
+      if (a) { var m = new DOMMatrix(getComputedStyle(a).transform); dx = m.m41; dy = m.m42; }
+      [].forEach.call(n.getClientRects(), function (r) { o.push([r.left - dx - b.left - 10, r.top - dy - b.top - 8, r.right - dx - b.left + 10, r.bottom - dy - b.top + 8]); });
     });
     return o;
   }

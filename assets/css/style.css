@@ -491,7 +491,9 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .jeanne svg { display: block; width: 100%; height: auto; transform: translateY(100%); pointer-events: auto; cursor: pointer; }
 .jeanne svg :is(path, circle, ellipse) { vector-effect: non-scaling-stroke; }
 .jeanne svg :is(.yeux, .joue) { transform-box: fill-box; transform-origin: center; }
-.jeanne svg :is(.fig, .page, .pousse, .arrosoir, .bras-pointe, .coeurs path, .gouttes path) { transform-box: view-box; }
+.jeanne svg :is(.fig, .page, .pousse, .arrosoir, .bras-pointe, .coeurs path, .gouttes path, .tete, .jumelles) { transform-box: view-box; }
+.jeanne :is(.tete, .jumelles) { transform-origin: 55px 84px; }
+.jeanne .eclats path { transform-box: fill-box; transform-origin: center; opacity: 0; }
 .jeanne .page { transform-origin: 55px 0; }
 .jeanne .pousse { transform-origin: 135px 120px; }
 .jeanne .arrosoir { transform-origin: 101.6px 98.6px; }
@@ -508,3 +510,7 @@ jeanne-mini svg :is(path, circle, ellipse) { vector-effect: non-scaling-stroke; 
 jeanne-mini svg .fig path, jeanne-mini svg .fig circle, jeanne-mini svg .fig ellipse { stroke-width: 1.2; }
 jeanne-mini svg :is(.yeux, .joue) { transform-box: fill-box; transform-origin: center; }
 jeanne-mini .bras-coucou { transform-box: view-box; transform-origin: 86px 113px; }
+.jeanne-arbres { position: absolute; z-index: 24; pointer-events: none; }
+.jeanne-arbres svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.jeanne-arbres svg path { vector-effect: non-scaling-stroke; }
+.jeanne-arbres .arbre { transform-box: fill-box; transform-origin: 50% 100%; }

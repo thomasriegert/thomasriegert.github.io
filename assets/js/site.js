@@ -1199,6 +1199,22 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '<path d="M0 -3C1.4 -1 2 0.4 2 1.4A2 2 0 0 1 -2 1.4C-2 0.4 -1.4 -1 0 -3Z"/>' +
   '</g>' +
   '</g>' +
+  // les jumelles, tournées vers la droite
+  '<g class="bras bras-jumelles" style="display:none">' +
+  '<path fill="#fff" d="M28 126C32 106 38 86 44 74L50 77.6C45 88 40 106 37 128Z"/>' +
+  '<path fill="#fff" d="M84 126C80 106 72 86 64 72L58.4 75.6C66 88 72 106 75 128Z"/>' +
+  '<g class="jumelles">' +
+  '<path fill="#fff" d="M52 54.5L68 52.6L68.8 64.6L52.8 66.4Z"/><ellipse fill="#fff" cx="68.4" cy="58.6" rx="2.4" ry="6"/>' +
+  '<path fill="#fff" d="M42 57.5L58 55.6L58.8 67.6L42.8 69.4Z"/><ellipse fill="#fff" cx="58.4" cy="61.6" rx="2.4" ry="6"/>' +
+  '<path d="M46 57L46.6 69M56 54.2L56.6 66" stroke-width=".8"/>' +
+  '<ellipse fill="#fff" cx="47.4" cy="70" rx="4.4" ry="3.6"/><ellipse fill="#fff" cx="62" cy="66.8" rx="4.2" ry="3.5"/>' +
+  '</g>' +
+  '<g class="eclats" fill="#151514" stroke="none">' +
+  '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(77 50)"/>' +
+  '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(82 61) scale(.7)"/>' +
+  '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(74 70) scale(.55)"/>' +
+  '</g>' +
+  '</g>' +
   // petits cœurs
   '<g class="coeurs" fill="#e88f86" stroke="none">' +
   '<path d="M0 2.8C-3.8 0 -4.6 -2.4 -3.2 -3.6C-2 -4.6 -0.6 -3.8 0 -2.6C0.6 -3.8 2 -4.6 3.2 -3.6C4.6 -2.4 3.8 0 0 2.8Z"/>' +
@@ -1241,11 +1257,12 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     $('.yeux').setAttribute('transform', ''); $('.sourcils').setAttribute('transform', '');
     $('.arrosoir').setAttribute('transform', ''); $('.pousse').style.transform = 'scale(0)';
     fig.style.transform = '';
+    $('.tete').style.transform = '';
   }
   function placer(x, y, H, sens) {                            // x, y : coin haut gauche (px de la page)
     C = { x: x, y: y, W: H * 160 / 132, H: H };
     cadre.style.left = x + 'px'; cadre.style.top = y + 'px'; cadre.style.width = C.W + 'px'; cadre.style.height = H + 'px';
-    svg.style.transform = sens === 'gauche' ? 'translateX(100%)' : 'translateY(100%)';
+    svg.style.transform = sens === 'gauche' ? 'translateX(100%)' : sens === 'droite' ? 'translateX(-100%)' : 'translateY(100%)';
     cadre.classList.add('visible');
   }
   var pt = function (u, v) { return [C.x + u / 160 * C.W, C.y + v / 132 * C.H]; };  // unités du dessin -> px de la page
@@ -1382,6 +1399,75 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
       cadre.classList.remove('visible');
     } else await descend();
   };
+  // « C'est ici que sont mes tilleuls ! » : trois tilleuls poussent dans le creux du L, elle surgit à côté et les montre
+  S.tilleuls = async function (img) {
+    var r = rect(img), sx = r.x + r.w * 0.2, sy = r.y + r.h * 0.66;
+    var H = taille() * 0.85, W = H * 160 / 132;
+    var bois = document.createElement('div'); bois.className = 'jeanne-arbres';
+    var arbre = function (x, h) {
+      var b = 80, cy = b - h * 0.66, rr = h * 0.3, d = '';
+      for (var i = 0; i < 9; i++) {
+        var a0 = i / 9 * Math.PI * 2, a1 = (i + 1) / 9 * Math.PI * 2, am = (a0 + a1) / 2, k = rr * 1.28;
+        if (!i) d += 'M' + (x + rr * Math.cos(a0)).toFixed(1) + ' ' + (cy + rr * Math.sin(a0)).toFixed(1);
+        d += 'Q' + (x + k * Math.cos(am)).toFixed(1) + ' ' + (cy + k * Math.sin(am)).toFixed(1) + ' ' + (x + rr * Math.cos(a1)).toFixed(1) + ' ' + (cy + rr * Math.sin(a1)).toFixed(1);
+      }
+      return '<g class="arbre"><path d="M' + (x - 1.6) + ' ' + b + 'C' + (x - 1.2) + ' ' + (b - h * .2) + ' ' + (x - 1.4) + ' ' + (b - h * .35) + ' ' + (x - 1.8) + ' ' + (cy + rr * .6) +
+        'M' + (x + 1.6) + ' ' + b + 'C' + (x + 1.2) + ' ' + (b - h * .2) + ' ' + (x + 1.4) + ' ' + (b - h * .35) + ' ' + (x + 1.8) + ' ' + (cy + rr * .6) + '"/>' +
+        '<path fill="#fff" d="' + d + 'Z"/><path d="M' + (x - rr * .4) + ' ' + (cy + rr * .1) + 'Q' + x + ' ' + (cy - rr * .35) + ' ' + (x + rr * .45) + ' ' + (cy - rr * .05) + '" stroke-width=".8"/></g>';
+    };
+    bois.innerHTML = '<svg viewBox="0 0 160 80"><g fill="none" stroke="#151514" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+      arbre(92, 62) + arbre(120, 76) + arbre(146, 56) + '<path d="M70 80H158" stroke-width="1"/></g></svg>';
+    var bh = H * 80 / 132, bw = bh * 2;
+    bois.style.width = bw + 'px'; bois.style.height = bh + 'px'; bois.style.left = (sx - bw * 0.4) + 'px'; bois.style.top = (sy - bh) + 'px';
+    document.body.appendChild(bois);
+    var arbres = Array.prototype.slice.call(bois.querySelectorAll('.arbre'));
+    var a0 = arbres.map(function (a, i) { return a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.12, .92)', offset: .7 }, { transform: 'scale(1)' }], { duration: 650, delay: i * 220, easing: 'cubic-bezier(.3,1.5,.6,1)', fill: 'both' }); });
+    await fini(a0[a0.length - 1]);
+    placer(sx - 55 / 160 * W, sy - H, H);
+    neutre(); vis($('.bras-pointe'), true);
+    $('.pointe-rot').setAttribute('transform', 'rotate(14 84 108)');
+    await monte(620);
+    await fini($('.yeux').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(1.6px,.6px)' }], { duration: 300, fill: 'forwards' }));
+    arbres.forEach(function (a, i) { a.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0)' }], { duration: 1600, delay: i * 120, iterations: 2, easing: 'ease-in-out' }); });
+    await dort(500);
+    $('.yeux').animate([{ transform: 'translate(1.6px,.6px)' }, { transform: 'translate(0,0)' }], { duration: 250, fill: 'forwards' });
+    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 800 }); });
+    coeurs(118, 18, 2);
+    await dit("C'est ici que sont mes tilleuls !", 55, 8, 'milieu', 2300);
+    await descend();
+    await Promise.all(arbres.map(function (a, i) { return fini(a.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 300, delay: i * 90, easing: 'ease-in', fill: 'forwards' })); }));
+    bois.remove();
+  };
+  // « La vue ! » : elle sort par la droite du bâtiment et scrute l'horizon aux jumelles
+  S.vue = async function (img) {
+    var r = rect(img), H = taille(), W = H * 160 / 132;
+    var cote = innerWidth - (r.x - scrollX + r.w) > W * 0.95;
+    neutre(); vis($('.bras-jumelles'), true); vis($('.yeux'), false);
+    $$('.eclats path').forEach(function (e) { e.style.opacity = 0; });
+    if (cote) {
+      placer(r.x + r.w, r.y + r.h * 0.52 - H * 0.6, H, 'droite');
+      await fini(svg.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(4%)', offset: .8 }, { transform: 'translateX(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
+    } else {
+      placer(r.x + r.w * 0.82 - 55 / 160 * W, r.y - H, H);
+      await monte();
+    }
+    var j = $('.jumelles');
+    await fini(j.animate([{ transform: 'translateY(14px)' }, { transform: 'translateY(0)' }], { duration: 320, easing: 'ease-out', fill: 'both' }));
+    // elle balaie l'horizon, tête et jumelles ensemble
+    var pan = [{ transform: 'rotate(0deg)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(5deg)' }];
+    var opt = { duration: 1700, easing: 'ease-in-out', fill: 'forwards' };
+    $('.tete').animate(pan, opt); j.animate(pan, opt);
+    await dort(1500);
+    $$('.eclats path').forEach(function (e, i) {
+      e.animate([{ opacity: 1, scale: '0' }, { opacity: 1, scale: '1.3', offset: .5 }, { opacity: 1, scale: '1' }, { opacity: 0, scale: '0' }], { duration: 1500, delay: i * 160, fill: 'both' });
+    });
+    await dit('La vue !', cote ? 96 : 30, cote ? 34 : 34, cote ? 'debut' : 'fin', 1700);
+    await fini(j.animate([{ transform: 'rotate(5deg)' }, { transform: 'translateY(14px)' }], { duration: 280, fill: 'forwards' }));
+    if (cote) {
+      await fini(svg.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
+      cadre.classList.remove('visible');
+    } else await descend();
+  };
   // « J'aime lire ! » : elle lit, tourne deux pages, lève les yeux, et des cœurs s'envolent
   S.lire = async function (img) {
     var r = rect(img), H = taille(), W = H * 160 / 132;
@@ -1478,7 +1564,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     document.addEventListener('feuille', function (e) {
       if (e.detail.ouverte) setTimeout(function () { jouer('important', function () { return [rectMot(e.detail.feuille, 'convivial')]; }); }, 900);
     });
-    var regles = [['01-plan-de-situation', 'habite'], ['04-plan-deux-chambres', 'chambre'], ['05-maquette-chambre', 'lire'], ['06-maquette-fenetre', 'plantes']];
+    var regles = [['01-plan-de-situation', 'habite'], ['02-plan-rez-de-chaussee', 'tilleuls'], ['03-plan-r1', 'vue'], ['04-plan-deux-chambres', 'chambre'], ['05-maquette-chambre', 'lire'], ['06-maquette-fenetre', 'plantes']];
     main.querySelectorAll('.ecran-doc .imgs img').forEach(function (img) {
       regles.forEach(function (rg) { if ((img.currentSrc || img.src).indexOf(rg[0]) >= 0 || (img.getAttribute('src') || '').indexOf(rg[0]) >= 0) surveiller(img, rg[1], img, rg[1] === 'plantes' ? 1600 : 1300); });
     });

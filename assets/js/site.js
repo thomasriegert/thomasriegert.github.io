@@ -871,7 +871,7 @@ addEventListener('pageshow', e => {
     if (parent) parent.appendChild(s); return s;
   }
 
-  /* ---- la branche ---- */
+  /* ---- la branche : le « y » devient la branche, des rameaux et des feuilles lui poussent dessus ---- */
   function branche(el) {
     el.classList.add('automne-titre');
     var tn = null, w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
@@ -880,50 +880,47 @@ addEventListener('pageshow', e => {
     var i = tn.data.replace(/\s+$/, '').length - 1;
     var rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1);
     var r = rg.getBoundingClientRect(), b = el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize);
-    var ox = r.right - b.left - fs * .1, oy = r.top - b.top + r.height * .42;   // le bras droit du « y »
-    var place = Math.min(innerWidth - r.right - 12, fs * 2.8);
-    var L = Math.max(place, fs * 1.3), monte = place < fs * 1.3;       // trop peu de place à droite : elle monte
-    var dx = monte ? L * .45 : L, dy = monte ? -L * .9 : -L * .32;
+    var X = r.left - b.left, Y = r.top - b.top, w0 = r.width, h0 = r.height;
+    var W = w0 + fs * 2.2, H = h0 + fs * 1.6, bx = X - fs * .5, by = Y - fs * .9;   // zone de dessin autour du « y »
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'branche'); svg.setAttribute('aria-hidden', 'true');
-    var W = L * 1.6, H = L * 1.6;
-    svg.style.left = (ox - W * .2) + 'px'; svg.style.top = (oy - H * .7) + 'px'; svg.style.width = W + 'px'; svg.style.height = H + 'px';
+    svg.style.left = bx + 'px'; svg.style.top = by + 'px'; svg.style.width = W + 'px'; svg.style.height = H + 'px';
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var g = document.createElementNS(NS, 'g'); svg.appendChild(g);
-    var x0 = W * .2, y0 = H * .7;
-    g.style.transformOrigin = x0 + 'px ' + y0 + 'px';
-    var pt = function (p, q) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
-    var bez = function (a, c1, c2, d, u) {
-      var m = 1 - u;
-      return [m * m * m * a[0] + 3 * m * m * u * c1[0] + 3 * m * u * u * c2[0] + u * u * u * d[0],
-              m * m * m * a[1] + 3 * m * m * u * c1[1] + 3 * m * u * u * c2[1] + u * u * u * d[1]];
-    };
-    var A = [x0, y0], D = [x0 + dx, y0 + dy], C1 = [x0 + dx * .3, y0 + dy * .05 + fs * .15], C2 = [x0 + dx * .65, y0 + dy * .9 - fs * .1];
+    var P = function (u, v) { return [X - bx + w0 * u, Y - by + h0 * v]; };   // point du « y », en fraction de sa boîte
+    var bras = P(.86, .34), gauche = P(.16, .34), noeud = P(.5, .62), queue = P(.2, .93);
+    g.style.transformOrigin = noeud[0] + 'px ' + noeud[1] + 'px';
+    var pt = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
     var traits = [], feuilles = [];
-    var trait = function (d, ep, retard, duree) {
-      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'rameau');
-      p.style.strokeWidth = ep + 'px'; g.appendChild(p); traits.push([p, retard, duree]); return p;
+    var trait = function (a, e, ep, retard, duree) {
+      var c = [(a[0] + e[0]) / 2 + (e[1] - a[1]) * .25, (a[1] + e[1]) / 2 - (e[0] - a[0]) * .25];
+      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + pt(a) + 'Q' + pt(c) + ' ' + pt(e)); p.setAttribute('class', 'rameau');
+      p.style.strokeWidth = ep + 'px'; g.appendChild(p); traits.push([p, retard, duree]);
     };
-    trait('M' + pt(A) + 'C' + pt(C1) + ' ' + pt(C2) + ' ' + pt(D), fs * .055, 0, 1300);
-    var bouts = [[D, 1300]];
-    [.32, .55, .72, .88].forEach(function (u, k) {
-      var s0 = bez(A, C1, C2, D, u), haut = k % 2 === 0 ? -1 : 1, l = L * hasard(.22, .38);
-      var e = [s0[0] + l * hasard(.5, .9), s0[1] + haut * l * hasard(.4, .8)];
-      var c = [s0[0] + l * .4, s0[1] + haut * l * .1];
-      trait('M' + pt(s0) + 'Q' + pt(c) + ' ' + pt(e), fs * .03, 1300 * u, 600);
-      bouts.push([e, 1300 * u + 600]);
-      var f = bez(A, C1, C2, D, u + .06); bouts.push([[f[0], f[1]], 1300 * (u + .06)]);
-    });
-    bouts.forEach(function (bo) {                                     // quelques feuilles à chaque bout de rameau
-      var n = 1 + Math.floor(Math.random() * 3);
+    var bouts = [];
+    var rameau = function (a, ang, l, retard) {                        // un rameau qui pousse du « y »
+      var e = [a[0] + Math.cos(ang) * l, a[1] + Math.sin(ang) * l];
+      trait(a, e, fs * .035, retard, 500); bouts.push([e, retard + 450]);
+      var m = [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2]; bouts.push([m, retard + 250]);
+      return e;
+    };
+    var f = fs;
+    var e1 = rameau(bras, -.75, f * .62, 0);                            // au bout du bras droit, vers la droite
+    rameau(e1, -.2, f * .32, 450); rameau(e1, -1.35, f * .26, 500);
+    rameau(bras, .15, f * .42, 150);
+    rameau(gauche, -2.1, f * .34, 250);
+    rameau(noeud, .45, f * .3, 300);
+    rameau(queue, 2.6, f * .3, 400);
+    [bras, gauche, noeud, queue].forEach(function (a, k) { bouts.push([a, 100 + k * 120]); });   // des feuilles à même le « y »
+    bouts.forEach(function (bo) {
+      var n = 1 + Math.floor(Math.random() * 2);
       for (var k = 0; k < n; k++) {
-        var tl = fs * hasard(.2, .32), f = document.createElementNS(NS, 'use');
-        f.setAttribute('href', Math.random() < .55 ? '#feuille-a' : '#feuille-b');
-        f.setAttribute('width', tl); f.setAttribute('height', tl * 1.5);
-        f.setAttribute('x', -tl / 2); f.setAttribute('y', -tl * 1.5);
+        var tl = fs * hasard(.17, .27), u = document.createElementNS(NS, 'use');
+        u.setAttribute('href', Math.random() < .55 ? '#feuille-a' : '#feuille-b');
+        u.setAttribute('width', tl); u.setAttribute('height', tl * 1.5); u.setAttribute('x', -tl / 2); u.setAttribute('y', -tl * 1.5);
         var fg = document.createElementNS(NS, 'g'); fg.setAttribute('class', 'feuille-branche'); fg.style.color = au(COUL);
-        fg.setAttribute('transform', 'translate(' + (bo[0][0] + hasard(-2, 2)) + ' ' + (bo[0][1] + hasard(-2, 2)) + ') rotate(' + hasard(-160, 160).toFixed(0) + ')');
-        var inner = document.createElementNS(NS, 'g'); inner.appendChild(f); fg.appendChild(inner);
-        g.appendChild(fg); feuilles.push([inner, bo[1] + hasard(0, 400), fg]);
+        fg.setAttribute('transform', 'translate(' + (bo[0][0] + hasard(-2, 2)) + ' ' + (bo[0][1] + hasard(-2, 2)) + ') rotate(' + hasard(-170, 170).toFixed(0) + ')');
+        var inner = document.createElementNS(NS, 'g'); inner.appendChild(u); fg.appendChild(inner);
+        g.appendChild(fg); feuilles.push([inner, bo[1] + hasard(0, 350), fg]);
       }
     });
     el.appendChild(svg);
@@ -933,7 +930,7 @@ addEventListener('pageshow', e => {
         tr[0].animate({ strokeDashoffset: [l, 0] }, { duration: tr[2], delay: tr[1], easing: 'cubic-bezier(.3, .1, .3, 1)', fill: 'forwards' });
       });
       feuilles.forEach(function (f) { f[0].animate({ transform: ['scale(0)', 'scale(1.15)', 'scale(1)'] }, { duration: 700, delay: f[1], easing: 'ease-out', fill: 'both' }); });
-      setTimeout(function () { svg.classList.add('vivante'); }, 1900);
+      setTimeout(function () { svg.classList.add('vivante'); }, 1400);
     };
     /* elle pousse quand on la voit pour la première fois ; puis perd de temps en temps une feuille */
     var vue = false;
@@ -961,61 +958,65 @@ addEventListener('pageshow', e => {
     if (page) document.addEventListener('feuille', function (e) { if (e.detail.ouverte) setTimeout(function () { branche(e.detail.titre); }, 400); });
   });
 
-  /* ---- les tas de feuilles mortes autour du texte, balayés par le vent ---- */
+  /* ---- de petites feuilles mortes partout autour du texte ; le défilement les emporte ---- */
   if (!page) return;
-  var ecran = main.querySelector('.ecran-texte'), doc = [].find.call(main.querySelectorAll('.ecran-doc'), function (d) { return d.offsetParent; });
+  var ecran = main.querySelector('.ecran-texte');
   if (!ecran) return;
   ecran.classList.add('automne-texte');
   var calque = document.createElement('div'); calque.className = 'tas-feuilles'; calque.setAttribute('aria-hidden', 'true'); ecran.appendChild(calque);
-  var etat = 'vide';
+  var DOUX = ['#b0664e', '#c4835c', '#a65a44', '#cf9a6c', '#9a5442', '#bd7552', '#c99068'];
+  var liste = [], boucle = false;
   function obstacles() {
     var b = ecran.getBoundingClientRect(), o = [];
     ecran.querySelectorAll('dt, dd, .p-texte p, .texte-ouvrir').forEach(function (n) {
       if (!n.offsetParent) return;
       var dx = 0, dy = 0, a = n.closest('.p-corps > *');           // sans le glissement d'apparition encore en cours
       if (a) { var m = new DOMMatrix(getComputedStyle(a).transform); dx = m.m41; dy = m.m42; }
-      [].forEach.call(n.getClientRects(), function (r) { o.push([r.left - dx - b.left - 10, r.top - dy - b.top - 8, r.right - dx - b.left + 10, r.bottom - dy - b.top + 8]); });
+      [].forEach.call(n.getClientRects(), function (r) { o.push([r.left - dx - b.left - 4, r.top - dy - b.top - 3, r.right - dx - b.left + 4, r.bottom - dy - b.top + 3]); });
     });
     return o;
   }
-  function libre(o, x, y, m) { return !o.some(function (r) { return x + m > r[0] && x - m < r[2] && y + m > r[1] && y - m < r[3]; }); }
-  function amasse() {
-    calque.innerHTML = '';
-    var b = ecran.getBoundingClientRect(), o = obstacles(), W = b.width, H = b.height, n = 0, essais = 0, tas = [];
-    while (tas.length < 7 && essais++ < 400) {                         // des tas, là où il n'y a pas de texte, surtout en bas
-      var cx = hasard(-20, W + 20), cy = H - Math.pow(Math.random(), 1.8) * H * .95;
-      if (libre(o, cx, cy, 34)) tas.push([cx, cy]);
+  var libre = function (o, x, y, m) { return !o.some(function (r) { return x + m > r[0] && x - m < r[2] && y + m > r[1] && y - m < r[3]; }); };
+  function seme() {                                                   // au-dessus, en dessous, entre les blocs, sur les côtés
+    calque.innerHTML = ''; liste = [];
+    var b = ecran.getBoundingClientRect(), o = obstacles(), W = b.width + 40, H = b.height, essais = 0;
+    while (liste.length < 110 && essais++ < 3000) {
+      var x = hasard(-20, W - 20), y = hasard(6, H - 6), tl = hasard(7, 13);
+      if (!libre(o, x, y, tl * .7)) continue;
+      var f = feuille(tl, calque); f.style.color = au(DOUX);
+      f.style.left = x + 'px'; f.style.top = y + 'px';
+      var L = { el: f, x: 0, y: 0, r: hasard(-180, 180), vx: 0, vy: 0, vr: 0, k: hasard(.5, 1.6), parti: false };
+      f.style.transform = 'translate(-50%,-50%) rotate(' + L.r + 'deg)';
+      f.animate({ opacity: [0, 1], transform: ['translate(-50%,-50%) translateY(-14px) rotate(' + (L.r - 60) + 'deg)', 'translate(-50%,-50%) rotate(' + L.r + 'deg)'] },
+        { duration: hasard(500, 1100), delay: hasard(0, 500), easing: 'ease-out' });
+      liste.push(L);
     }
-    tas.forEach(function (t) {
-      var nb = 9 + Math.floor(Math.random() * 10);
-      for (var k = 0; k < nb && n < 120; k++) {
-        var x = t[0] + hasard(-1, 1) * hasard(10, 46), y = t[1] + hasard(-1, 1) * hasard(5, 18), tl = hasard(11, 20);
-        if (!libre(o, x, y, tl * .8) || y > H - tl * .6) continue;       // jamais sur le texte
-        var f = feuille(tl, calque); n++;
-        f.style.left = x + 'px'; f.style.top = y + 'px';
-        f.dataset.r = hasard(-180, 180).toFixed(0);
-        f.style.transform = 'translate(-50%,-50%) rotate(' + f.dataset.r + 'deg)';
-      }
-    });
   }
-  function tombent() {                                                // les feuilles se posent doucement
-    etat = 'pose';
-    amasse();
-    [].forEach.call(calque.children, function (f, k) {
-      f.animate([{ transform: 'translate(-50%,-50%) translate(' + hasard(-30, 30) + 'px,-' + hasard(40, 90) + 'px) rotate(' + (+f.dataset.r - 120) + 'deg)', opacity: 0 },
-        { transform: 'translate(-50%,-50%) rotate(' + f.dataset.r + 'deg)', opacity: 1 }],
-        { duration: hasard(700, 1300), delay: k * 8 + hasard(0, 250), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
+  function anime() {                                                  // inertie des feuilles poussées par le défilement
+    var actif = false;
+    liste.forEach(function (L) {
+      if (L.parti) return;
+      L.x += L.vx; L.y += L.vy; L.r += L.vr; L.vx *= .93; L.vy *= .93; L.vr *= .93;
+      if (Math.abs(L.vx) + Math.abs(L.vy) > .05) actif = true;
+      L.el.style.transform = 'translate(-50%,-50%) translate(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px) rotate(' + L.r.toFixed(0) + 'deg)';
+      if (Math.abs(L.y) > innerHeight * .9 || Math.abs(L.x) > innerWidth * .6) { L.parti = true; L.el.remove(); }   // évacuée
     });
+    if (actif) requestAnimationFrame(anime); else boucle = false;
   }
-  function balaie() {                                                 // le vent les emporte vers la droite
-    etat = 'balaye';
-    [].forEach.call(calque.children, function (f) {
-      var d = innerWidth * hasard(.6, 1.1), h = hasard(-160, 40), k = [];
-      for (var j = 0; j <= 8; j++) k.push({ transform: 'translate(-50%,-50%) translate(' + (d * j * j / 64).toFixed(0) + 'px,' + (h * j / 8 + Math.sin(j * 1.3) * 12).toFixed(0) + 'px) rotate(' + (+f.dataset.r + j * hasard(40, 90)).toFixed(0) + 'deg)', opacity: j < 6 ? 1 : (8 - j) / 3 });
-      f.animate(k, { duration: hasard(900, 1600), delay: hasard(0, 350), easing: 'ease-in', fill: 'forwards' });
+  var y0 = scrollY;
+  addEventListener('scroll', function () {
+    var d = scrollY - y0; y0 = scrollY;
+    var r = ecran.getBoundingClientRect();
+    if (!liste.length || r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+    liste.forEach(function (L) {                                      // elles filent dans le sens du geste, chacune à sa façon
+      L.vy -= d * .09 * L.k; L.vx += hasard(-1, 1) * Math.abs(d) * .05 * L.k; L.vr += hasard(-1, 1) * Math.abs(d) * .25;
     });
-  }
-  new IntersectionObserver(function (es) { if (es[0].isIntersecting && etat !== 'pose') tombent(); }, { threshold: .55 }).observe(ecran);
-  if (doc) new IntersectionObserver(function (es) { if (es[0].isIntersecting && etat === 'pose') balaie(); }, { threshold: .35 }).observe(doc);
-  var m; addEventListener('resize', function () { clearTimeout(m); m = setTimeout(function () { if (etat === 'pose') { amasse(); } }, 200); });
+    if (!boucle) { boucle = true; requestAnimationFrame(anime); }
+  }, { passive: true });
+  new IntersectionObserver(function (es) {                            // de retour sur le texte : de nouvelles feuilles
+    var e = es[es.length - 1];
+    if (e.intersectionRatio >= .55 && !liste.some(function (L) { return !L.parti; })) seme();
+    if (!e.isIntersecting) { liste.forEach(function (L) { L.el.remove(); }); liste = []; }
+  }, { threshold: [0, .55] }).observe(ecran);
+  var m; addEventListener('resize', function () { clearTimeout(m); m = setTimeout(function () { if (liste.length) seme(); }, 200); });
 })();

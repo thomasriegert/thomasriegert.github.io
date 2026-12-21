@@ -1252,7 +1252,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   async function dit(texte, u, v, ancre, duree) {
     var p = pt(u, v);
     bulle.textContent = texte;
-    bulle.style.fontSize = Math.max(15, C.H * 0.16) + 'px';
+    bulle.style.fontSize = Math.max(16, C.H * 0.2) + 'px';
     bulle.classList.add('visible');
     var w = bulle.offsetWidth, h = bulle.offsetHeight, k = ancre === 'fin' ? 1 : ancre === 'milieu' ? .5 : 0;
     bulle.style.left = (p[0] - w * k) + 'px'; bulle.style.top = (p[1] - h / 2) + 'px';
@@ -1280,7 +1280,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     await fini(svg.animate([{ transform: getComputedStyle(svg).transform }, { transform: 'translateY(100%)' }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
     cadre.classList.remove('visible');
   }
-  var taille = function () { return Math.max(64, Math.min(124, innerHeight * 0.13)); };
+  var taille = function () { return Math.max(70, Math.min(140, innerHeight * 0.16)); };
   var entete = function () { var e = document.querySelector('.entete'); return e ? e.getBoundingClientRect().bottom : 0; };
   var rect = function (el) { var r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, top: r.top }; };
   function rectMot(racine, mot) {
@@ -1311,14 +1311,14 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   // « Important ! » : sous le mot, elle le montre du doigt en tapotant, les sourcils levés
   S.important = async function (r) {
     var H = taille() * 0.9, W = H * 160 / 132;
-    placer(r.x + r.w * 0.55 - 92 / 160 * W, r.y + r.h + 3 - 60 / 132 * H, H);
+    placer(r.x + r.w * 0.55 - 92 / 160 * W, r.y + r.h + 2 - 22 / 132 * H, H);
     neutre(); vis($('.bras-pointe'), true);
     $('.pointe-rot').setAttribute('transform', 'rotate(-72 84 108)');
     await monte(560);
     $('.sourcils').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-2.6px)' }], { duration: 200, fill: 'forwards' });
     vis($('.bouche'), false); vis($('.bouche-o'), true);
     var tape = $('.bras-pointe').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(1.2px,-4px)' }, { transform: 'translate(0,0)' }], { duration: 260, iterations: 4, easing: 'ease-in-out' });
-    var d = dit('Important !', 30, 58, 'fin', 1500);
+    var d = dit('Important !', 32, 62, 'fin', 1500);
     bulle.animate([{ rotate: '0deg' }, { rotate: '-5deg' }, { rotate: '4deg' }, { rotate: '0deg' }], { duration: 400, delay: 250 });
     await d; tape.cancel();
     vis($('.bouche'), true); vis($('.bouche-o'), false);
@@ -1342,7 +1342,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     cligne(200);
     pin.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2, easing: 'ease-in-out' });
     coeurs(55, 22, 2);
-    await dit("J'habite ici !", 62, 10, 'milieu', 1800);
+    await dit("J'habite ici !", 30, 40, 'fin', 1800);
     await descend();
     await fini(pin.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' }));
     pin.remove();
@@ -1440,9 +1440,17 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   var file = Promise.resolve(), occupee = false, dernierDefil = 0;
   addEventListener('scroll', function () { dernierDefil = performance.now(); }, { passive: true });
   async function calme() { while (performance.now() - dernierDefil < 700 || document.hidden) await dort(200); }
-  function jouer(nom, arg, encoreVisible) {
+  async function pose(el) {                                   // attend que l'écran ait fini de glisser en place
+    var a = null;
+    for (var k = 0; k < 30; k++) {
+      var r = el.getBoundingClientRect(), b = [r.left, r.top, r.width, r.height].map(Math.round).join();
+      if (b === a) return; a = b; await dort(90);
+    }
+  }
+  function jouer(nom, arg, encoreVisible, el) {
     file = file.then(async function () {
       await calme(); await dort(250);
+      if (el) await pose(el);
       if (encoreVisible && !encoreVisible()) return;
       occupee = true;
       try { await S[nom].apply(null, typeof arg === 'function' ? arg() : [arg]); } catch (e) { cadre.classList.remove('visible'); }
@@ -1458,7 +1466,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
       dansVue = e.intersectionRatio >= 0.6;
       if (dansVue && !joue) {
         joue = true;
-        setTimeout(function () { jouer(nom, arg, function () { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && el.getClientRects().length; }); }, delai || 1300);
+        setTimeout(function () { jouer(nom, arg, function () { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && el.getClientRects().length; }, el); }, delai || 1300);
       }
     }, { threshold: [0, 0.6] }).observe(el);
   }

@@ -1299,6 +1299,12 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     await fini(svg.animate([{ transform: getComputedStyle(svg).transform }, { transform: 'translateY(100%)' }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
     cadre.classList.remove('visible');
   }
+  // oriente le bras tendu vers un point de la page (le doigt sur la cible)
+  function viser(px, py) {
+    var e = pt(84, 108), u = C.W / 160, a = Math.atan2((py - e[1]) / u, (px - e[0]) / u) * 180 / Math.PI;
+    $('.pointe-rot').setAttribute('transform', 'rotate(' + a.toFixed(1) + ' 84 108)');
+  }
+  var etroit = function () { return innerWidth < 760 || matchMedia('(orientation: portrait)').matches; };
   var taille = function () { return Math.max(70, Math.min(140, innerHeight * 0.16)); };
   var entete = function () { var e = document.querySelector('.entete'); return e ? e.getBoundingClientRect().bottom : 0; };
   var rect = function (el) { var r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, top: r.top }; };
@@ -1356,7 +1362,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     var H = taille() * 0.82, W = H * 160 / 132;
     placer(bx - ph * 0.5 - 132 / 160 * W, by - 92 / 132 * H, H);
     neutre(); vis($('.bras-pointe'), true);
-    $('.pointe-rot').setAttribute('transform', 'rotate(10 84 108)');
+    viser(bx, by - ph * 0.62);
     await monte(600);
     cligne(200);
     pin.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2, easing: 'ease-in-out' });
@@ -1369,7 +1375,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   // « C'est ma chambre ! » : elle sort de derrière le plan par la gauche, penchée, et envoie un cœur dans sa chambre
   S.chambre = async function (img) {
     var r = rect(img), rx = r.x + r.w * 0.27, ry = r.y + r.h * 0.5;
-    var H = taille(), W = H * 160 / 132;
+    var H = taille() * (etroit() ? 0.7 : 1), W = H * 160 / 132;
     var cote = r.x - scrollX > W * 0.95;
     neutre(); vis($('.bras-pointe'), true);
     if (cote) {
@@ -1379,8 +1385,8 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
       await fini(svg.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(-4%)', offset: .8 }, { transform: 'translateX(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
       fig.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(7deg)' }], { duration: 400, fill: 'forwards', easing: 'ease-out' });
     } else {
-      placer(rx - 120 / 160 * W, r.y - H, H);
-      $('.pointe-rot').setAttribute('transform', 'rotate(62 84 108)');
+      placer(r.x + r.w * 0.56 - 55 / 160 * W, r.y + H * 0.06 - H, H);
+      viser(rx, ry);
       await monte();
     }
     cligne(100);
@@ -1403,8 +1409,8 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   };
   // « C'est ici que sont mes tilleuls ! » : trois tilleuls poussent dans le creux du L, elle surgit à côté et les montre
   S.tilleuls = async function (img) {
-    var r = rect(img), sx = r.x + r.w * 0.2, sy = r.y + r.h * 0.66;
-    var H = taille() * 0.85, W = H * 160 / 132;
+    var r = rect(img), sx = r.x + r.w * (etroit() ? 0.11 : 0.2), sy = r.y + r.h * 0.66;
+    var H = taille() * (etroit() ? 0.62 : 0.85), W = H * 160 / 132;
     var bois = document.createElement('div'); bois.className = 'jeanne-arbres';
     var arbre = function (x, h) {
       var b = 80, cy = b - h * 0.66, rr = h * 0.3, d = '';
@@ -1515,7 +1521,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     await monte(650);
     await fini($('.arrosoir').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(24deg)' }], { duration: 420, easing: 'ease-out', fill: 'forwards' }));
     $$('.gouttes path').forEach(function (g, i) {
-      g.animate([{ transform: 'translate(131px,91px) scale(.6)', opacity: 1 }, { transform: 'translate(135px,116px) scale(1)', opacity: 1, offset: .92 }, { transform: 'translate(135px,118px) scale(0)', opacity: 1 }],
+      g.animate([{ transform: 'translate(' + (132.6 + i * .8) + 'px,101.6px) scale(.6)', opacity: 1 }, { transform: 'translate(' + (134.6 + i * .6) + 'px,117px) scale(1)', opacity: 1, offset: .9 }, { transform: 'translate(' + (134.8 + i * .6) + 'px,119.5px) scale(0)', opacity: 1 }],
         { duration: 620, delay: i * 210, iterations: 3, easing: 'ease-in', fill: 'both' });
     });
     $('.pousse').animate([{ transform: 'scale(0)' }, { transform: 'scale(1.08)', offset: .8 }, { transform: 'scale(1)' }], { duration: 1500, delay: 300, easing: 'ease-out', fill: 'forwards' });

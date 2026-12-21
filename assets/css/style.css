@@ -497,7 +497,7 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .jeanne .pousse { transform-origin: 135px 120px; }
 .jeanne .arrosoir { transform-origin: 101.6px 98.6px; }
 .jeanne :is(.coeurs, .gouttes) path { transform-origin: 0 0; opacity: 0; }
-.jeanne-bulle { position: absolute; z-index: 27; display: none; font-family: var(--serif, Georgia, serif); font-style: italic; color: var(--encre, #151514); white-space: nowrap; line-height: 1.1; pointer-events: none; }
+.jeanne-bulle { position: absolute; z-index: 27; display: none; background: rgba(255, 255, 255, .9); padding: .06em .28em .1em; border-radius: .25em; font-family: var(--serif, Georgia, serif); font-style: italic; color: var(--encre, #151514); white-space: nowrap; line-height: 1.1; pointer-events: none; }
 .jeanne-bulle.visible { display: block; }
 .jeanne-epingle, .jeanne-coeur { position: absolute; z-index: 26; pointer-events: none; }
 .jeanne-epingle { transform-origin: 50% 100%; }

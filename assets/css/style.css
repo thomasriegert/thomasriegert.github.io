@@ -501,3 +501,10 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .jeanne-epingle, .jeanne-coeur { position: absolute; z-index: 26; pointer-events: none; }
 .jeanne-epingle { transform-origin: 50% 100%; }
 .jeanne-epingle svg, .jeanne-coeur svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Jeanne en personne dans les mentions précédent / suivant : elle suit la souris */
+jeanne-mini { display: inline-block; height: 1.9em; width: calc(1.9em * 112 / 114); vertical-align: -.32em; margin-left: .06em; }
+jeanne-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
+jeanne-mini svg :is(path, circle, ellipse) { vector-effect: non-scaling-stroke; }
+jeanne-mini svg .fig path, jeanne-mini svg .fig circle, jeanne-mini svg .fig ellipse { stroke-width: 1.2; }
+jeanne-mini svg :is(.yeux, .joue) { transform-box: fill-box; transform-origin: center; }
+jeanne-mini .bras-coucou { transform-box: view-box; transform-origin: 86px 113px; }

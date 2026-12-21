@@ -1216,8 +1216,8 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   var main = document.querySelector('main.projet');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var page = main.dataset.effet === 'jeanne';
-  var mentions = Array.prototype.slice.call(main.querySelectorAll('.suite b[data-effet="jeanne"]'));
-  if (!page && !mentions.length) return;
+  var mentions = [];
+  if (!page) return;
 
   var cadre = document.createElement('div');
   cadre.className = 'jeanne'; cadre.setAttribute('aria-hidden', 'true');
@@ -1483,9 +1483,83 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
       regles.forEach(function (rg) { if ((img.currentSrc || img.src).indexOf(rg[0]) >= 0 || (img.getAttribute('src') || '').indexOf(rg[0]) >= 0) surveiller(img, rg[1], img, rg[1] === 'plantes' ? 1600 : 1300); });
     });
   }
-  mentions.forEach(function (m) { surveiller(m, 'coucou', function () { return [rect(m)]; }, 900); });
   svg.addEventListener('click', function () {
     if (!occupee) return;
     coeurs(55, 20, 3); cligne(0);
   });
+})();
+
+/* Les Tilleuls de Jeanne, en précédent / suivant : « Les Tilleuls de » et, à la place du prénom, Jeanne en personne.
+   Elle suit la souris : yeux, tête, buste se tournent vers elle ; elle respire, cligne des yeux,
+   fait coucou du côté de la souris quand celle-ci s'approche, et rosit quand on survole le lien. */
+(function () {
+  var mentions = Array.prototype.slice.call(document.querySelectorAll('.suite b[data-effet="jeanne"]'));
+  if (!mentions.length || typeof JEANNE_DESSIN === 'undefined') return;
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var souris = null, actives = 0;
+  var maj = function (e) { souris = { x: e.clientX, y: e.clientY }; };
+  addEventListener('pointermove', maj, { passive: true });
+  addEventListener('pointerdown', maj, { passive: true });
+  var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var VB = [10, 18, 112, 114];                                 // cadrage : buste, tête et main levée
+
+  var minis = mentions.map(function (b) {
+    var m = document.createElement('jeanne-mini');
+    m.setAttribute('aria-label', 'Jeanne'); m.setAttribute('role', 'img');
+    m.innerHTML = JEANNE_DESSIN;
+    b.appendChild(m);
+    var svg = m.querySelector('svg'); svg.setAttribute('viewBox', VB.join(' '));
+    var q = function (s) { return svg.querySelector(s); };
+    svg.querySelectorAll('.bras').forEach(function (g) { g.style.display = 'none'; });
+    var o = { m: m, lien: b.closest('a'), fig: q('.fig'), tete: q('.tete'), yeux: q('.yeux'), rieurs: q('.yeux-rieurs'), bras: q('.bras-coucou'),
+      joues: Array.prototype.slice.call(svg.querySelectorAll('.joue')), cur: { ex: 0, ey: 0, rot: 0, hx: 0, pen: 0 }, coucou: 0, survol: false, visible: true };
+    q('.coeurs').style.display = 'none'; q('.gouttes') && (q('.gouttes').style.display = 'none');
+    if (o.lien) {
+      o.lien.addEventListener('pointerenter', function () { o.survol = true; o.rieurs.style.display = ''; o.yeux.style.display = 'none';
+        o.joues.forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 700 }); }); });
+      o.lien.addEventListener('pointerleave', function () { o.survol = false; o.rieurs.style.display = 'none'; o.yeux.style.display = ''; });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { o.visible = es[0].isIntersecting; }).observe(m);
+    // clignements
+    (function cligne() {
+      setTimeout(function () {
+        if (!o.survol) o.yeux.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 180 });
+        cligne();
+      }, 2500 + Math.random() * 3500);
+    })();
+    return o;
+  });
+
+  var t0 = performance.now();
+  function image(now) {
+    var s = (now - t0) / 1000;
+    minis.forEach(function (o) {
+      if (!o.visible) return;
+      var r = o.m.getBoundingClientRect(); if (!r.width) return;
+      var k = r.width / VB[2];
+      var hx = r.left + (55 - VB[0]) * k, hy = r.top + (62 - VB[1]) * k;          // milieu du visage, à l'écran
+      var cible = souris || { x: innerWidth / 2, y: innerHeight / 2 };
+      var dx = cible.x - hx, dy = cible.y - hy, d = Math.hypot(dx, dy);
+      // ce qu'elle doit faire : regarder, tourner la tête, se pencher vers la souris
+      var t = { ex: cl(dx / 90, -1, 1) * 1.6, ey: cl(dy / 90, -1, 1) * 1.5, rot: cl(dx / 260, -1, 1) * 11 + cl(dy / 400, -1, 1) * (dx < 0 ? -3 : 3),
+        hx: cl(dx / 300, -1, 1) * 2.2, pen: cl(dx / 500, -1, 1) * 5 };
+      var c = o.cur, a = 0.14;
+      for (var key in t) c[key] += (t[key] - c[key]) * a;
+      // la souris approche : coucou, du côté de la souris
+      if (!calme && d < Math.max(140, r.height * 3) && now - o.coucou > 4200) {
+        o.coucou = now; o.cote = dx < 0 ? -1 : 1;
+        o.bras.style.display = '';
+        o.bras.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(0)' }],
+          { duration: 1500, easing: 'ease-in-out' }).finished.then(function () { o.bras.style.display = 'none'; o.cote = 1; }).catch(function () {});
+      }
+      var miroir = o.cote === -1 ? -1 : 1;
+      var souffle = calme ? 0 : Math.sin(s * 2.1) * 0.7;
+      o.fig.setAttribute('transform', 'translate(55 132) rotate(' + c.pen.toFixed(2) + ') scale(' + miroir + ' 1) translate(-55 ' + (-132 + souffle).toFixed(2) + ')');
+      o.tete.setAttribute('transform', 'translate(' + (c.hx * miroir).toFixed(2) + ' 0) rotate(' + (c.rot * miroir).toFixed(2) + ' 55 84)');
+      o.yeux.setAttribute('transform', 'translate(' + (c.ex * miroir).toFixed(2) + ' ' + c.ey.toFixed(2) + ')');
+      o.rieurs.setAttribute('transform', 'translate(' + (c.ex * miroir * .6).toFixed(2) + ' ' + (c.ey * .5).toFixed(2) + ')');
+    });
+    requestAnimationFrame(image);
+  }
+  requestAnimationFrame(image);
 })();

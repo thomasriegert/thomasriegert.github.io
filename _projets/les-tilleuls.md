@@ -1,6 +1,7 @@
 ---
 title: Les Tilleuls
 titre_page: Les Tilleuls de Jeanne
+titre_suite: Les Tilleuls de
 effet: jeanne
 categorie: principal
 ordre: 4

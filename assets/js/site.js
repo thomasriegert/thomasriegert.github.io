@@ -1117,59 +1117,27 @@ addEventListener('pageshow', e => {
   });
 })();
 
-/* Tilleuls : la lettrine. Le « T » du titre devient une lettrine d'ancien livre :
-   cadre à double filet, fond criblé, rameau de tilleul (feuilles en cœur, bractée et fleurs),
-   lettre à l'encre rouge. Le rameau se dessine à l'arrivée, puis la bractée se balance doucement. */
+/* Tilleuls : la lettrine. Le « T » du titre grandit, s'élargit en une lettre d'apparat (barre recourbée en crochets,
+   fût large, empattement évasé), se vide pour ne garder que son contour, puis se grave de l'intérieur :
+   second filet, rinceau de tilleul dans le fût (feuilles en cœur, petite fleur), volutes dans la barre. */
 (function () {
   var main = document.querySelector('main.projet');
   if (!main) return;
+  var cibles = [];
+  if (main.dataset.effet === 'lettrine') cibles.push([main.querySelector('.ecran-titre h1'), true]);
+  main.querySelectorAll('.suite b[data-effet="lettrine"]').forEach(function (b) { cibles.push([b, false]); });
+  if (!cibles.length && main.dataset.effet !== 'lettrine') return;
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NS = 'http://www.w3.org/2000/svg';
+  var NS = 'http://www.w3.org/2000/svg', D = null, attente = [];
+  var src = (document.querySelector('script[src*="site.js"]') || {}).src || '';
+  var url = src.replace(/js\/site\.js.*$/, 'data/lettrine-t.json');
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) { D = d; attente.forEach(function (f) { f(); }); attente = []; });
 
-  // une feuille de tilleul : en cœur, la base un peu dissymétrique, la pointe effilée (pétiole en 0,0, vers le haut)
-  var FEUILLE = 'M0 0L0 -3.2C-2.4 -1.2 -7.4 -1.8 -9.6 -6.2C-11.6 -10.4 -9.6 -15.4 -5.6 -18.2C-3.6 -19.6 -1.4 -20.6 0 -24.6' +
-    'C1.2 -20.8 3.4 -19.8 5.4 -18.4C9.8 -15.6 11.4 -10.2 9.4 -6C7.6 -2.4 3.2 -1.6 0 -3.2';
-  var NERVURES = 'M0 -3.2C0.4 -9 0.2 -15 0 -23.4M0.2 -7.4L-5.4 -9.4M0.3 -11.2L-6.2 -14.2M0.2 -14.8L-3.8 -17.6M0.3 -7.4L5.6 -9.6M0.3 -11.4L6.4 -14.2M0.2 -15L4 -17.8';
-  // la bractée : languette étroite d'où pend la grappe de fleurs
-  var BRACTEE = 'M0 0C2.6 4 3.6 10 3.2 17C2.9 22 1.4 26 -0.4 27.4C-2.2 25.6 -3 21.4 -2.8 16.4C-2.6 9.6 -1.6 4 0 0Z';
+  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var pr = function (t, a, b) { return cl((t - a) / (b - a)); };
+  var ez = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var BASE = 0.8408;                                   // ligne de base dans une ligne de hauteur 1em (Crimson Pro)
 
-  function feuille(x, y, rot, k) {
-    return '<g class="lt-f" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + k + ')">' +
-      '<g class="lt-pousse"><path class="lt-limbe" d="' + FEUILLE + '"/><path class="lt-nerv" d="' + NERVURES + '"/></g></g>';
-  }
-  function fleur(x, y, k) {
-    var p = '';
-    for (var i = 0; i < 5; i++) { var a = i * 72 - 90; p += '<ellipse cx="0" cy="-2.1" rx="1.15" ry="2" transform="rotate(' + a + ')"/>'; }
-    return '<g class="lt-fl" transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><g class="lt-pousse">' + p +
-      '<circle class="lt-coeur" r="0.9"/></g></g>';
-  }
-  function ornement() {
-    var s = '';
-    s += '<defs><pattern id="lt-crible" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-      '<circle cx="1.3" cy="1.3" r=".36"/></pattern></defs>';
-    s += '<rect class="lt-fond" x="7.6" y="7.6" width="84.8" height="84.8"/>';
-    s += '<rect class="lt-filet lt-trace" x="2" y="2" width="96" height="96"/>';
-    s += '<rect class="lt-filet fin lt-trace" x="6.2" y="6.2" width="87.6" height="87.6"/>';
-    [[4.1, 4.1], [95.9, 4.1], [4.1, 95.9], [95.9, 95.9]].forEach(function (c) { s += '<rect class="lt-coin" x="' + (c[0] - 1.25) + '" y="' + (c[1] - 1.25) + '" width="2.5" height="2.5" transform="rotate(45 ' + c[0] + ' ' + c[1] + ')"/>'; });
-    s += '<g class="lt-rameau">';
-    // deux rinceaux partent du pied du T et s'enroulent dans les coins du bas
-    s += '<path class="lt-tige lt-trace" d="M50 86.6C40 87.4 24 86.8 18 79C13 72 14.6 62 21.6 58.2C29 54.4 37.4 58.6 36.4 65.4C35.6 71 28.6 72.2 26.6 68C25.2 65 27.8 62.4 30.2 63.8"/>';
-    s += '<path class="lt-tige lt-trace" d="M50 86.6C60 87.4 75.6 86.8 82.2 79.4C87.2 73.6 86.6 64 82.6 58.8C81.2 56.8 80.6 54.6 80.4 52.6"/>';
-    s += '<path class="lt-tige fin lt-trace" d="M82.2 79.4C78.4 78.6 75.8 75.6 76.6 72.6C77.4 69.8 81 69.6 81.4 72.2"/>';
-    s += '<path class="lt-tige fin lt-trace" d="M21.6 58.2C20.6 56.2 19.8 54.4 19.6 52.6"/>';
-    s += feuille(19.6, 52.6, -8, 0.84);
-    s += feuille(80.4, 52.6, 8, 0.84);
-    s += feuille(31.5, 87.1, -72, 0.5);
-    s += feuille(68.5, 87.1, 72, 0.5);
-    // une bractée de tilleul et sa grappe, suspendues sous la barre du T, à droite
-    s += '<g class="lt-grappe"><g class="lt-pousse">';
-    s += '<path class="lt-bract" transform="translate(63.6 35.6) rotate(-25) scale(.86)" d="' + BRACTEE + '"/>';
-    s += '<path class="lt-tige fin" d="M67.6 45.6C70 49.4 72.4 52.6 73.2 56M73.2 56C70.6 57.4 69.2 59.6 69.2 62M73.2 56C75.8 57.2 77.6 59.2 78 61.6M73.2 56C73.4 59.6 73.4 63 73.6 66.4"/>';
-    s += fleur(69.2, 63.2, 1.12) + fleur(78, 62.8, 1.12) + fleur(73.6, 67.6, 1.22);
-    s += '</g></g>';
-    s += '</g>';
-    return s;
-  }
   function poser(el, grand) {
     if (!el || el.querySelector('lettrine-t')) return;
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tn;
@@ -1181,45 +1149,71 @@ addEventListener('pageshow', e => {
     var l = document.createElement('lettrine-t');
     l.className = grand ? 'lt-grand' : 'lt-petit';
     var lettre = document.createElement('span'); lettre.className = 'lt-lettre'; lettre.textContent = 'T';
-    var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'lt-orn');
-    s.innerHTML = ornement();
-    l.appendChild(s); l.appendChild(lettre);
+    l.appendChild(lettre);
     el.insertBefore(l, reste);
-    epaisseurs(l);
-    if (!calme) eclore(l);
-    else l.classList.add('lt-fait');
-    return l;
-  }
-  // les traits gardent une épaisseur lisible quelle que soit la taille de la lettrine
-  function epaisseurs(l) {
-    var px = l.getBoundingClientRect().width || 60, u = 100 / px;   // unités du dessin par pixel
-    l.style.setProperty('--lt-gros', Math.max(1.1, 1.15 * u).toFixed(3));
-    l.style.setProperty('--lt-fin', Math.max(0.55, 0.7 * u).toFixed(3));
-    l.style.setProperty('--lt-nerv', Math.max(0.35, 0.5 * u).toFixed(3));
-  }
-  // le rameau se dessine, les feuilles et les fleurs poussent, puis la grappe se balance
-  function eclore(l) {
-    var traces = l.querySelectorAll('.lt-trace'), pousses = l.querySelectorAll('.lt-f .lt-pousse, .lt-grappe > .lt-pousse, .lt-fl .lt-pousse');
-    traces.forEach(function (p, i) {
-      var L = p.getTotalLength ? p.getTotalLength() : 400;
-      p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
-      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: i < 2 ? 900 : 1500, delay: i < 2 ? 150 + i * 120 : 700 + (i - 2) * 260, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
-    });
-    pousses.forEach(function (g, i) {
-      g.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.06)', offset: .75 }, { transform: 'scale(1)' }], { duration: 700, delay: 1300 + i * 140, easing: 'ease-out', fill: 'backwards' });
-    });
-    var grappe = l.querySelector('.lt-grappe');
-    setTimeout(function () {
-      grappe && grappe.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(3.5deg)' }, { transform: 'rotate(-2.5deg)' }, { transform: 'rotate(0deg)' }],
-        { duration: 5200, iterations: Infinity, easing: 'ease-in-out' });
-    }, 3200);
+    var go = function () { construire(l, lettre, grand); };
+    if (D) go(); else attente.push(go);
   }
 
-  var cibles = [];
-  if (main.dataset.effet === 'lettrine') cibles.push([main.querySelector('.ecran-titre h1'), true]);
-  main.querySelectorAll('.suite b[data-effet="lettrine"]').forEach(function (b) { cibles.push([b, false]); });
+  function construire(l, lettre, grand) {
+    var avecOrn = grand;
+    l.style.setProperty('--lt-h', (D.h / 1000).toFixed(4));
+    l.style.setProperty('--lt-w', (D.adv / 1000).toFixed(4));
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'lt-svg'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 ' + (-D.h).toFixed(1) + ' ' + D.w.toFixed(1) + ' ' + D.h.toFixed(1));
+    var id = 'lt' + Math.random().toString(36).slice(2, 7);
+    svg.innerHTML = '<defs><clipPath id="' + id + '"><rect x="-50" y="' + (-D.h - 60) + '" width="' + (D.w + 100) + '" height="' + (D.h + 120) + '"/></clipPath></defs>' +
+      '<path class="lt-corps" clip-path="url(#' + id + ')"/><path class="lt-contour"/><path class="lt-interieur" d="' + D.inner + '"/>' +
+      '<g class="lt-gravure">' + (avecOrn ? D.orn.map(function (d, k) { return '<path' + (D.feuilles.indexOf(k) >= 0 ? ' class="lt-f"' : '') + ' d="' + d + '"/>'; }).join('') : '') + '</g>';
+    lettre.appendChild(svg);
+    lettre.classList.add('lt-prete');
+    var corps = svg.querySelector('.lt-corps'), contour = svg.querySelector('.lt-contour'), inter = svg.querySelector('.lt-interieur');
+    var essuie = svg.querySelector('clipPath rect'), gravures = Array.prototype.slice.call(svg.querySelectorAll('.lt-gravure path'));
+    var Lin = inter.getTotalLength(), Lg = gravures.map(function (p) { return p.getTotalLength(); });
+    var N = D.font.length, P = new Array(N);
+    function epaisseurs() {
+      var fs = parseFloat(getComputedStyle(l).fontSize) || 40, u = 1000 / fs;   // unités du dessin par pixel
+      contour.style.strokeWidth = (1.35 * u).toFixed(1);
+      inter.style.strokeWidth = (0.85 * u).toFixed(1);
+      gravures.forEach(function (p) { p.style.strokeWidth = (0.8 * u).toFixed(1); });
+    }
+    epaisseurs(); addEventListener('resize', epaisseurs);
+    function forme(g) {
+      var d = '', L = 0, px = 0, py = 0;
+      for (var k = 0; k < N; k++) {
+        var x = D.font[k][0] + (D.design[k][0] - D.font[k][0]) * g, y = D.font[k][1] + (D.design[k][1] - D.font[k][1]) * g;
+        d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        if (k) L += Math.hypot(x - px, y - py); px = x; py = y;
+      }
+      L += Math.hypot(D.font[0][0] + (D.design[0][0] - D.font[0][0]) * g - px, D.font[0][1] + (D.design[0][1] - D.font[0][1]) * g - py);
+      return { d: d + 'Z', L: L };
+    }
+    function trace(p, L, v) { p.style.strokeDasharray = L.toFixed(1) + ' ' + (L + 10).toFixed(1); p.style.strokeDashoffset = (L * (1 - v)).toFixed(1); p.style.visibility = v > 0 ? 'visible' : 'hidden'; }
+    function image(t) {
+      var g = ez(pr(t, 0.5, 2.1));
+      l.style.setProperty('--lt-w', ((D.adv + (D.w - D.adv) * g) / 1000).toFixed(4));
+      var f = forme(g);
+      corps.setAttribute('d', f.d); contour.setAttribute('d', f.d);
+      trace(contour, f.L, ez(pr(t, 1.6, 2.7)));
+      var e = ez(pr(t, 2.6, 3.4));                                         // la lettre se vide, de haut en bas
+      essuie.setAttribute('y', (-D.h - 60 + (D.h + 70) * e).toFixed(1));
+      trace(inter, Lin, ez(pr(t, 3.2, 4.3)));
+      gravures.forEach(function (p, k) { var a = 4.0 + k * 0.22; trace(p, Lg[k], ez(pr(t, a, a + 1.1))); });
+      return t < 4.0 + gravures.length * 0.22 + 1.2;
+    }
+    if (calme) { image(99); return; }
+    image(0);
+    var t0 = null;
+    function boucle(now) { if (t0 === null) t0 = now; if (image((now - t0) / 1000)) requestAnimationFrame(boucle); }
+    var lance = function () { requestAnimationFrame(boucle); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(lance, grand ? 250 : 400); } });
+      io.observe(l);
+    } else lance();
+  }
+
   cibles.forEach(function (c) { poser(c[0], c[1]); });
   if (main.dataset.effet === 'lettrine') document.addEventListener('feuille', function (e) { if (e.detail.ouverte) poser(e.detail.titre, false); });
-  addEventListener('resize', function () { document.querySelectorAll('lettrine-t').forEach(epaisseurs); });
   window.poserLettrine = poser;
 })();

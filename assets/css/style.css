@@ -485,26 +485,11 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .ecran-doc .diag-anim { width: 100%; height: 100cqh; position: relative; }
 .diag-anim noscript img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Tilleuls : la lettrine du « T » */
-lettrine-t { display: inline-block; position: relative; width: 1.3em; padding: .14em 0 .16em; margin-right: .05em; line-height: 1; text-align: center; vertical-align: baseline; font-style: normal; letter-spacing: 0; }
-lettrine-t .lt-lettre { position: relative; z-index: 1; color: var(--accent, #a8372c); font-weight: 600;
-  text-shadow: 0 0 .03em #fff, 0 0 .03em #fff, 0 0 .06em #fff, 0 0 .06em #fff, 0 0 .1em #fff; }
-lettrine-t .lt-orn { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.lt-orn .lt-fond { fill: url(#lt-crible); }
-.lt-orn .lt-fond { stroke: none; }
-.lt-orn pattern circle { fill: var(--encre, #151514); opacity: .42; }
-.lt-orn .lt-filet { fill: none; stroke: var(--encre, #151514); stroke-width: var(--lt-gros, 1.2); }
-.lt-orn .lt-filet.fin { stroke-width: var(--lt-fin, .7); }
-.lt-orn .lt-coin { fill: var(--encre, #151514); }
-.lt-orn .lt-tige { fill: none; stroke: var(--encre, #151514); stroke-width: var(--lt-gros, 1.2); stroke-linecap: round; }
-.lt-orn .lt-tige.fin { stroke-width: var(--lt-fin, .7); }
-.lt-orn .lt-limbe, .lt-orn .lt-bract { fill: #c9d4a6; stroke: var(--encre, #151514); stroke-width: var(--lt-fin, .7); stroke-linejoin: round; }
-.lt-orn .lt-bract { fill: #eadca6; }
-.lt-orn .lt-nerv { fill: none; stroke: var(--encre, #151514); stroke-width: var(--lt-nerv, .45); stroke-linecap: round; }
-.lt-orn .lt-fl ellipse { fill: #fbf7e6; stroke: var(--encre, #151514); stroke-width: var(--lt-nerv, .45); }
-.lt-orn .lt-fl .lt-coeur { fill: #c39a34; }
-.lt-orn .lt-pousse { transform-box: fill-box; transform-origin: 50% 100%; }
-.lt-orn .lt-fl .lt-pousse { transform-origin: 50% 50%; }
-.lt-orn .lt-grappe { transform-box: view-box; transform-origin: 63.6px 35.6px; }
-lettrine-t.lt-petit { width: 1.34em; }
-.lt-orn .lt-trace { stroke-linecap: butt; }
+/* Tilleuls : la lettrine du « T » (voir site.js) */
+lettrine-t { --lt-h: 1.1465; --lt-w: .5596; display: inline-flex; align-items: flex-end; height: calc(var(--lt-h) * 1em + .16em); width: calc(var(--lt-w) * 1em); margin-right: .03em; vertical-align: baseline; font-style: normal; letter-spacing: 0; }
+lettrine-t .lt-lettre { position: relative; display: inline-block; line-height: 1; }
+lettrine-t .lt-lettre.lt-prete { color: transparent; }
+lettrine-t .lt-svg { position: absolute; left: 0; top: calc(.8408em - var(--lt-h) * 1em); width: calc(1.155 * 1em); height: calc(var(--lt-h) * 1em); overflow: visible; pointer-events: none; }
+.lt-svg .lt-corps { fill: var(--encre, #151514); }
+.lt-svg .lt-contour, .lt-svg .lt-interieur, .lt-svg .lt-gravure path { fill: none; stroke: var(--encre, #151514); stroke-linejoin: round; stroke-linecap: round; }
+.lt-svg .lt-gravure path.lt-f { fill: #fff; }

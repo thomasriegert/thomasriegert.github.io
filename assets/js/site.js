@@ -1209,22 +1209,12 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '<path d="M48.6 99.4L52.4 99M57.6 99L61.4 99.4M48.4 102L52 101.8M58 101.8L61.6 102" stroke-width=".8"/>' +
   '</g>' +
   '</g>' +
-  // les jumelles, tournées vers la droite
-  '<g class="bras bras-jumelles" style="display:none">' +
-  '<path fill="#fff" d="M30 122C34 104 40 86 45 74L51 77C46.6 88 42 104 39 124Z"/>' +
-  '<path fill="#fff" d="M80 120C76 104 70 88 62 71L57 74.6C64 88 70 104 72 122Z"/>' +
-  '<g class="jumelles">' +
-  '<path fill="#151514" d="M53.6 51.4L72 49.4L72.8 62.6L54.4 64.4Z"/><ellipse fill="#fff" cx="72.4" cy="56" rx="2.7" ry="6.6"/><ellipse fill="#cfe3ec" stroke="none" cx="72.6" cy="56" rx="1.3" ry="4"/>' +
-  '<path fill="#fff" d="M58 59.4L62 59L62.2 62.6L58.2 63Z"/>' +
-  '<path fill="#151514" d="M42.6 55.6L61 53.6L61.8 66.8L43.4 68.6Z"/><ellipse fill="#fff" cx="61.4" cy="60.2" rx="2.7" ry="6.6"/><ellipse fill="#cfe3ec" stroke="none" cx="61.6" cy="60.2" rx="1.3" ry="4"/>' +
-  '<ellipse fill="#fff" cx="48.4" cy="70.4" rx="5" ry="4"/><ellipse fill="#fff" cx="63.6" cy="67" rx="4.6" ry="3.8"/>' +
-  '<path d="M45.6 69.4L51.2 68.8M61 66.2L66 65.8" stroke-width=".8"/>' +
-  '</g>' +
-  '<g class="eclats" fill="#151514" stroke="none">' +
-  '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(77 50)"/>' +
-  '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(82 61) scale(.7)"/>' +
-  '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(74 70) scale(.55)"/>' +
-  '</g>' +
+  // la main en visière au-dessus des yeux
+  '<g class="bras bras-visiere" style="display:none">' +
+  '<path fill="#fff" d="M80 118C84 99 82 79 74 63L67.4 66C74 79 76 97 72 116Z"/>' +
+  '<path d="M76.6 68.4L69.8 71.2" stroke-width="1"/>' +
+  '<path fill="#fff" d="M42.6 51.8C50 48.6 60 47.2 70 47.8C72.8 48 73 51.8 70.6 52.4C61 53.4 51.2 55 44.4 56.2C41.8 56.6 41 53 42.6 51.8Z"/>' +
+  '<path d="M50 51.4L56 50.6M49.4 53.8L57 52.8" stroke-width=".8"/>' +
   '</g>' +
   // petits cœurs
   '<g class="coeurs" fill="#e88f86" stroke="none">' +
@@ -1266,7 +1256,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     svg.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
     $('.pointe-rot').setAttribute('transform', '');
     $('.yeux').setAttribute('transform', ''); $('.sourcils').setAttribute('transform', '');
-    $('.arrosoir').setAttribute('transform', ''); $('.pousse').style.transform = 'scale(0)';
+    $('.arrosoir').setAttribute('transform', ''); $('.pousse').style.transform = 'scale(0)'; $('.bras-visiere').style.transform = '';
     fig.style.transform = ''; fig.style.transformOrigin = ''; fig.setAttribute('transform', '');
     $('.tete').style.transform = '';
   }
@@ -1455,27 +1445,45 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     bois.remove();
   };
   // « La vue ! » : elle sort par la droite du bâtiment et scrute l'horizon aux jumelles
+  // « Quelle vue ! » : dans le patio, la main en visière, elle regarde au loin vers la gauche ; deux oiseaux passent, elle les suit des yeux
   S.vue = async function (img) {
     var r = rect(img);
-    // le patio : le rectangle blanc au centre du plan
     var px0 = r.x + r.w * 0.632, px1 = r.x + r.w * 0.816, py0 = r.y + r.h * 0.265, py1 = r.y + r.h * 0.595;
     var H = Math.min(taille(), (py1 - py0) * 0.9, (px1 - px0) * 0.95 * 132 / 160), W = H * 160 / 132;
-    neutre(); vis($('.bras-jumelles'), true); vis($('.yeux'), false);
-    fig.setAttribute('transform', 'translate(110 0) scale(-1 1)');        // elle regarde vers la gauche
-    $$('.eclats path').forEach(function (e) { e.style.opacity = 0; });
+    neutre(); vis($('.bras-visiere'), true);
+    fig.setAttribute('transform', 'translate(110 0) scale(-1 1)');        // tournée vers la gauche
     placer((px0 + px1) / 2 - 55 / 160 * W, py1 - 4 - H, H);
-    await monte(650);
-    var j = $('.jumelles');
-    await fini(j.animate([{ transform: 'translateY(14px)' }, { transform: 'translateY(0)' }], { duration: 320, easing: 'ease-out', fill: 'both' }));
-    var pan = [{ transform: 'rotate(0deg)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(5deg)' }];
-    var opt = { duration: 1700, easing: 'ease-in-out', fill: 'forwards' };
-    $('.tete').animate(pan, opt); j.animate(pan, opt);
-    await dort(1500);
-    $$('.eclats path').forEach(function (e, i) {
-      e.animate([{ opacity: 1, scale: '0' }, { opacity: 1, scale: '1.3', offset: .5 }, { opacity: 1, scale: '1' }, { opacity: 0, scale: '0' }], { duration: 1500, delay: i * 160, fill: 'both' });
+    var bras = $('.bras-visiere'); bras.style.transformBox = 'view-box'; bras.style.transformOrigin = '76px 116px';
+    bras.style.transform = 'rotate(-28deg) translateY(10px)';
+    await monte(620);
+    await fini(bras.animate([{ transform: 'rotate(-28deg) translateY(10px)' }, { transform: 'rotate(4deg) translateY(-1px)', offset: .75 }, { transform: 'rotate(0) translateY(0)' }], { duration: 480, easing: 'ease-out', fill: 'forwards' }));
+    bras.style.transform = '';
+    // elle plisse les yeux et scrute l'horizon
+    $('.yeux').animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.45)' }], { duration: 250, fill: 'forwards' });
+    var tete = $('.tete');
+    tete.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(-4deg)' }], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' });
+    bras.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-5deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(-3deg)' }], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' });
+    // deux petits oiseaux traversent le patio
+    var ois = document.createElement('div'); ois.className = 'jeanne-oiseaux';
+    ois.innerHTML = '<svg viewBox="0 0 24 10"><path d="M1 5Q6 0 12 6Q18 0 23 5" fill="none" stroke="#151514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<svg viewBox="0 0 24 10"><path d="M1 5Q6 0 12 6Q18 0 23 5" fill="none" stroke="#151514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(ois);
+    var tw = Math.max(12, H * 0.14), x0 = px1 - 6, x1 = px0 - tw * 3, y0 = py0 + (py1 - py0) * 0.14;
+    Array.prototype.slice.call(ois.children).forEach(function (o, i) {
+      o.style.width = tw * (1 - i * .2) + 'px'; o.style.height = tw * .42 * (1 - i * .2) + 'px'; o.style.left = x0 + 'px'; o.style.top = (y0 + i * tw * .9) + 'px';
+      o.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + (x1 - x0) * .5 + 'px,' + (-tw * .6) + 'px)' }, { transform: 'translate(' + (x1 - x0) + 'px,' + (tw * .2) + 'px)' }], { duration: 2400, delay: 300 + i * 260, easing: 'linear', fill: 'both' });
+      o.querySelector('path').animate([{ d: 'path("M1 5Q6 0 12 6Q18 0 23 5")' }, { d: 'path("M1 3Q6 8 12 6Q18 8 23 3")' }], { duration: 230, iterations: 12, direction: 'alternate' });
     });
-    await dit('La vue !', 16, 30, 'fin', 1700);
-    await fini(j.animate([{ transform: 'rotate(5deg)' }, { transform: 'translateY(14px)' }], { duration: 280, fill: 'forwards' }));
+    // ses yeux suivent les oiseaux, de la droite vers la gauche (dessin retourné : vers ses yeux « droits »)
+    $('.yeux').animate([{ transform: 'translate(-1.6px,-.6px) scaleY(.45)' }, { transform: 'translate(1.6px,-.4px) scaleY(.45)' }], { duration: 2400, delay: 300, easing: 'linear', fill: 'forwards' });
+    await dort(2000);
+    $('.yeux').getAnimations().forEach(function (a) { a.cancel(); });
+    vis($('.yeux'), false); vis($('.yeux-rieurs'), true);
+    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 800 }); });
+    await dit('Quelle vue !', 16, 30, 'fin', 1700);
+    ois.remove();
+    vis($('.yeux'), true); vis($('.yeux-rieurs'), false);
+    await fini(bras.animate([{ transform: 'rotate(-3deg)' }, { transform: 'rotate(-28deg) translateY(10px)' }], { duration: 260, fill: 'forwards' }));
     await descend();
   };
   // « J'aime lire ! » : elle lit, tourne deux pages, lève les yeux, et des cœurs s'envolent

@@ -1,5 +1,6 @@
 ---
-title: Les Tilleuls
+title: Tilleuls
+effet: lettrine
 categorie: principal
 ordre: 4
 annee: '2025'

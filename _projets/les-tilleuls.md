@@ -84,7 +84,7 @@ figures:
   reduit: 0.75
 - images:
   - /assets/img/les-tilleuls/05-maquette-chambre.webp
-  - /assets/img/les-tilleuls/06-maquette-fenetre.webp
+  - /assets/img/les-tilleuls/06-maquette-fenetre-v2.webp
   legende: Photographies de maquette
   legende_en: Model photographs
   logiciels: Richter Architectes & associés

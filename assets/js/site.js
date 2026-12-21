@@ -1194,7 +1194,10 @@ addEventListener('pageshow', e => {
   svg.addEventListener('click', function () { if (occupee) coucou('bisous !'); });
 
   var taille = function () { return Math.max(58, Math.min(112, innerHeight * 0.11)); };
-  var dansVue = function (r) { return r.top > innerHeight * 0.12 + taille() && r.top < innerHeight * 0.92 && r.right > 0 && r.left < innerWidth; };
+  var entete = function () { var e = document.querySelector('.entete'); return e ? e.getBoundingClientRect().bottom : 0; };
+  // hauteur possible au-dessus d'un bord : sans passer sous l'en-tête
+  var place = function (o) { var H = taille() * (o.mot ? 0.8 : 1); return Math.min(H, o.y - entete() - 6); };
+  var dansVue = function (o) { return o.y < innerHeight * 0.92 && o.x > 30 && o.x < innerWidth - 30 && place(o) >= 44; };
   // les bords d'où elle peut sortir, sur l'écran visible
   function bords() {
     var b = [];
@@ -1215,7 +1218,7 @@ addEventListener('pageshow', e => {
       if (r.width > 140 && img.getClientRects().length) b.push({ x: r.left + r.width * hasard(.15, .85), y: r.top });
     });
     mentions.forEach(function (m) { var r = m.getBoundingClientRect(); if (r.width) b.push({ x: r.left + r.width * hasard(.3, .7), y: r.top + 4, mot: true }); });
-    return b.filter(function (o) { return dansVue({ top: o.y, left: o.x, right: o.x }); });
+    return b.filter(dansVue);
   }
   async function boucle() {
     await dort(page ? 1600 : 2500);
@@ -1226,7 +1229,7 @@ addEventListener('pageshow', e => {
         if (b.length) {
           var o = premier && b[0].mot ? b[0] : b[Math.floor(Math.random() * b.length)];
           premier = false;
-          await apparait(o.x + scrollX, o.y + scrollY, taille() * (o.mot ? 0.8 : 1));
+          await apparait(o.x + scrollX, o.y + scrollY, place(o));
           await dort(hasard(9000, 16000));
           continue;
         }

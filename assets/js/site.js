@@ -1418,7 +1418,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     bois.innerHTML = '<svg viewBox="0 0 160 80"><g fill="none" stroke="#151514" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
       arbre(92, 62) + arbre(120, 76) + arbre(146, 56) + '<path d="M70 80H158" stroke-width="1"/></g></svg>';
     var bh = H * 80 / 132, bw = bh * 2;
-    bois.style.width = bw + 'px'; bois.style.height = bh + 'px'; bois.style.left = (sx - bw * 0.4) + 'px'; bois.style.top = (sy - bh) + 'px';
+    bois.style.width = bw + 'px'; bois.style.height = bh + 'px'; bois.style.left = (sx - bw * 0.16) + 'px'; bois.style.top = (sy - bh) + 'px';
     document.body.appendChild(bois);
     var arbres = Array.prototype.slice.call(bois.querySelectorAll('.arbre'));
     var a0 = arbres.map(function (a, i) { return a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.12, .92)', offset: .7 }, { transform: 'scale(1)' }], { duration: 650, delay: i * 220, easing: 'cubic-bezier(.3,1.5,.6,1)', fill: 'both' }); });

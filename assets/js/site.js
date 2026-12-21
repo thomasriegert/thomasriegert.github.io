@@ -1274,7 +1274,8 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     bulle.style.fontSize = Math.max(16, C.H * 0.2) + 'px';
     bulle.classList.add('visible');
     var w = bulle.offsetWidth, h = bulle.offsetHeight, k = ancre === 'fin' ? 1 : ancre === 'milieu' ? .5 : 0;
-    bulle.style.left = (p[0] - w * k) + 'px'; bulle.style.top = (p[1] - h / 2) + 'px';
+    var gx = Math.max(scrollX + 6, Math.min(p[0] - w * k, scrollX + innerWidth - w - 6));   // toujours lisible, dans l'écran
+    bulle.style.left = gx + 'px'; bulle.style.top = (p[1] - h / 2) + 'px';
     bulle.style.transformOrigin = (k * 100) + '% 60%';
     var a = bulle.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
     await dort(duree || 1600);

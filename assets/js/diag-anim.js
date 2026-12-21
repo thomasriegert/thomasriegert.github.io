@@ -169,7 +169,9 @@ function creerDiagramme(hote, D, opts) {
     return best;
   }
   var rectsFin = BOITES.map(function (b) { return boite(fin2.P, fin2.th, b, 1); });
-  var coinG = coinSur(Z2, 0, rectsFin), coinD = coinSur(Z2, N - 2, rectsFin);
+  // pivots : le coin de la première et de la dernière salle de bains posé sur le segment d'extrémité (mesurés sur le diagramme 3)
+  function coinPres(q) { var best = null, bd = 1e9; rectsFin.forEach(function (R) { R.forEach(function (p) { var d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < bd) { bd = d; best = p; } }); }); return bd < 12 ? best : q; }
+  var coinG = coinPres([1326.2, 2245.3]), coinD = coinPres([2161.1, 2206.3]);
 
   /* dessin exact (raster vectorisé) */
   var P4 = D.P4;

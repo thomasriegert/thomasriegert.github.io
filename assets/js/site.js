@@ -1071,7 +1071,8 @@ addEventListener('pageshow', e => {
     var A = null, t = 0, actif = false, der = 0, rq = 0, parti = false, termine = false;
     function cible() {
       if (!imgSuiv || !imgSuiv.naturalWidth) return null;
-      var r = imgSuiv.getBoundingClientRect(), n = suiv.getBoundingClientRect(), s = sec.getBoundingClientRect(), hh = h.getBoundingClientRect();
+      // position de l'image dans son cadre (indépendante du glissement d'arrivée de l'écran), reportée dans notre cadre
+      var r = imgSuiv.getBoundingClientRect(), n = imgSuiv.closest('.imgs').getBoundingClientRect(), s = h.closest('.imgs').getBoundingClientRect(), hh = h.getBoundingClientRect();
       return { x: r.left - n.left + s.left - hh.left, y: r.top - n.top + s.top - hh.top, w: r.width, h: r.height };
     }
     function fin() {

@@ -964,7 +964,8 @@ addEventListener('pageshow', e => {
   ecran.classList.add('automne-texte');
   var calque = document.createElement('div'); calque.className = 'tas-feuilles'; calque.setAttribute('aria-hidden', 'true'); ecran.appendChild(calque);
   var DOUX = ['#b0664e', '#c4835c', '#a65a44', '#cf9a6c', '#9a5442', '#bd7552', '#c99068'];
-  var liste = [], boucle = false, sorti = true;
+  var liste = [], boucle = false, sorti = true, attente = false, minu;
+  var calme = function () { clearTimeout(minu); minu = setTimeout(function () { if (attente) { attente = false; seme(); } }, 220); };
   function obstacles() {
     var b = ecran.getBoundingClientRect(), o = [];
     ecran.querySelectorAll('dt, dd, .p-texte p, .texte-ouvrir').forEach(function (n) {
@@ -1005,6 +1006,7 @@ addEventListener('pageshow', e => {
   var y0 = scrollY;
   addEventListener('scroll', function () {
     var d = scrollY - y0; y0 = scrollY;
+    if (attente) calme();
     var r = ecran.getBoundingClientRect();
     if (!liste.length || r.bottom < -innerHeight || r.top > innerHeight * 2) return;
     liste.forEach(function (L) {                                      // elles filent dans le sens du geste, chacune à sa façon
@@ -1014,8 +1016,8 @@ addEventListener('pageshow', e => {
   }, { passive: true });
   new IntersectionObserver(function (es) {                            // de retour sur le texte : de nouvelles feuilles
     var e = es[es.length - 1];
-    if (e.intersectionRatio >= .55) { if (sorti) { sorti = false; seme(); } }   // de retour sur le texte : de nouvelles feuilles
-    else sorti = true;
+    if (e.intersectionRatio >= .55) { if (sorti) { sorti = false; attente = true; calme(); } }   // de retour sur le texte : de nouvelles feuilles,
+    else { sorti = true; attente = false; }                                                        // une fois le défilement arrêté
   }, { threshold: [0, .55] }).observe(ecran);
   var m; addEventListener('resize', function () { clearTimeout(m); m = setTimeout(function () { if (liste.length) seme(); }, 200); });
 })();

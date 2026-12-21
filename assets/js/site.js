@@ -871,86 +871,111 @@ addEventListener('pageshow', e => {
     if (parent) parent.appendChild(s); return s;
   }
 
-  /* ---- la branche : le « y » devient la branche, des rameaux et des feuilles lui poussent dessus ---- */
+  /* ---- la branche : le « y » devient la branche, des rameaux et des feuilles lui poussent dessus ;
+          un petit rameau avant le « B ». Tout reste accroché aux lettres quand la page change de taille ---- */
   function branche(el) {
     el.classList.add('automne-titre');
-    var tn = null, w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
-    while ((t = w.nextNode())) if (t.data.trim()) tn = t;            // dernier morceau de texte : finit par le « y »
-    if (!tn) return;
-    var i = tn.data.replace(/\s+$/, '').length - 1;
-    var rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1);
-    var r = rg.getBoundingClientRect(), b = el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize);
-    var X = r.left - b.left, Y = r.top - b.top, w0 = r.width, h0 = r.height;
-    var bx = 0, by = Y - fs * .9, W = X + w0 + fs * 1.7, H = h0 + fs * 1.6;      // zone de dessin : du début du titre au-delà du « y »
-    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'branche'); svg.setAttribute('aria-hidden', 'true');
-    svg.style.left = bx + 'px'; svg.style.top = by + 'px'; svg.style.width = W + 'px'; svg.style.height = H + 'px';
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var g = document.createElementNS(NS, 'g'); svg.appendChild(g);
-    var P = function (u, v) { return [X - bx + w0 * u, Y - by + h0 * v]; };   // point du « y », en fraction de sa boîte
-    var bras = P(.86, .34), gauche = P(.16, .34), noeud = P(.5, .62), queue = P(.2, .93);
-    g.style.transformOrigin = noeud[0] + 'px ' + noeud[1] + 'px';
-    var pt = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
-    var traits = [], feuilles = [];
-    var trait = function (a, e, ep, retard, duree) {
-      var c = [(a[0] + e[0]) / 2 + (e[1] - a[1]) * .25, (a[1] + e[1]) / 2 - (e[0] - a[0]) * .25];
-      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + pt(a) + 'Q' + pt(c) + ' ' + pt(e)); p.setAttribute('class', 'rameau');
-      p.style.strokeWidth = ep + 'px'; g.appendChild(p); traits.push([p, retard, duree]);
-    };
-    var bouts = [];
-    var rameau = function (a, ang, l, retard) {                        // un rameau qui pousse du « y »
-      var e = [a[0] + Math.cos(ang) * l, a[1] + Math.sin(ang) * l];
-      trait(a, e, fs * .035, retard, 500); bouts.push([e, retard + 450]);
-      var m = [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2]; bouts.push([m, retard + 250]);
-      return e;
-    };
-    var f = fs;
-    var e1 = rameau(bras, -.75, f * .62, 0);                            // au bout du bras droit, vers la droite
-    rameau(e1, -.2, f * .32, 450); rameau(e1, -1.35, f * .26, 500);
-    rameau(bras, .15, f * .42, 150);
-    rameau(gauche, -2.1, f * .34, 250);
-    rameau(noeud, -.1, f * .3, 300);
-    [bras, gauche, noeud].forEach(function (a, k) { bouts.push([a, 100 + k * 120]); });   // (rien sous le « y » : le sous-titre reste lisible)
-    /* quelques feuilles juste avant le « B », vers le haut, au-dessus de « Le » (jamais sur la ligne du dessous) */
-    var tB = null, iB = -1, w2 = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t2;
-    while ((t2 = w2.nextNode()) && iB < 0) { var k2 = t2.data.indexOf('B'); if (k2 >= 0) { tB = t2; iB = k2; } }
-    if (tB) {
-      var rB = document.createRange(); rB.setStart(tB, iB); rB.setEnd(tB, iB + 1);
-      var qb = rB.getBoundingClientRect();
-      var ab = [qb.left - b.left - bx + fs * .02, qb.top - b.top - by + qb.height * .3];
-      var eb = rameau(ab, -2.2, f * .38, 350);
-      bouts.length -= 1; bouts.push([eb, 800]);                          // pas de feuille au milieu de ce petit rameau
-      if (Math.random() < .6) bouts.push([[ab[0] - f * .05, ab[1] - f * .05], 650]);
-    }   // des feuilles à même le « y »
-    bouts.forEach(function (bo) {
-      var n = 1 + Math.floor(Math.random() * 2);
-      for (var k = 0; k < n; k++) {
-        var tl = fs * hasard(.17, .27), u = document.createElementNS(NS, 'use');
-        u.setAttribute('href', Math.random() < .55 ? '#feuille-a' : '#feuille-b');
-        u.setAttribute('width', tl); u.setAttribute('height', tl * 1.5); u.setAttribute('x', -tl / 2); u.setAttribute('y', -tl * 1.5);
-        var fg = document.createElementNS(NS, 'g'); fg.setAttribute('class', 'feuille-branche'); fg.style.color = au(COUL);
-        fg.setAttribute('transform', 'translate(' + (bo[0][0] + hasard(-2, 2)) + ' ' + (bo[0][1] + hasard(-2, 2)) + ') rotate(' + hasard(-170, 170).toFixed(0) + ')');
-        var inner = document.createElementNS(NS, 'g'); inner.appendChild(u); fg.appendChild(inner);
-        g.appendChild(fg); feuilles.push([inner, bo[1] + hasard(0, 350), fg]);
+    var graine = Math.floor(Math.random() * 1e9), svg = null, traits = [], feuilles = [], fs = 16, poussee = false;
+    function construire() {
+      var a0 = graine >>> 0;                                            // hasard « rejouable » : même branche après un redimensionnement
+      var rnd = function () { a0 = (a0 + 0x6D2B79F5) >>> 0; var t = a0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      var hz = function (a, b) { return a + rnd() * (b - a); };
+      if (svg) svg.remove();
+      traits = []; feuilles = [];
+      var tn = null, w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) if (t.data.trim() && !(t.parentNode.closest && t.parentNode.closest('svg'))) tn = t;
+      if (!tn) return;
+      var i = tn.data.replace(/\s+$/, '').length - 1;
+      var rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1);
+      var r = rg.getBoundingClientRect(), b = el.getBoundingClientRect(); fs = parseFloat(getComputedStyle(el).fontSize);
+      var X = r.left - b.left, Y = r.top - b.top, w0 = r.width, h0 = r.height;
+      var by = Y - fs * .9, W = X + w0 + fs * 1.7, H = h0 + fs * 1.6;
+      svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'branche'); svg.setAttribute('aria-hidden', 'true');
+      svg.style.left = '0px'; svg.style.top = by + 'px'; svg.style.width = W + 'px'; svg.style.height = H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var pt = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+      var groupe = function (origine, cls) {
+        var g = document.createElementNS(NS, 'g'); if (cls) g.setAttribute('class', cls);
+        g.style.transformOrigin = origine[0] + 'px ' + origine[1] + 'px'; svg.appendChild(g); return g;
+      };
+      var trait = function (g, a, e, ep, retard, duree) {
+        var c = [(a[0] + e[0]) / 2 + (e[1] - a[1]) * .25, (a[1] + e[1]) / 2 - (e[0] - a[0]) * .25];
+        var p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + pt(a) + 'Q' + pt(c) + ' ' + pt(e)); p.setAttribute('class', 'rameau');
+        p.style.strokeWidth = ep + 'px'; g.appendChild(p); traits.push([p, retard, duree]);
+      };
+      var feuillage = function (g, bouts) {
+        bouts.forEach(function (bo) {
+          var n = 1 + Math.floor(rnd() * 2);
+          for (var k = 0; k < n; k++) {
+            var tl = fs * hz(.17, .27), u = document.createElementNS(NS, 'use');
+            u.setAttribute('href', rnd() < .55 ? '#feuille-a' : '#feuille-b');
+            u.setAttribute('width', tl); u.setAttribute('height', tl * 1.5); u.setAttribute('x', -tl / 2); u.setAttribute('y', -tl * 1.5);
+            var fg = document.createElementNS(NS, 'g'); fg.setAttribute('class', 'feuille-branche'); fg.style.color = COUL[Math.floor(rnd() * COUL.length)];
+            fg.setAttribute('transform', 'translate(' + (bo[0][0] + hz(-2, 2)) + ' ' + (bo[0][1] + hz(-2, 2)) + ') rotate(' + hz(-170, 170).toFixed(0) + ')');
+            var inner = document.createElementNS(NS, 'g'); inner.appendChild(u); fg.appendChild(inner);
+            g.appendChild(fg); feuilles.push([inner, bo[1] + hz(0, 350), fg]);
+          }
+        });
+      };
+      /* le « y » */
+      var P = function (u, v) { return [X + w0 * u, Y - by + h0 * v]; };
+      var bras = P(.86, .34), gauche = P(.16, .34), noeud = P(.5, .62);
+      var gy = groupe(noeud), bouts = [];
+      var rameau = function (g, liste, a, ang, l, retard, milieu) {
+        var e = [a[0] + Math.cos(ang) * l, a[1] + Math.sin(ang) * l];
+        trait(g, a, e, fs * .035, retard, 500); liste.push([e, retard + 450]);
+        if (milieu !== false) liste.push([[(a[0] + e[0]) / 2, (a[1] + e[1]) / 2], retard + 250]);
+        return e;
+      };
+      var e1 = rameau(gy, bouts, bras, -.75, fs * .62, 0);
+      rameau(gy, bouts, e1, -.2, fs * .32, 450); rameau(gy, bouts, e1, -1.35, fs * .26, 500);
+      rameau(gy, bouts, bras, .15, fs * .42, 150);
+      rameau(gy, bouts, gauche, -2.1, fs * .34, 250);
+      rameau(gy, bouts, noeud, -.1, fs * .3, 300);
+      [bras, gauche, noeud].forEach(function (a, k) { bouts.push([a, 100 + k * 120]); });   // rien sous le « y » : le sous-titre reste lisible
+      feuillage(gy, bouts);
+      /* le petit rameau avant le « B » : il a sa propre base, il ne flotte pas */
+      var tB = null, iB = -1, w2 = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t2;
+      while ((t2 = w2.nextNode()) && iB < 0) { var k2 = t2.data.indexOf('B'); if (k2 >= 0) { tB = t2; iB = k2; } }
+      if (tB) {
+        var rB = document.createRange(); rB.setStart(tB, iB); rB.setEnd(tB, iB + 1);
+        var qb = rB.getBoundingClientRect();
+        var ab = [qb.left - b.left + fs * .02, qb.top - b.top - by + qb.height * .3];
+        var gb = groupe(ab, 'b'), bb = [];
+        var eb = rameau(gb, bb, ab, -2.2, fs * .38, 350, false);
+        if (rnd() < .6) bb.push([[ab[0] - fs * .05, ab[1] - fs * .05], 650]);
+        feuillage(gb, bb);
       }
-    });
-    el.appendChild(svg);
+      el.appendChild(svg);
+      if (poussee) svg.classList.add('vivante');                         // déjà poussée : redessinée telle quelle
+    }
     var pousse = function () {
+      poussee = true;
       traits.forEach(function (tr) {
         var l = tr[0].getTotalLength(); tr[0].style.strokeDasharray = l; tr[0].style.strokeDashoffset = l;
-        tr[0].animate({ strokeDashoffset: [l, 0] }, { duration: tr[2], delay: tr[1], easing: 'cubic-bezier(.3, .1, .3, 1)', fill: 'forwards' });
+        tr[0].animate({ strokeDashoffset: [l, 0] }, { duration: tr[2], delay: tr[1], easing: 'cubic-bezier(.3, .1, .3, 1)', fill: 'backwards' });
+        tr[0].style.strokeDashoffset = 0;
       });
-      feuilles.forEach(function (f) { f[0].animate({ transform: ['scale(0)', 'scale(1.15)', 'scale(1)'] }, { duration: 700, delay: f[1], easing: 'ease-out', fill: 'both' }); });
-      setTimeout(function () { svg.classList.add('vivante'); }, 1400);
+      feuilles.forEach(function (f) { f[0].animate({ transform: ['scale(0)', 'scale(1.15)', 'scale(1)'] }, { duration: 700, delay: f[1], easing: 'ease-out', fill: 'backwards' }); });
+      setTimeout(function () { if (svg) svg.classList.add('vivante'); }, 1400);
     };
+    construire();
+    /* avant de pousser, on la cache ; elle suit le titre quand la page change de taille */
+    if (svg) svg.style.visibility = 'hidden';
+    var minuteur, refait = function () { clearTimeout(minuteur); minuteur = setTimeout(function () { var cache = !poussee; construire(); if (cache && svg) svg.style.visibility = 'hidden'; }, 120); };
+    addEventListener('resize', refait);
+    if (window.ResizeObserver) new ResizeObserver(refait).observe(el);
+    var montre = function () { if (svg) svg.style.visibility = ''; pousse(); };
     /* elle pousse quand on la voit pour la première fois ; puis perd de temps en temps une feuille */
     var vue = false;
-    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !vue) { vue = true; setTimeout(pousse, 600); chute(); } }, { threshold: .5 }).observe(el);
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !vue) { vue = true; setTimeout(montre, 600); chute(); } }, { threshold: .5 }).observe(el);
     async function chute() {
       await dort(4000);
       for (;;) {
         await dort(hasard(7000, 13000));
         if (!el.isConnected) return;
         if (document.hidden) continue;
+        if (!feuilles.length) continue;
         var f = au(feuilles), rb = f[2].getBoundingClientRect(); if (!rb.width) continue;
         var c = feuille(rb.width * .9); c.classList.add('feuille-chute');
         c.style.left = rb.left + 'px'; c.style.top = rb.top + 'px'; c.style.color = f[2].style.color; document.body.appendChild(c);

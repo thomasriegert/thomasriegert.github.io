@@ -472,6 +472,8 @@ svg.branche { position: absolute; overflow: visible; pointer-events: none; z-ind
 svg.branche .rameau { fill: none; stroke: #4b2e22; stroke-linecap: round; }
 svg.branche .feuille-branche use { fill: currentColor; }
 svg.branche.vivante > g { animation: balance 5.5s ease-in-out infinite; }
+svg.branche.vivante > g.b { animation: balance-b 4.6s ease-in-out infinite; }
+@keyframes balance-b { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
 @keyframes balance { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.2deg); } }
 svg.feuille-morte { position: absolute; fill: currentColor; pointer-events: none; overflow: visible; }
 svg.feuille-chute { position: fixed; z-index: 45; }

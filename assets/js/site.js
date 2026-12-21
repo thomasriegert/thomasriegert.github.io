@@ -1267,7 +1267,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     $('.pointe-rot').setAttribute('transform', '');
     $('.yeux').setAttribute('transform', ''); $('.sourcils').setAttribute('transform', '');
     $('.arrosoir').setAttribute('transform', ''); $('.pousse').style.transform = 'scale(0)';
-    fig.style.transform = ''; fig.setAttribute('transform', '');
+    fig.style.transform = ''; fig.style.transformOrigin = ''; fig.setAttribute('transform', '');
     $('.tete').style.transform = '';
   }
   function placer(x, y, H, sens) {                            // x, y : coin haut gauche (px de la page)

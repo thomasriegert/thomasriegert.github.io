@@ -908,9 +908,8 @@ addEventListener('pageshow', e => {
     rameau(e1, -.2, f * .32, 450); rameau(e1, -1.35, f * .26, 500);
     rameau(bras, .15, f * .42, 150);
     rameau(gauche, -2.1, f * .34, 250);
-    rameau(noeud, .45, f * .3, 300);
-    rameau(queue, 2.6, f * .3, 400);
-    [bras, gauche, noeud, queue].forEach(function (a, k) { bouts.push([a, 100 + k * 120]); });   // des feuilles à même le « y »
+    rameau(noeud, -.1, f * .3, 300);
+    [bras, gauche, noeud].forEach(function (a, k) { bouts.push([a, 100 + k * 120]); });   // (rien sous le « y » : le sous-titre reste lisible)   // des feuilles à même le « y »
     bouts.forEach(function (bo) {
       var n = 1 + Math.floor(Math.random() * 2);
       for (var k = 0; k < n; k++) {

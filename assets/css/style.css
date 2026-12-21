@@ -466,9 +466,9 @@ phare-scene.axo.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tour
 .legende-couche a.pal-ligne { pointer-events: auto; color: var(--gris); text-decoration: none; border-bottom: 1px solid currentColor; }
 .legende-couche a.pal-ligne:hover { color: var(--encre); }
 /* Le Briehly : l'automne */
-main[data-effet="automne"] .ecran-titre h1, .suite b[data-effet="automne"], .automne-titre { position: relative; }
+main[data-effet="automne"] .ecran-titre h1, .suite b[data-effet="automne"], .automne-titre { position: relative; isolation: isolate; }
 .suite b[data-effet="automne"] { display: inline-block; }
-svg.branche { position: absolute; overflow: visible; pointer-events: none; z-index: 1; }
+svg.branche { position: absolute; overflow: visible; pointer-events: none; z-index: -1; }   /* derrière les lettres */
 svg.branche .rameau { fill: none; stroke: #4b2e22; stroke-linecap: round; }
 svg.branche .feuille-branche use { fill: currentColor; }
 svg.branche.vivante > g { animation: balance 5.5s ease-in-out infinite; }

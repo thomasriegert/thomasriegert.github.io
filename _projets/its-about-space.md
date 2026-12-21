@@ -37,7 +37,8 @@ fiche:
   valeur_en: 12 student flats, 96 students, 2 shared flats per floor, 25 m²/person
 figures:
 - images: []
-  diag_anim: /assets/data/its-about-space-diagrammes.json
+  diag_anim: /assets/data/its-about-space-diagrammes-v2.json
+  diag_plan: /assets/img/its-about-space/02-plan-masse-v2.webp
   diag_image: /assets/img/its-about-space/01-diagrammes-v2.webp
   legende: Diagrammes
   legende_en: Diagrams

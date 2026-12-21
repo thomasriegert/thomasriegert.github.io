@@ -1051,7 +1051,9 @@ addEventListener('pageshow', e => {
   }, { threshold: [0, .55] }).observe(ecran);
 })();
 
-// It's about space! : diagrammes animés (dessin vectoriel en 5 étapes, en boucle quand il est à l'écran)
+// It's about space! : diagrammes animés, du collier de salles de bains au plan masse.
+// Ils tournent quand l'écran est visible ; à la fin, on passe à l'écran suivant (le plan masse)
+// sans que rien ne bouge : la dernière image est exactement celle de l'écran suivant.
 (function () {
   var hotes = document.querySelectorAll('.diag-anim');
   if (!hotes.length) return;
@@ -1063,30 +1065,53 @@ addEventListener('pageshow', e => {
     });
   }
   hotes.forEach(function (h) {
-    var leg = h.querySelector('.diag-etape'), A = null, t = 0, actif = false, der = 0, rq = 0, parti = false;
-    function etape(k, e) {
-      leg.querySelector('.n').textContent = (k + 1) + ' / 5';
-      leg.querySelector('.fr').textContent = e.fr;
-      leg.querySelector('.en').textContent = e.en;
+    var sec = h.closest('.ecran'), suiv = sec && sec.nextElementSibling;
+    while (suiv && !(suiv.classList.contains('ecran-doc') && suiv.getClientRects().length)) suiv = suiv.nextElementSibling;
+    var imgSuiv = suiv && suiv.querySelector('.imgs img');
+    var A = null, t = 0, actif = false, der = 0, rq = 0, parti = false, termine = false;
+    function cible() {
+      if (!imgSuiv || !imgSuiv.naturalWidth) return null;
+      var r = imgSuiv.getBoundingClientRect(), n = suiv.getBoundingClientRect(), s = sec.getBoundingClientRect(), hh = h.getBoundingClientRect();
+      return { x: r.left - n.left + s.left - hh.left, y: r.top - n.top + s.top - hh.top, w: r.width, h: r.height };
+    }
+    function fin() {
+      termine = true;
+      if (!actif || !suiv) return;
+      var entete = document.querySelector('.entete'), haut = entete ? entete.offsetHeight : 0;
+      var s = sec.getBoundingClientRect();
+      if (Math.abs(s.top - haut) > 3) return;                  // l'écran n'est pas posé : on garde la dernière image
+      suiv.classList.add('vu'); suiv.removeAttribute('data-sens');
+      window.scrollBy({ top: suiv.getBoundingClientRect().top - s.top, behavior: 'instant' });
     }
     function boucle(now) {
       rq = 0; if (!actif || !A) return;
-      if (der) t = (t + Math.min(0.1, (now - der) / 1000)) % A.duree;
-      der = now; A.rendre(t); rq = requestAnimationFrame(boucle);
+      if (der) t = Math.min(A.duree, t + Math.min(0.1, (now - der) / 1000));
+      der = now; A.rendre(t);
+      if (t < A.duree) rq = requestAnimationFrame(boucle);
     }
-    function lance() { if (actif && A && !rq && !calme.matches) { der = 0; rq = requestAnimationFrame(boucle); } }
+    function lance() {
+      if (!actif || !A || rq) return;
+      if (calme.matches) { A.rendre(A.T.e6 - 0.4); return; }
+      if (termine) { termine = false; t = 0; }
+      der = 0; rq = requestAnimationFrame(boucle);
+    }
     function prepare() {
       if (parti) return; parti = true;
+      if (imgSuiv) { imgSuiv.loading = 'eager'; if (imgSuiv.decode) imgSuiv.decode().catch(function () {}); }
       Promise.all([charger(h.dataset.js), fetch(h.dataset.src).then(function (r) { return r.json(); })]).then(function (r) {
-        A = window.creerDiagramme(h.querySelector('.diag-anim-svg'), r[1], { legende: false, surEtape: etape, carre: matchMedia('(max-width: 760px), (orientation: portrait)').matches });
-        if (calme.matches) { t = A.duree - 2; A.rendre(t); } else lance();
+        A = window.creerDiagramme(h, r[1], { planImg: h.dataset.plan, cible: cible, fin: fin, titre: h.getAttribute('aria-label') });
+        if ('ResizeObserver' in window) new ResizeObserver(function () { A.taille(); A.rendre(t); }).observe(h);
+        lance();
       });
     }
+    h.diagAller = function (x) { t = x; termine = false; if (A) A.rendre(t); lance(); };   // pour vérifier un moment précis
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) prepare(); }, { rootMargin: '100% 0px' }).observe(h);
     new IntersectionObserver(function (es) {
       var avant = actif; actif = es[0].isIntersecting && !document.hidden;
       if (actif && !avant) lance();
+      // à l'approche de la fin, l'écran suivant est déjà en place (sans glissement visible au passage)
     }, { threshold: 0.35 }).observe(h);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) actif = false; });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) actif = false; else if (h.getBoundingClientRect().bottom > 0 && h.getBoundingClientRect().top < innerHeight) { actif = true; lance(); } });
+    setInterval(function () { if (A && suiv && t > A.T.e6 && !suiv.classList.contains('vu')) { suiv.classList.add('vu'); suiv.removeAttribute('data-sens'); } }, 500);
   });
 })();

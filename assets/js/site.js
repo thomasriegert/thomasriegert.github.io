@@ -964,7 +964,7 @@ addEventListener('pageshow', e => {
   ecran.classList.add('automne-texte');
   var calque = document.createElement('div'); calque.className = 'tas-feuilles'; calque.setAttribute('aria-hidden', 'true'); ecran.appendChild(calque);
   var DOUX = ['#b0664e', '#c4835c', '#a65a44', '#cf9a6c', '#9a5442', '#bd7552', '#c99068'];
-  var liste = [], boucle = false;
+  var liste = [], boucle = false, sorti = true;
   function obstacles() {
     var b = ecran.getBoundingClientRect(), o = [];
     ecran.querySelectorAll('dt, dd, .p-texte p, .texte-ouvrir').forEach(function (n) {
@@ -1008,14 +1008,14 @@ addEventListener('pageshow', e => {
     var r = ecran.getBoundingClientRect();
     if (!liste.length || r.bottom < -innerHeight || r.top > innerHeight * 2) return;
     liste.forEach(function (L) {                                      // elles filent dans le sens du geste, chacune à sa façon
-      L.vy -= d * .09 * L.k; L.vx += hasard(-1, 1) * Math.abs(d) * .05 * L.k; L.vr += hasard(-1, 1) * Math.abs(d) * .25;
+      L.vy -= d * .15 * L.k; L.vx += hasard(-1, 1) * Math.abs(d) * .05 * L.k; L.vr += hasard(-1, 1) * Math.abs(d) * .25;
     });
     if (!boucle) { boucle = true; requestAnimationFrame(anime); }
   }, { passive: true });
   new IntersectionObserver(function (es) {                            // de retour sur le texte : de nouvelles feuilles
     var e = es[es.length - 1];
-    if (e.intersectionRatio >= .55 && !liste.some(function (L) { return !L.parti; })) seme();
-    if (!e.isIntersecting) { liste.forEach(function (L) { L.el.remove(); }); liste = []; }
+    if (e.intersectionRatio >= .55) { if (sorti) { sorti = false; seme(); } }   // de retour sur le texte : de nouvelles feuilles
+    else sorti = true;
   }, { threshold: [0, .55] }).observe(ecran);
   var m; addEventListener('resize', function () { clearTimeout(m); m = setTimeout(function () { if (liste.length) seme(); }, 200); });
 })();

@@ -987,9 +987,9 @@ addEventListener('pageshow', e => {
     tas.forEach(function (t) {
       var nb = 9 + Math.floor(Math.random() * 10);
       for (var k = 0; k < nb && n < 120; k++) {
-        var x = t[0] + hasard(-1, 1) * hasard(10, 46), y = t[1] + hasard(-1, 1) * hasard(5, 18);
-        if (!libre(o, x, y, 9) || y > H - 4) continue;
-        var f = feuille(hasard(11, 20), calque); n++;
+        var x = t[0] + hasard(-1, 1) * hasard(10, 46), y = t[1] + hasard(-1, 1) * hasard(5, 18), tl = hasard(11, 20);
+        if (!libre(o, x, y, tl * .8) || y > H - tl * .6) continue;       // jamais sur le texte
+        var f = feuille(tl, calque); n++;
         f.style.left = x + 'px'; f.style.top = y + 'px';
         f.dataset.r = hasard(-180, 180).toFixed(0);
         f.style.transform = 'translate(-50%,-50%) rotate(' + f.dataset.r + 'deg)';

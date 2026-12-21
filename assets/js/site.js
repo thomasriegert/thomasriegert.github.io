@@ -1444,7 +1444,6 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     await Promise.all(arbres.map(function (a, i) { return fini(a.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 300, delay: i * 90, easing: 'ease-in', fill: 'forwards' })); }));
     bois.remove();
   };
-  // « La vue ! » : elle sort par la droite du bâtiment et scrute l'horizon aux jumelles
   // « Quelle vue ! » : dans le patio, la main en visière, elle regarde au loin vers la gauche ; deux oiseaux passent, elle les suit des yeux
   S.vue = async function (img) {
     var r = rect(img);

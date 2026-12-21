@@ -1612,7 +1612,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
 /* Les Tilleuls de Jeanne, en précédent / suivant : « Les Tilleuls de » et, à la place du prénom, Jeanne en personne,
    sur la même ligne, sans rien déranger de l'alignement (elle déborde au-dessus, comme une illustration).
    Avec une souris : elle la suit des yeux, de la tête et du buste, fait coucou de son côté, rosit au survol.
-   Sans souris (téléphone) : elle surgit d'en bas et fait coucou, puis revient faire un cœur avec ses mains, et ainsi de suite. */
+   Sans souris (téléphone) : elle est toujours là, fait coucou, puis un cœur avec ses mains, et ainsi de suite. */
 (function () {
   var mentions = Array.prototype.slice.call(document.querySelectorAll('.suite b[data-effet="jeanne"]'));
   if (!mentions.length || typeof JEANNE_DESSIN === 'undefined') return;
@@ -1624,7 +1624,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var fini = function (a) { return a && a.finished ? a.finished.catch(function () {}) : dort(0); };
-  var VB = [10, 18, 112, 114];
+  var VB = [22, 18, 70, 90];                                   // en buste, la tête bien lisible
 
   var minis = mentions.map(function (b) {
     var m = document.createElement('jeanne-mini');
@@ -1678,17 +1678,12 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
       o.mainsCoeur.style.display = 'none'; o.heureux(false);
     };
     minis.forEach(function (o) {
-      (async function () {
-        var monte = function () { return fini(o.svg.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(-4%)', offset: .8 }, { transform: 'translateY(0)' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' })); };
-        var descend = function () { return fini(o.svg.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], { duration: 450, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' })); };
-        await dort(900);
+      (async function () {                                     // toujours là : coucou, puis un cœur avec les mains
+        await dort(700);
         for (var n = 0; ; n++) {
           while (!o.visible || document.hidden) await dort(400);
-          await monte();
           if (n % 2 === 0) await vague(o); else await coeurMains(o);
-          await dort(250);
-          await descend();
-          await dort(1100);
+          await dort(1400);
         }
       })();
     });

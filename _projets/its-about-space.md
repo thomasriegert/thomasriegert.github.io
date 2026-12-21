@@ -44,7 +44,7 @@ figures:
   images_tel:
   - /assets/img/its-about-space/01-diagrammes-tel.webp
 - images:
-  - /assets/img/its-about-space/02-plan-masse.webp
+  - /assets/img/its-about-space/02-plan-masse-v2.webp
   legende: Plan masse
   legende_en: Site plan
   etroit: true

@@ -1199,6 +1199,16 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '<path d="M0 -3C1.4 -1 2 0.4 2 1.4A2 2 0 0 1 -2 1.4C-2 0.4 -1.4 -1 0 -3Z"/>' +
   '</g>' +
   '</g>' +
+  // les poings serrés contre le cœur
+  '<g class="bras bras-coeur" style="display:none">' +
+  '<path fill="#fff" d="M30 124C33 112 40 104 48 100.5L51 106C45 109 40 115 38 126Z"/>' +
+  '<path fill="#fff" d="M80 124C77 112 70 104 62 100.5L59 106C65 109 70 115 72 126Z"/>' +
+  '<g class="poings">' +
+  '<path fill="#fff" d="M46.6 98.6C49 95.8 54.4 96.4 55.2 99.6C56 103 53 105.6 49.6 105C47 104.6 45.6 101.4 46.6 98.6Z"/>' +
+  '<path fill="#fff" d="M63.4 98.6C61 95.8 55.6 96.4 54.8 99.6C54 103 57 105.6 60.4 105C63 104.6 64.4 101.4 63.4 98.6Z"/>' +
+  '<path d="M48.6 99.4L52.4 99M57.6 99L61.4 99.4M48.4 102L52 101.8M58 101.8L61.6 102" stroke-width=".8"/>' +
+  '</g>' +
+  '</g>' +
   // les jumelles, tournées vers la droite
   '<g class="bras bras-jumelles" style="display:none">' +
   '<path fill="#fff" d="M30 122C34 104 40 86 45 74L51 77C46.6 88 42 104 39 124Z"/>' +
@@ -1257,7 +1267,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     $('.pointe-rot').setAttribute('transform', '');
     $('.yeux').setAttribute('transform', ''); $('.sourcils').setAttribute('transform', '');
     $('.arrosoir').setAttribute('transform', ''); $('.pousse').style.transform = 'scale(0)';
-    fig.style.transform = '';
+    fig.style.transform = ''; fig.setAttribute('transform', '');
     $('.tete').style.transform = '';
   }
   function placer(x, y, H, sens) {                            // x, y : coin haut gauche (px de la page)
@@ -1416,45 +1426,47 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
         'M' + (x + 1.6) + ' ' + b + 'C' + (x + 1.2) + ' ' + (b - h * .2) + ' ' + (x + 1.4) + ' ' + (b - h * .35) + ' ' + (x + 1.8) + ' ' + (cy + rr * .6) + '"/>' +
         '<path fill="#fff" d="' + d + 'Z"/><path d="M' + (x - rr * .4) + ' ' + (cy + rr * .1) + 'Q' + x + ' ' + (cy - rr * .35) + ' ' + (x + rr * .45) + ' ' + (cy - rr * .05) + '" stroke-width=".8"/></g>';
     };
-    bois.innerHTML = '<svg viewBox="0 0 160 80"><g fill="none" stroke="#151514" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
-      arbre(92, 62) + arbre(120, 76) + arbre(146, 56) + '<path d="M70 80H158" stroke-width="1"/></g></svg>';
-    var bh = H * 80 / 132, bw = bh * 2;
+    bois.innerHTML = '<svg viewBox="0 0 180 90"><g fill="none" stroke="#151514" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 10)">' +
+      arbre(98, 62) + arbre(127, 76) + arbre(154, 56) + '<path d="M76 80H176" stroke-width="1"/></g></svg>';
+    var bh = H * 90 / 132, bw = bh * 2;
     bois.style.width = bw + 'px'; bois.style.height = bh + 'px'; bois.style.left = (sx - bw * 0.16) + 'px'; bois.style.top = (sy - bh) + 'px';
     document.body.appendChild(bois);
     var arbres = Array.prototype.slice.call(bois.querySelectorAll('.arbre'));
     var a0 = arbres.map(function (a, i) { return a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.12, .92)', offset: .7 }, { transform: 'scale(1)' }], { duration: 650, delay: i * 220, easing: 'cubic-bezier(.3,1.5,.6,1)', fill: 'both' }); });
     await fini(a0[a0.length - 1]);
     placer(sx - 55 / 160 * W, sy - H, H);
-    neutre(); vis($('.bras-pointe'), true);
-    $('.pointe-rot').setAttribute('transform', 'rotate(14 84 108)');
+    neutre(); vis($('.bras-coeur'), true);
     await monte(620);
-    await fini($('.yeux').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(1.6px,.6px)' }], { duration: 300, fill: 'forwards' }));
+    await fini($('.yeux').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(1.6px,.4px)' }], { duration: 300, fill: 'forwards' }));
     arbres.forEach(function (a, i) { a.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0)' }], { duration: 1600, delay: i * 120, iterations: 2, easing: 'ease-in-out' }); });
-    await dort(500);
-    $('.yeux').animate([{ transform: 'translate(1.6px,.6px)' }, { transform: 'translate(0,0)' }], { duration: 250, fill: 'forwards' });
-    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 800 }); });
-    coeurs(118, 18, 2);
-    await dit("C'est ici que sont mes tilleuls !", 55, 8, 'milieu', 2300);
+    await dort(450);
+    vis($('.yeux'), false); vis($('.yeux-rieurs'), true);
+    // elle serre les poings contre son cœur et se balance de bonheur
+    fig.style.transformOrigin = '55px 132px';
+    fig.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-3.5deg)' }, { transform: 'rotate(3.5deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0deg)' }], { duration: 1700, easing: 'ease-in-out' });
+    var p = $('.poings'); p.style.transformBox = 'view-box'; p.style.transformOrigin = '55px 101px';
+    p.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 520, iterations: 3, easing: 'ease-in-out' });
+    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 850, iterations: 2 }); });
+    coeurs(55, 92, 3);
+    await dit('Mes tilleuls !', 55, 8, 'milieu', 2100);
+    vis($('.yeux'), true); vis($('.yeux-rieurs'), false);
     await descend();
     await Promise.all(arbres.map(function (a, i) { return fini(a.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 300, delay: i * 90, easing: 'ease-in', fill: 'forwards' })); }));
     bois.remove();
   };
   // « La vue ! » : elle sort par la droite du bâtiment et scrute l'horizon aux jumelles
   S.vue = async function (img) {
-    var r = rect(img), H = taille(), W = H * 160 / 132;
-    var cote = innerWidth - (r.x - scrollX + r.w) > W * 0.95;
+    var r = rect(img);
+    // le patio : le rectangle blanc au centre du plan
+    var px0 = r.x + r.w * 0.632, px1 = r.x + r.w * 0.816, py0 = r.y + r.h * 0.265, py1 = r.y + r.h * 0.595;
+    var H = Math.min(taille(), (py1 - py0) * 0.9, (px1 - px0) * 0.95 * 132 / 160), W = H * 160 / 132;
     neutre(); vis($('.bras-jumelles'), true); vis($('.yeux'), false);
+    fig.setAttribute('transform', 'translate(110 0) scale(-1 1)');        // elle regarde vers la gauche
     $$('.eclats path').forEach(function (e) { e.style.opacity = 0; });
-    if (cote) {
-      placer(r.x + r.w, r.y + r.h * 0.52 - H * 0.6, H, 'droite');
-      await fini(svg.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(4%)', offset: .8 }, { transform: 'translateX(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
-    } else {
-      placer(r.x + r.w * 0.82 - 55 / 160 * W, r.y - H, H);
-      await monte();
-    }
+    placer((px0 + px1) / 2 - 55 / 160 * W, py1 - 4 - H, H);
+    await monte(650);
     var j = $('.jumelles');
     await fini(j.animate([{ transform: 'translateY(14px)' }, { transform: 'translateY(0)' }], { duration: 320, easing: 'ease-out', fill: 'both' }));
-    // elle balaie l'horizon, tête et jumelles ensemble
     var pan = [{ transform: 'rotate(0deg)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(5deg)' }];
     var opt = { duration: 1700, easing: 'ease-in-out', fill: 'forwards' };
     $('.tete').animate(pan, opt); j.animate(pan, opt);
@@ -1462,12 +1474,9 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     $$('.eclats path').forEach(function (e, i) {
       e.animate([{ opacity: 1, scale: '0' }, { opacity: 1, scale: '1.3', offset: .5 }, { opacity: 1, scale: '1' }, { opacity: 0, scale: '0' }], { duration: 1500, delay: i * 160, fill: 'both' });
     });
-    await dit('La vue !', cote ? 96 : 30, cote ? 34 : 34, cote ? 'debut' : 'fin', 1700);
+    await dit('La vue !', 16, 30, 'fin', 1700);
     await fini(j.animate([{ transform: 'rotate(5deg)' }, { transform: 'translateY(14px)' }], { duration: 280, fill: 'forwards' }));
-    if (cote) {
-      await fini(svg.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
-      cadre.classList.remove('visible');
-    } else await descend();
+    await descend();
   };
   // « J'aime lire ! » : elle lit, tourne deux pages, lève les yeux, et des cœurs s'envolent
   S.lire = async function (img) {

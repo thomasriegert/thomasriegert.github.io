@@ -37,12 +37,26 @@ fiche:
   valeur_en: 12 student flats, 96 students, 2 shared flats per floor, 25 m²/person
 figures:
 - images:
-  - /assets/img/its-about-space/01-diagrammes.webp
+  - /assets/img/its-about-space/01-diagrammes-v2.webp
   legende: Diagrammes
   legende_en: Diagrams
   logiciels: Autocad, Illustrator
-  images_tel:
-  - /assets/img/its-about-space/01-diagrammes-tel.webp
+  ecrans_tel:
+  - images:
+    - /assets/img/its-about-space/01-diagrammes-tel-1.webp
+    legende: Diagrammes
+    legende_en: Diagrams
+    logiciels: Autocad, Illustrator
+  - images:
+    - /assets/img/its-about-space/01-diagrammes-tel-2.webp
+    legende: Diagrammes
+    legende_en: Diagrams
+    logiciels: Autocad, Illustrator
+  - images:
+    - /assets/img/its-about-space/01-diagrammes-tel-3.webp
+    legende: Diagrammes
+    legende_en: Diagrams
+    logiciels: Autocad, Illustrator
 - images:
   - /assets/img/its-about-space/02-plan-masse-v2.webp
   legende: Plan masse

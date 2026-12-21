@@ -465,3 +465,16 @@ phare-scene.axo.vivant .f2 { animation: faisceau-on 1.2s ease .3s forwards, tour
 .texte-feuille .p-texte, .texte-feuille .p-corps.en { display: block; }
 .legende-couche a.pal-ligne { pointer-events: auto; color: var(--gris); text-decoration: none; border-bottom: 1px solid currentColor; }
 .legende-couche a.pal-ligne:hover { color: var(--encre); }
+/* Le Briehly : l'automne */
+main[data-effet="automne"] .ecran-titre h1, .suite b[data-effet="automne"], .automne-titre { position: relative; }
+.suite b[data-effet="automne"] { display: inline-block; }
+svg.branche { position: absolute; overflow: visible; pointer-events: none; z-index: 1; }
+svg.branche .rameau { fill: none; stroke: #4b2e22; stroke-linecap: round; }
+svg.branche .feuille-branche use { fill: currentColor; }
+svg.branche.vivante > g { animation: balance 5.5s ease-in-out infinite; }
+@keyframes balance { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.2deg); } }
+svg.feuille-morte { position: absolute; fill: currentColor; pointer-events: none; overflow: visible; }
+svg.feuille-chute { position: fixed; z-index: 45; }
+.automne-texte { position: relative; }
+.tas-feuilles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+@media (prefers-reduced-motion: reduce) { svg.branche, .tas-feuilles { display: none; } }

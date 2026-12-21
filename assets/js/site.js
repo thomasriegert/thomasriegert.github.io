@@ -841,3 +841,179 @@ addEventListener('pageshow', e => {
   if (document.fonts) document.fonts.ready.then(function () { ajuste(); });
   ajuste();
 })();
+
+/* Le Briehly : l'automne. Une branche aux feuilles rouge-orangé pousse depuis le « y » du titre (et des mentions
+   du projet en précédent / suivant), se balance et perd parfois une feuille ; sur l'écran du texte, des tas de
+   feuilles mortes entourent le texte, et le vent les balaie quand on passe au premier document. */
+(function () {
+  var main = document.querySelector('main.projet');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var page = main.dataset.effet === 'automne';
+  var cibles = [];
+  if (page) cibles.push(main.querySelector('.ecran-titre h1'));
+  main.querySelectorAll('.suite b[data-effet="automne"]').forEach(function (b) { cibles.push(b); });
+  if (!cibles.length) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var COUL = ['#a8321e', '#c2421f', '#d45a24', '#e0742b', '#b8461a', '#e6923a', '#8e2a17', '#cf5a1e'];
+  var hasard = function (a, b) { return a + Math.random() * (b - a); };
+  var au = function (t) { return t[Math.floor(Math.random() * t.length)]; };
+  var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  /* deux formes de feuilles, définies une fois */
+  var defs = document.createElementNS(NS, 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0);
+  defs.style.position = 'absolute'; defs.setAttribute('aria-hidden', 'true');
+  defs.innerHTML = '<symbol id="feuille-a" viewBox="0 0 20 30"><path d="M10 1C17 8 18 18 10 29 2 18 3 8 10 1Z"/><path d="M10 4V28" stroke="rgba(60,20,10,.35)" stroke-width="1" fill="none"/></symbol>' +
+    '<symbol id="feuille-b" viewBox="0 0 20 30"><path d="M10 1C13 5 17 5 15 9 19 10 19 14 15 15 18 18 16 22 12 21L11 29H9L8 21C4 22 2 18 5 15 1 14 1 10 5 9 3 5 7 5 10 1Z"/><path d="M10 5V28" stroke="rgba(60,20,10,.35)" stroke-width="1" fill="none"/></symbol>';
+  document.body.appendChild(defs);
+  function feuille(taille, parent) {
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'feuille-morte'); s.setAttribute('viewBox', '0 0 20 30');
+    s.style.width = taille + 'px'; s.style.height = taille * 1.5 + 'px'; s.style.color = au(COUL);
+    var u = document.createElementNS(NS, 'use'); u.setAttribute('href', Math.random() < .55 ? '#feuille-a' : '#feuille-b'); s.appendChild(u);
+    if (parent) parent.appendChild(s); return s;
+  }
+
+  /* ---- la branche ---- */
+  function branche(el) {
+    el.classList.add('automne-titre');
+    var tn = null, w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+    while ((t = w.nextNode())) if (t.data.trim()) tn = t;            // dernier morceau de texte : finit par le « y »
+    if (!tn) return;
+    var i = tn.data.replace(/\s+$/, '').length - 1;
+    var rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1);
+    var r = rg.getBoundingClientRect(), b = el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize);
+    var ox = r.right - b.left - fs * .1, oy = r.top - b.top + r.height * .42;   // le bras droit du « y »
+    var place = Math.min(innerWidth - r.right - 12, fs * 2.8);
+    var L = Math.max(place, fs * 1.3), monte = place < fs * 1.3;       // trop peu de place à droite : elle monte
+    var dx = monte ? L * .45 : L, dy = monte ? -L * .9 : -L * .32;
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'branche'); svg.setAttribute('aria-hidden', 'true');
+    var W = L * 1.6, H = L * 1.6;
+    svg.style.left = (ox - W * .2) + 'px'; svg.style.top = (oy - H * .7) + 'px'; svg.style.width = W + 'px'; svg.style.height = H + 'px';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var g = document.createElementNS(NS, 'g'); svg.appendChild(g);
+    var x0 = W * .2, y0 = H * .7;
+    g.style.transformOrigin = x0 + 'px ' + y0 + 'px';
+    var pt = function (p, q) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+    var bez = function (a, c1, c2, d, u) {
+      var m = 1 - u;
+      return [m * m * m * a[0] + 3 * m * m * u * c1[0] + 3 * m * u * u * c2[0] + u * u * u * d[0],
+              m * m * m * a[1] + 3 * m * m * u * c1[1] + 3 * m * u * u * c2[1] + u * u * u * d[1]];
+    };
+    var A = [x0, y0], D = [x0 + dx, y0 + dy], C1 = [x0 + dx * .3, y0 + dy * .05 + fs * .15], C2 = [x0 + dx * .65, y0 + dy * .9 - fs * .1];
+    var traits = [], feuilles = [];
+    var trait = function (d, ep, retard, duree) {
+      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'rameau');
+      p.style.strokeWidth = ep + 'px'; g.appendChild(p); traits.push([p, retard, duree]); return p;
+    };
+    trait('M' + pt(A) + 'C' + pt(C1) + ' ' + pt(C2) + ' ' + pt(D), fs * .055, 0, 1300);
+    var bouts = [[D, 1300]];
+    [.32, .55, .72, .88].forEach(function (u, k) {
+      var s0 = bez(A, C1, C2, D, u), haut = k % 2 === 0 ? -1 : 1, l = L * hasard(.22, .38);
+      var e = [s0[0] + l * hasard(.5, .9), s0[1] + haut * l * hasard(.4, .8)];
+      var c = [s0[0] + l * .4, s0[1] + haut * l * .1];
+      trait('M' + pt(s0) + 'Q' + pt(c) + ' ' + pt(e), fs * .03, 1300 * u, 600);
+      bouts.push([e, 1300 * u + 600]);
+      var f = bez(A, C1, C2, D, u + .06); bouts.push([[f[0], f[1]], 1300 * (u + .06)]);
+    });
+    bouts.forEach(function (bo) {                                     // quelques feuilles à chaque bout de rameau
+      var n = 1 + Math.floor(Math.random() * 3);
+      for (var k = 0; k < n; k++) {
+        var tl = fs * hasard(.2, .32), f = document.createElementNS(NS, 'use');
+        f.setAttribute('href', Math.random() < .55 ? '#feuille-a' : '#feuille-b');
+        f.setAttribute('width', tl); f.setAttribute('height', tl * 1.5);
+        f.setAttribute('x', -tl / 2); f.setAttribute('y', -tl * 1.5);
+        var fg = document.createElementNS(NS, 'g'); fg.setAttribute('class', 'feuille-branche'); fg.style.color = au(COUL);
+        fg.setAttribute('transform', 'translate(' + (bo[0][0] + hasard(-2, 2)) + ' ' + (bo[0][1] + hasard(-2, 2)) + ') rotate(' + hasard(-160, 160).toFixed(0) + ')');
+        var inner = document.createElementNS(NS, 'g'); inner.appendChild(f); fg.appendChild(inner);
+        g.appendChild(fg); feuilles.push([inner, bo[1] + hasard(0, 400), fg]);
+      }
+    });
+    el.appendChild(svg);
+    var pousse = function () {
+      traits.forEach(function (tr) {
+        var l = tr[0].getTotalLength(); tr[0].style.strokeDasharray = l; tr[0].style.strokeDashoffset = l;
+        tr[0].animate({ strokeDashoffset: [l, 0] }, { duration: tr[2], delay: tr[1], easing: 'cubic-bezier(.3, .1, .3, 1)', fill: 'forwards' });
+      });
+      feuilles.forEach(function (f) { f[0].animate({ transform: ['scale(0)', 'scale(1.15)', 'scale(1)'] }, { duration: 700, delay: f[1], easing: 'ease-out', fill: 'both' }); });
+      setTimeout(function () { svg.classList.add('vivante'); }, 1900);
+    };
+    /* elle pousse quand on la voit pour la première fois ; puis perd de temps en temps une feuille */
+    var vue = false;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !vue) { vue = true; setTimeout(pousse, 600); chute(); } }, { threshold: .5 }).observe(el);
+    async function chute() {
+      await dort(4000);
+      for (;;) {
+        await dort(hasard(7000, 13000));
+        if (!el.isConnected) return;
+        if (document.hidden) continue;
+        var f = au(feuilles), rb = f[2].getBoundingClientRect(); if (!rb.width) continue;
+        var c = feuille(rb.width * .9); c.classList.add('feuille-chute');
+        c.style.left = rb.left + 'px'; c.style.top = rb.top + 'px'; c.style.color = f[2].style.color; document.body.appendChild(c);
+        f[0].animate({ transform: ['scale(1)', 'scale(0)'] }, { duration: 150, fill: 'forwards' });
+        var h = fs * hasard(2.5, 4.5), k = [];
+        for (var j = 0; j <= 10; j++) k.push({ transform: 'translate(' + (Math.sin(j * .9) * fs * .35 + j * fs * .05).toFixed(1) + 'px,' + (h * j / 10).toFixed(1) + 'px) rotate(' + (j * 38 * (Math.random() < .5 ? 1 : -1)).toFixed(0) + 'deg)', opacity: j < 7 ? 1 : (10 - j) / 3 });
+        c.animate(k, { duration: 3200, easing: 'ease-in', fill: 'forwards' }).finished.then(function () { c.remove(); });
+        await dort(4000);
+        f[0].animate({ transform: ['scale(0)', 'scale(1)'] }, { duration: 900, easing: 'ease-out', fill: 'forwards' });   // repousse
+      }
+    }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    cibles.forEach(branche);
+    if (page) document.addEventListener('feuille', function (e) { if (e.detail.ouverte) setTimeout(function () { branche(e.detail.titre); }, 400); });
+  });
+
+  /* ---- les tas de feuilles mortes autour du texte, balayés par le vent ---- */
+  if (!page) return;
+  var ecran = main.querySelector('.ecran-texte'), doc = [].find.call(main.querySelectorAll('.ecran-doc'), function (d) { return d.offsetParent; });
+  if (!ecran) return;
+  ecran.classList.add('automne-texte');
+  var calque = document.createElement('div'); calque.className = 'tas-feuilles'; calque.setAttribute('aria-hidden', 'true'); ecran.appendChild(calque);
+  var etat = 'vide';
+  function obstacles() {
+    var b = ecran.getBoundingClientRect(), o = [];
+    ecran.querySelectorAll('dt, dd, .p-texte p, .texte-ouvrir').forEach(function (n) {
+      if (!n.offsetParent) return;
+      [].forEach.call(n.getClientRects(), function (r) { o.push([r.left - b.left - 10, r.top - b.top - 8, r.right - b.left + 10, r.bottom - b.top + 8]); });
+    });
+    return o;
+  }
+  function libre(o, x, y, m) { return !o.some(function (r) { return x + m > r[0] && x - m < r[2] && y + m > r[1] && y - m < r[3]; }); }
+  function amasse() {
+    calque.innerHTML = '';
+    var b = ecran.getBoundingClientRect(), o = obstacles(), W = b.width, H = b.height, n = 0, essais = 0, tas = [];
+    while (tas.length < 7 && essais++ < 400) {                         // des tas, là où il n'y a pas de texte, surtout en bas
+      var cx = hasard(-20, W + 20), cy = H - Math.pow(Math.random(), 1.8) * H * .95;
+      if (libre(o, cx, cy, 34)) tas.push([cx, cy]);
+    }
+    tas.forEach(function (t) {
+      var nb = 9 + Math.floor(Math.random() * 10);
+      for (var k = 0; k < nb && n < 120; k++) {
+        var x = t[0] + hasard(-1, 1) * hasard(10, 46), y = t[1] + hasard(-1, 1) * hasard(5, 18);
+        if (!libre(o, x, y, 9) || y > H - 4) continue;
+        var f = feuille(hasard(11, 20), calque); n++;
+        f.style.left = x + 'px'; f.style.top = y + 'px';
+        f.dataset.r = hasard(-180, 180).toFixed(0);
+        f.style.transform = 'translate(-50%,-50%) rotate(' + f.dataset.r + 'deg)';
+      }
+    });
+  }
+  function tombent() {                                                // les feuilles se posent doucement
+    etat = 'pose';
+    amasse();
+    [].forEach.call(calque.children, function (f, k) {
+      f.animate([{ transform: 'translate(-50%,-50%) translate(' + hasard(-30, 30) + 'px,-' + hasard(40, 90) + 'px) rotate(' + (+f.dataset.r - 120) + 'deg)', opacity: 0 },
+        { transform: 'translate(-50%,-50%) rotate(' + f.dataset.r + 'deg)', opacity: 1 }],
+        { duration: hasard(700, 1300), delay: k * 8 + hasard(0, 250), easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'both' });
+    });
+  }
+  function balaie() {                                                 // le vent les emporte vers la droite
+    etat = 'balaye';
+    [].forEach.call(calque.children, function (f) {
+      var d = innerWidth * hasard(.6, 1.1), h = hasard(-160, 40), k = [];
+      for (var j = 0; j <= 8; j++) k.push({ transform: 'translate(-50%,-50%) translate(' + (d * j * j / 64).toFixed(0) + 'px,' + (h * j / 8 + Math.sin(j * 1.3) * 12).toFixed(0) + 'px) rotate(' + (+f.dataset.r + j * hasard(40, 90)).toFixed(0) + 'deg)', opacity: j < 6 ? 1 : (8 - j) / 3 });
+      f.animate(k, { duration: hasard(900, 1600), delay: hasard(0, 350), easing: 'ease-in', fill: 'forwards' });
+    });
+  }
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting && etat !== 'pose') tombent(); }, { threshold: .55 }).observe(ecran);
+  if (doc) new IntersectionObserver(function (es) { if (es[0].isIntersecting && etat === 'pose') balaie(); }, { threshold: .35 }).observe(doc);
+  var m; addEventListener('resize', function () { clearTimeout(m); m = setTimeout(function () { if (etat === 'pose') { amasse(); } }, 200); });
+})();

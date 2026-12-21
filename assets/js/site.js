@@ -1117,8 +1117,101 @@ addEventListener('pageshow', e => {
   });
 })();
 
-/* Les Tilleuls de Jeanne : Jeanne, une petite mamie à lunettes, passe la tête par-ci par-là
-   (derrière le titre, les images, les documents) et fait coucou. Un clic sur elle : elle recommence. */
+// Le dessin de Jeanne (viewBox 0 0 160 132) : un corps commun, des bras et des accessoires selon la scène.
+var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
+  '<g class="fig" fill="none" stroke="#151514" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+  // corps : gilet, col Claudine, boutons
+  '<path fill="#fff" d="M18 132C20 106 33 93 49 89L61 89C77 93 90 106 92 132"/>' +
+  '<path d="M52.5 97L51 132M57.5 97L59 132"/>' +
+  '<circle cx="52.3" cy="108" r="1.1" fill="#151514"/><circle cx="51.8" cy="120" r="1.1" fill="#151514"/>' +
+  '<path fill="#fff" d="M49 88.5C43.5 92 44.5 99 52 97L55 94.5L58 97C65.5 99 66.5 92 61 88.5"/>' +
+  '<path d="M49.5 81.5L49.5 89M60.5 81.5L60.5 89"/>' +
+  // tête
+  '<g class="tete">' +
+  '<circle fill="#ebe8e1" cx="55" cy="32" r="7"/><path d="M52 30.8C53.2 28.2 57 28.3 57.8 31C58.3 33.2 55.8 34.6 54.6 33.2"/>' +
+  '<ellipse fill="#fff" cx="55" cy="62" rx="18.5" ry="20.5"/>' +
+  '<path fill="#ebe8e1" d="M36.2 60C34.2 44 44 37.6 55 37.6C66 37.6 75.8 44 73.8 60C72.6 55 70.6 51.6 67.6 50.4C64.6 52.4 60.6 50.4 58.6 48C56 51 50.6 52 47.4 49.6C44.2 51.8 39.4 53.6 36.2 60Z"/>' +
+  '<path d="M41 52.5C42.6 50.6 44.4 50 46 50.6M62 49.8C64.2 51 65.8 51.2 67.4 50.4" stroke-width=".9"/>' +
+  '<path d="M36.7 58.6C33.6 58.4 33.4 65.6 37 66.4M73.3 58.6C76.4 58.4 76.6 65.6 73 66.4"/>' +
+  '<circle cx="36.4" cy="69.2" r="1.3" fill="#fff"/><circle cx="73.6" cy="69.2" r="1.3" fill="#fff"/>' +
+  '<g class="joues" stroke="none" fill="#f0b9ae" opacity=".7"><circle class="joue" cx="44" cy="71" r="3.3"/><circle class="joue" cx="66" cy="71" r="3.3"/></g>' +
+  '<path class="sourcils" d="M43.4 54.6Q47 52.8 50.4 54.4M59.6 54.4Q63 52.8 66.6 54.6" stroke-width="1.1"/>' +
+  '<g class="yeux" fill="#151514" stroke="none"><ellipse class="oeil-g" cx="47" cy="62" rx="1.15" ry="1.45"/><ellipse class="oeil-d" cx="63" cy="62" rx="1.15" ry="1.45"/></g>' +
+  '<path class="yeux-rieurs" d="M44.6 63Q47 60.4 49.4 63M60.6 63Q63 60.4 65.4 63" stroke-width="1.2" style="display:none"/>' +
+  '<path class="clin" d="M60.6 62.4Q63 64.2 65.4 62.4" stroke-width="1.2" style="display:none"/>' +
+  '<circle cx="47" cy="62" r="6.2"/><circle cx="63" cy="62" r="6.2"/>' +
+  '<path d="M53.2 61.2Q55 59.4 56.8 61.2M40.8 61L36.8 59.4M69.2 61L73.2 59.4"/>' +
+  '<path d="M33.6 63.4L31.6 62.8M33.8 65.4L31.8 65.8M76.4 63.4L78.4 62.8M76.2 65.4L78.2 65.8" stroke-width=".8"/>' +
+  '<path d="M55.4 64.6Q53.4 68.6 55.8 69.6"/>' +
+  '<path class="bouche" d="M49.4 74.2Q55 79.6 60.6 74.2"/>' +
+  '<ellipse class="bouche-o" cx="55" cy="75.6" rx="2" ry="2.4" style="display:none"/>' +
+  '</g>' +
+  // bras qui fait coucou
+  '<g class="bras bras-coucou" style="display:none">' +
+  '<path fill="#fff" d="M79 114C84 100 88.5 89 92 78.5L100.6 81.4C97.6 92.6 93.8 103.8 89 116"/>' +
+  '<path d="M91 82.6L99.6 85.4" stroke-width="1"/>' +
+  '<path fill="#fff" d="M93.4 78.6C92.2 72 93.6 63.6 97 64.2C97.6 59.2 101 59 101.8 63C102.6 59 106 59.6 106 63.6C108.2 61.2 110.2 63 109.4 67.6C108.8 73.8 105.6 78.4 100.6 80.4Z"/>' +
+  '<path fill="#fff" d="M93.6 74.2C90.6 72.6 89.6 68.6 91.8 67.8C93.4 67.4 94.4 69.6 94.6 71.2"/>' +
+  '<path d="M97 64.2L97.6 70.6M101.8 63L101.6 70.2M106 63.6L105 70" stroke-width=".9"/>' +
+  '</g>' +
+  // main posée sur le cœur
+  '<g class="bras bras-moi" style="display:none">' +
+  '<path fill="#fff" d="M87 126C83 115 77 108.6 68.6 104.4L65 110.6C71.6 113 76.4 117.6 78.6 128Z"/>' +
+  '<path fill="#fff" d="M62.2 98.2C66 96.8 69.8 98.8 70.2 102.2C70.6 105.6 67.6 108 63.8 107.6C61.4 107.4 60 105.4 60.2 103.2C60.4 100.8 60.8 98.8 62.2 98.2Z"/>' +
+  '<path d="M61.6 101.2L66.6 100.2M61.4 103.8L66.8 103.2" stroke-width=".8"/>' +
+  '</g>' +
+  // bras qui montre du doigt (épaule en 84,108 ; tourné par la scène)
+  '<g class="bras bras-pointe" style="display:none"><g class="pointe-rot">' +
+  '<path fill="#fff" d="M82 103C92 102 104 101.4 112 101.8L112.6 110.2C104 110.8 92 111.6 83 113Z"/>' +
+  '<path d="M108.6 101.9L109.2 110.3" stroke-width="1"/>' +
+  '<path fill="#fff" d="M112.4 101.8C116 99.6 121.8 100.6 122.6 104C123.2 108.4 119.4 111.6 115.2 111.1C113.4 110.9 112.4 109.8 112.4 108.4Z"/>' +
+  '<path fill="#fff" d="M121.2 102.2L130.6 102C132.8 102 132.8 105.4 130.6 105.4L122.6 105.6"/>' +
+  '<path d="M116.4 105.2L119.6 105.1M116.2 107.8L119.2 107.7" stroke-width=".8"/>' +
+  '</g></g>' +
+  // deux mains qui tiennent un livre ouvert
+  '<g class="bras bras-livre" style="display:none">' +
+  '<path fill="#fff" d="M28 124C30 114 34 107 39 103L44.5 106.6C40.6 110.6 37.6 117 36.2 126Z"/>' +
+  '<path fill="#fff" d="M82 124C80 114 76 107 71 103L65.5 106.6C69.4 110.6 72.4 117 73.8 126Z"/>' +
+  '<path fill="#fff" d="M55 99.4C49 96.6 43.4 96 38.6 97.4L39.4 112.4C44.2 111 49.4 111.6 55 114.4C60.6 111.6 65.8 111 70.6 112.4L71.4 97.4C66.6 96 61 96.6 55 99.4Z"/>' +
+  '<path d="M55 99.4L55 114.4M42 101.4L51.6 103.2M42 104.6L51.6 106.4M42 107.8L49 109M58.4 103.2L68 101.4M58.4 106.4L68 104.6M58.4 109.6L65 108.4" stroke-width=".7"/>' +
+  '<path class="page" fill="#fff" d="M55 99.4C61 96.6 66.6 96 71.4 97.4L70.6 112.4C65.8 111 60.6 111.6 55 114.4Z" style="display:none"/>' +
+  '<circle fill="#fff" cx="40.4" cy="106.4" r="3.4"/><circle fill="#fff" cx="69.6" cy="106.4" r="3.4"/>' +
+  '</g>' +
+  // l'arrosoir et le pot de fleurs
+  '<g class="bras bras-arrosoir" style="display:none">' +
+  '<g class="pot"><path fill="#fff" d="M126 120L144 120L142 132L128 132Z"/><path d="M125 120L145 120" stroke-width="1.6"/>' +
+  '<g class="pousse"><path d="M135 120C134.6 114 133.4 110 131 106.6M135 120C135.6 113 137.4 109.6 140.4 107.4M135 120L135.2 110.4" stroke-width="1.1"/>' +
+  '<path fill="#fff" stroke-width=".9" d="M131 106.6C127.4 106.8 125.8 103.2 127.2 100.6C129.6 101 131.4 103.4 131 106.6Z"/>' +
+  '<path fill="#fff" stroke-width=".9" d="M140.4 107.4C141.2 103.8 144.8 102.8 146.8 104.6C145.6 107 143 108.4 140.4 107.4Z"/>' +
+  '<path fill="#fff" stroke-width=".9" d="M135.2 110.4C133.4 107.4 134.6 103.6 137.2 102.8C138.2 105.6 137.6 108.8 135.2 110.4Z"/></g></g>' +
+  '<path fill="#fff" d="M80 114C86 106 92 100 99 96.6L102.4 103C96 106.4 91 111.4 87.4 118Z"/>' +
+  '<g class="arrosoir">' +
+  '<path fill="#fff" d="M101 88.4L115.4 88.4L117.4 103.6L99 103.6Z"/>' +
+  '<path d="M103 88.4C103.4 82 113 82 113.4 88.4"/>' +
+  '<path fill="#fff" d="M116.6 95.6L128.4 87.2L129.6 88.8L117.2 99.2Z"/>' +
+  '<ellipse fill="#fff" cx="130.2" cy="87.4" rx="2.4" ry="3.2" transform="rotate(-36 130.2 87.4)"/>' +
+  '<path d="M104 93.6L112.8 93.6" stroke-width=".8"/>' +
+  '<circle fill="#fff" cx="101.6" cy="98.6" r="3.3"/>' +
+  '</g>' +
+  '<g class="gouttes" fill="#9cc6dc" stroke="#151514" stroke-width=".7">' +
+  '<path d="M0 -3C1.4 -1 2 0.4 2 1.4A2 2 0 0 1 -2 1.4C-2 0.4 -1.4 -1 0 -3Z"/>' +
+  '<path d="M0 -3C1.4 -1 2 0.4 2 1.4A2 2 0 0 1 -2 1.4C-2 0.4 -1.4 -1 0 -3Z"/>' +
+  '<path d="M0 -3C1.4 -1 2 0.4 2 1.4A2 2 0 0 1 -2 1.4C-2 0.4 -1.4 -1 0 -3Z"/>' +
+  '</g>' +
+  '</g>' +
+  // petits cœurs
+  '<g class="coeurs" fill="#e88f86" stroke="none">' +
+  '<path d="M0 2.8C-3.8 0 -4.6 -2.4 -3.2 -3.6C-2 -4.6 -0.6 -3.8 0 -2.6C0.6 -3.8 2 -4.6 3.2 -3.6C4.6 -2.4 3.8 0 0 2.8Z"/>' +
+  '<path d="M0 2.8C-3.8 0 -4.6 -2.4 -3.2 -3.6C-2 -4.6 -0.6 -3.8 0 -2.6C0.6 -3.8 2 -4.6 3.2 -3.6C4.6 -2.4 3.8 0 0 2.8Z"/>' +
+  '<path d="M0 2.8C-3.8 0 -4.6 -2.4 -3.2 -3.6C-2 -4.6 -0.6 -3.8 0 -2.6C0.6 -3.8 2 -4.6 3.2 -3.6C4.6 -2.4 3.8 0 0 2.8Z"/>' +
+  '</g>' +
+  '</g>' +
+  '</svg>';
+
+/* Les Tilleuls de Jeanne : Jeanne, petite mamie à lunettes, vient dire un mot ici et là.
+   Sur « Jeanne » : « C'est moi ! » · sous « convivial » : « Important ! » · sur le plan de situation : « J'habite ici ! »
+   · sur le plan des deux chambres : « C'est ma chambre ! » · sur les photos de maquette : « J'aime lire ! » puis
+   « T'as vu mes plantes ? ». Chaque scène a son geste. Un clic sur elle : « bisous ! ». */
 (function () {
   var main = document.querySelector('main.projet');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1126,116 +1219,265 @@ addEventListener('pageshow', e => {
   var mentions = Array.prototype.slice.call(main.querySelectorAll('.suite b[data-effet="jeanne"]'));
   if (!page && !mentions.length) return;
 
-  var DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
-    '<g fill="none" stroke="#151514" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path fill="#fff" d="M18 132C20 106 33 93 49 89L61 89C77 93 90 106 92 132"/>' +
-    '<path d="M52.5 97L51 132M57.5 97L59 132"/>' +
-    '<circle cx="52.3" cy="108" r="1.1" fill="#151514"/><circle cx="51.8" cy="120" r="1.1" fill="#151514"/>' +
-    '<path fill="#fff" d="M49 88.5C43.5 92 44.5 99 52 97L55 94.5L58 97C65.5 99 66.5 92 61 88.5"/>' +
-    '<path d="M49.5 81.5L49.5 89M60.5 81.5L60.5 89"/>' +
-    '<circle fill="#ebe8e1" cx="55" cy="32" r="7"/><path d="M52 30.8C53.2 28.2 57 28.3 57.8 31C58.3 33.2 55.8 34.6 54.6 33.2"/>' +
-    '<ellipse fill="#fff" cx="55" cy="62" rx="18.5" ry="20.5"/>' +
-    '<path fill="#ebe8e1" d="M36.2 60C34.2 44 44 37.6 55 37.6C66 37.6 75.8 44 73.8 60C72.6 55 70.6 51.6 67.6 50.4C64.6 52.4 60.6 50.4 58.6 48C56 51 50.6 52 47.4 49.6C44.2 51.8 39.4 53.6 36.2 60Z"/>' +
-    '<path d="M41 52.5C42.6 50.6 44.4 50 46 50.6M62 49.8C64.2 51 65.8 51.2 67.4 50.4" stroke-width=".9"/>' +
-    '<path d="M36.7 58.6C33.6 58.4 33.4 65.6 37 66.4M73.3 58.6C76.4 58.4 76.6 65.6 73 66.4"/>' +
-    '<circle cx="36.4" cy="69.2" r="1.3" fill="#fff"/><circle cx="73.6" cy="69.2" r="1.3" fill="#fff"/>' +
-    '<circle class="joue" cx="44" cy="71" r="3.3" fill="#f0b9ae" stroke="none" opacity=".7"/><circle class="joue" cx="66" cy="71" r="3.3" fill="#f0b9ae" stroke="none" opacity=".7"/>' +
-    '<path d="M43.4 54.6Q47 52.8 50.4 54.4M59.6 54.4Q63 52.8 66.6 54.6" stroke-width="1.1"/>' +
-    '<g class="yeux" fill="#151514" stroke="none"><ellipse cx="47" cy="62" rx="1.15" ry="1.45"/><ellipse cx="63" cy="62" rx="1.15" ry="1.45"/></g>' +
-    '<circle cx="47" cy="62" r="6.2"/><circle cx="63" cy="62" r="6.2"/>' +
-    '<path d="M53.2 61.2Q55 59.4 56.8 61.2M40.8 61L36.8 59.4M69.2 61L73.2 59.4"/>' +
-    '<path d="M33.6 63.4L31.6 62.8M33.8 65.4L31.8 65.8M76.4 63.4L78.4 62.8M76.2 65.4L78.2 65.8" stroke-width=".8"/>' +
-    '<path d="M55.4 64.6Q53.4 68.6 55.8 69.6"/><path d="M49.4 74.2Q55 79.6 60.6 74.2"/>' +
-    '<g class="bras">' +
-    '<path fill="#fff" d="M79 114C84 100 88.5 89 92 78.5L100.6 81.4C97.6 92.6 93.8 103.8 89 116"/>' +
-    '<path d="M91 82.6L99.6 85.4" stroke-width="1"/>' +
-    '<path fill="#fff" d="M93.4 78.6C92.2 72 93.6 63.6 97 64.2C97.6 59.2 101 59 101.8 63C102.6 59 106 59.6 106 63.6C108.2 61.2 110.2 63 109.4 67.6C108.8 73.8 105.6 78.4 100.6 80.4Z"/>' +
-    '<path fill="#fff" d="M93.6 74.2C90.6 72.6 89.6 68.6 91.8 67.8C93.4 67.4 94.4 69.6 94.6 71.2"/>' +
-    '<path d="M97 64.2L97.6 70.6M101.8 63L101.6 70.2M106 63.6L105 70" stroke-width=".9"/>' +
-    '</g></g>' +
-    '<text class="bulle" x="113" y="62" font-family="\'Crimson Pro\', Georgia, serif" font-style="italic" font-size="15" fill="#151514">coucou !</text>' +
-    '</svg>';
-
   var cadre = document.createElement('div');
   cadre.className = 'jeanne'; cadre.setAttribute('aria-hidden', 'true');
-  cadre.innerHTML = DESSIN;
+  cadre.innerHTML = JEANNE_DESSIN;
   document.body.appendChild(cadre);
-  var svg = cadre.querySelector('svg'), bras = svg.querySelector('.bras'), yeux = svg.querySelector('.yeux'), bulle = svg.querySelector('.bulle');
-  var occupee = false, dernierDefil = 0;
-  addEventListener('scroll', function () { dernierDefil = performance.now(); }, { passive: true });
+  var bulle = document.createElement('div'); bulle.className = 'jeanne-bulle'; bulle.setAttribute('aria-hidden', 'true'); document.body.appendChild(bulle);
+  var svg = cadre.querySelector('svg'), fig = svg.querySelector('.fig');
+  var $ = function (s) { return svg.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(svg.querySelectorAll(s)); };
   var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var hasard = function (a, b) { return a + Math.random() * (b - a); };
+  var fini = function (a) { return a && a.finished ? a.finished.catch(function () {}) : dort(0); };
+  var vis = function (el, v) { if (el) el.style.display = v ? '' : 'none'; };
+  var C = { x: 0, y: 0, W: 0, H: 0 };                       // le cadre, en px de la page
 
-  function fini(a) { return a && a.finished ? a.finished.catch(function () {}) : dort(0); }
-  async function coucou(texte) {
-    bulle.textContent = texte || 'coucou !';
-    var b = bulle.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.12)', offset: .7 }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
-    yeux.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 220, delay: 380 });
-    await fini(bras.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(0)' }],
-      { duration: 1500, easing: 'ease-in-out' }));
-    await dort(250);
-    bulle.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
-    void b;
+  function neutre() {
+    $$('.bras').forEach(function (b) { vis(b, false); });
+    vis($('.yeux'), true); vis($('.oeil-d'), true); vis($('.yeux-rieurs'), false); vis($('.clin'), false);
+    vis($('.bouche'), true); vis($('.bouche-o'), false); vis($('.page'), false);
+    $$('.coeurs path, .gouttes path').forEach(function (p) { p.style.opacity = 0; });
+    svg.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    $('.pointe-rot').setAttribute('transform', '');
+    $('.yeux').setAttribute('transform', ''); $('.sourcils').setAttribute('transform', '');
+    $('.arrosoir').setAttribute('transform', ''); $('.pousse').style.transform = 'scale(0)';
+    fig.style.transform = '';
   }
-  // Jeanne sort de derrière un bord horizontal (le haut d'une image, d'un mot), à l'abscisse x (px, page)
-  async function apparait(x, y, haut) {
-    if (occupee) return; occupee = true;
-    var H = haut, W = H * 160 / 132;
-    cadre.style.width = W + 'px'; cadre.style.height = H + 'px';
-    cadre.style.left = (x - W * 0.34) + 'px'; cadre.style.top = (y - H) + 'px';
+  function placer(x, y, H, sens) {                            // x, y : coin haut gauche (px de la page)
+    C = { x: x, y: y, W: H * 160 / 132, H: H };
+    cadre.style.left = x + 'px'; cadre.style.top = y + 'px'; cadre.style.width = C.W + 'px'; cadre.style.height = H + 'px';
+    svg.style.transform = sens === 'gauche' ? 'translateX(100%)' : 'translateY(100%)';
     cadre.classList.add('visible');
-    await fini(svg.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(4%)', offset: .8 }, { transform: 'translateY(7%)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
-    await coucou();
-    await dort(350);
-    await fini(svg.animate([{ transform: 'translateY(7%)' }, { transform: 'translateY(100%)' }], { duration: 480, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
-    cadre.classList.remove('visible');
-    occupee = false;
   }
-  svg.addEventListener('click', function () { if (occupee) coucou('bisous !'); });
-
-  var taille = function () { return Math.max(58, Math.min(112, innerHeight * 0.11)); };
-  var entete = function () { var e = document.querySelector('.entete'); return e ? e.getBoundingClientRect().bottom : 0; };
-  // hauteur possible au-dessus d'un bord : sans passer sous l'en-tête
-  var place = function (o) { var H = taille() * (o.mot ? 0.8 : 1); return Math.min(H, o.y - entete() - 6); };
-  var dansVue = function (o) { return o.y < innerHeight * 0.92 && o.x > 30 && o.x < innerWidth - 30 && place(o) >= 44; };
-  // les bords d'où elle peut sortir, sur l'écran visible
-  function bords() {
-    var b = [];
-    var h1 = main.querySelector('.ecran-titre h1');
-    if (page && h1) {
-      var w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), t;
-      while ((t = w.nextNode())) {
-        var i = t.data.indexOf('Jeanne');
-        if (i >= 0) {
-          var rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + 6);
-          var r = rg.getBoundingClientRect(), fs = parseFloat(getComputedStyle(h1).fontSize);
-          b.push({ x: r.left + r.width * hasard(.35, .65), y: r.top + fs * .2, mot: true });
-        }
-      }
-    }
-    if (page) main.querySelectorAll('#hero, .ecran-doc .imgs img, .ecran-doc video.film').forEach(function (img) {
-      var r = img.getBoundingClientRect();
-      if (r.width > 140 && img.getClientRects().length) b.push({ x: r.left + r.width * hasard(.15, .85), y: r.top });
+  var pt = function (u, v) { return [C.x + u / 160 * C.W, C.y + v / 132 * C.H]; };  // unités du dessin -> px de la page
+  async function dit(texte, u, v, ancre, duree) {
+    var p = pt(u, v);
+    bulle.textContent = texte;
+    bulle.style.fontSize = Math.max(15, C.H * 0.16) + 'px';
+    bulle.classList.add('visible');
+    var w = bulle.offsetWidth, h = bulle.offsetHeight, k = ancre === 'fin' ? 1 : ancre === 'milieu' ? .5 : 0;
+    bulle.style.left = (p[0] - w * k) + 'px'; bulle.style.top = (p[1] - h / 2) + 'px';
+    bulle.style.transformOrigin = (k * 100) + '% 60%';
+    var a = bulle.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    await dort(duree || 1600);
+    await fini(bulle.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
+    a.cancel(); bulle.classList.remove('visible');
+  }
+  function cligne(delai) { return $('.yeux').animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 200, delay: delai || 0 }); }
+  function coeurs(u, v, n) {                                 // des petits cœurs qui montent
+    $$('.coeurs path').slice(0, n || 3).forEach(function (c, i) {
+      var dx = (i - 1) * 9;
+      c.animate([{ transform: 'translate(' + u + 'px,' + v + 'px) scale(0)', opacity: 1 },
+        { transform: 'translate(' + (u + dx * .5) + 'px,' + (v - 10) + 'px) scale(1.1)', opacity: 1, offset: .35 },
+        { transform: 'translate(' + (u + dx) + 'px,' + (v - 26) + 'px) scale(.8)', opacity: 1, offset: .9 },
+        { transform: 'translate(' + (u + dx) + 'px,' + (v - 30) + 'px) scale(0)', opacity: 1 }],
+        { duration: 1300, delay: i * 180, easing: 'ease-out', fill: 'both' });
     });
-    mentions.forEach(function (m) { var r = m.getBoundingClientRect(); if (r.width) b.push({ x: r.left + r.width * hasard(.3, .7), y: r.top + 4, mot: true }); });
-    return b.filter(dansVue);
   }
-  async function boucle() {
-    await dort(page ? 1600 : 2500);
-    var premier = true;
-    for (;;) {
-      if (!document.hidden && performance.now() - dernierDefil > 1200 && !occupee) {
-        var b = bords();
-        if (b.length) {
-          var o = premier && b[0].mot ? b[0] : b[Math.floor(Math.random() * b.length)];
-          premier = false;
-          await apparait(o.x + scrollX, o.y + scrollY, place(o));
-          await dort(hasard(9000, 16000));
-          continue;
-        }
-      }
-      await dort(900);
+  async function monte(dur) {
+    await fini(svg.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(4%)', offset: .8 }, { transform: 'translateY(7%)' }], { duration: dur || 650, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
+  }
+  async function descend() {
+    await fini(svg.animate([{ transform: getComputedStyle(svg).transform }, { transform: 'translateY(100%)' }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
+    cadre.classList.remove('visible');
+  }
+  var taille = function () { return Math.max(64, Math.min(124, innerHeight * 0.13)); };
+  var entete = function () { var e = document.querySelector('.entete'); return e ? e.getBoundingClientRect().bottom : 0; };
+  var rect = function (el) { var r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, top: r.top }; };
+  function rectMot(racine, mot) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), t;
+    while ((t = w.nextNode())) {
+      var i = t.data.indexOf(mot);
+      if (i >= 0 && t.parentNode.getClientRects().length) { var rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + mot.length); var r = rg.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, top: r.top, el: t.parentNode }; }
     }
+    return null;
   }
-  boucle();
+
+  /* ---------- les scènes ---------- */
+  var S = {};
+  // « C'est moi ! » : elle sort de derrière son prénom, la main sur le cœur, et sautille
+  S.moi = async function (r, fs) {
+    var H = Math.min(taille() * 0.85, r.top + fs * .2 - entete() - 6);
+    if (H < 46) return;
+    placer(r.x + r.w / 2 - 0.34 * H * 160 / 132, r.y + fs * .2 - H, H);
+    neutre(); vis($('.bras-moi'), true);
+    await monte();
+    vis($('.yeux'), false); vis($('.yeux-rieurs'), true);
+    svg.animate([{ transform: 'translateY(7%)' }, { transform: 'translateY(-3%)' }, { transform: 'translateY(7%)' }, { transform: 'translateY(0%)' }, { transform: 'translateY(7%)' }], { duration: 760, easing: 'ease-in-out', fill: 'forwards' });
+    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 700, iterations: 2 }); });
+    await dit("C'est moi !", 82, 46, 'debut', 1700);
+    vis($('.yeux'), true); vis($('.yeux-rieurs'), false);
+    await descend();
+  };
+  // « Important ! » : sous le mot, elle le montre du doigt en tapotant, les sourcils levés
+  S.important = async function (r) {
+    var H = taille() * 0.9, W = H * 160 / 132;
+    placer(r.x + r.w * 0.55 - 92 / 160 * W, r.y + r.h + 3 - 60 / 132 * H, H);
+    neutre(); vis($('.bras-pointe'), true);
+    $('.pointe-rot').setAttribute('transform', 'rotate(-72 84 108)');
+    await monte(560);
+    $('.sourcils').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-2.6px)' }], { duration: 200, fill: 'forwards' });
+    vis($('.bouche'), false); vis($('.bouche-o'), true);
+    var tape = $('.bras-pointe').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(1.2px,-4px)' }, { transform: 'translate(0,0)' }], { duration: 260, iterations: 4, easing: 'ease-in-out' });
+    var d = dit('Important !', 30, 58, 'fin', 1500);
+    bulle.animate([{ rotate: '0deg' }, { rotate: '-5deg' }, { rotate: '4deg' }, { rotate: '0deg' }], { duration: 400, delay: 250 });
+    await d; tape.cancel();
+    vis($('.bouche'), true); vis($('.bouche-o'), false);
+    await descend();
+  };
+  // « J'habite ici ! » : une épingle en cœur tombe sur la résidence, elle surgit à côté et la montre
+  S.habite = async function (img) {
+    var r = rect(img), bx = r.x + r.w * 0.535, by = r.y + r.h * 0.49;
+    var pin = document.createElement('div'); pin.className = 'jeanne-epingle';
+    pin.innerHTML = '<svg viewBox="0 0 24 32"><path d="M12 31C12 31 2.4 19.6 2.4 11.8A9.6 9.6 0 0 1 21.6 11.8C21.6 19.6 12 31 12 31Z" fill="#fff" stroke="#151514" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M12 16.4C8.6 13.8 7.8 11.6 9 10.4C10 9.4 11.4 10 12 11.2C12.6 10 14 9.4 15 10.4C16.2 11.6 15.4 13.8 12 16.4Z" fill="#e88f86"/></svg>';
+    var ph = Math.max(26, taille() * 0.32);
+    pin.style.width = ph * 24 / 32 + 'px'; pin.style.height = ph + 'px'; pin.style.left = (bx - ph * 12 / 32) + 'px'; pin.style.top = (by - ph) + 'px';
+    document.body.appendChild(pin);
+    await fini(pin.animate([{ transform: 'translateY(-' + (ph * 3) + 'px)' }, { transform: 'translateY(0) scale(1.1,.86)', offset: .62 }, { transform: 'translateY(-' + ph * .3 + 'px)', offset: .8 }, { transform: 'translateY(0)' }], { duration: 700, easing: 'ease-in' }));
+    var H = taille() * 0.82, W = H * 160 / 132;
+    placer(bx - ph * 0.5 - 132 / 160 * W, by - 92 / 132 * H, H);
+    neutre(); vis($('.bras-pointe'), true);
+    $('.pointe-rot').setAttribute('transform', 'rotate(10 84 108)');
+    await monte(600);
+    cligne(200);
+    pin.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2, easing: 'ease-in-out' });
+    coeurs(55, 22, 2);
+    await dit("J'habite ici !", 62, 10, 'milieu', 1800);
+    await descend();
+    await fini(pin.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' }));
+    pin.remove();
+  };
+  // « C'est ma chambre ! » : elle sort de derrière le plan par la gauche, penchée, et envoie un cœur dans sa chambre
+  S.chambre = async function (img) {
+    var r = rect(img), rx = r.x + r.w * 0.27, ry = r.y + r.h * 0.5;
+    var H = taille(), W = H * 160 / 132;
+    var cote = r.x - scrollX > W * 0.95;
+    neutre(); vis($('.bras-pointe'), true);
+    if (cote) {
+      placer(r.x - W, ry - 104 / 132 * H, H, 'gauche');
+      $('.pointe-rot').setAttribute('transform', 'rotate(-4 84 108)');
+      fig.style.transformOrigin = '55px 132px';
+      await fini(svg.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(-4%)', offset: .8 }, { transform: 'translateX(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
+      fig.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(7deg)' }], { duration: 400, fill: 'forwards', easing: 'ease-out' });
+    } else {
+      placer(rx - 120 / 160 * W, r.y - H, H);
+      $('.pointe-rot').setAttribute('transform', 'rotate(62 84 108)');
+      await monte();
+    }
+    cligne(100);
+    // un cœur part du doigt et va se poser dans la chambre
+    var depart = cote ? pt(133, 100) : pt(104, 128);
+    var c = document.createElement('div'); c.className = 'jeanne-coeur';
+    c.innerHTML = '<svg viewBox="-5 -5 10 9"><path d="M0 2.8C-3.8 0 -4.6 -2.4 -3.2 -3.6C-2 -4.6 -0.6 -3.8 0 -2.6C0.6 -3.8 2 -4.6 3.2 -3.6C4.6 -2.4 3.8 0 0 2.8Z" fill="#e88f86"/></svg>';
+    var cs = Math.max(14, H * 0.16); c.style.width = cs + 'px'; c.style.height = cs + 'px'; c.style.left = (depart[0] - cs / 2) + 'px'; c.style.top = (depart[1] - cs / 2) + 'px';
+    document.body.appendChild(c);
+    var dx = rx - depart[0], dy = ry - depart[1];
+    c.animate([{ transform: 'translate(0,0) scale(0)' }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 40) + 'px) scale(1)', offset: .5 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.5)', offset: .85 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.2)' }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' });
+    await dit("C'est ma chambre !", 55, 12, 'milieu', 1900);
+    c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.2)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0)' }], { duration: 250, fill: 'forwards' }).finished.then(function () { c.remove(); });
+    if (cote) {
+      fig.animate([{ transform: 'rotate(7deg)' }, { transform: 'rotate(0deg)' }], { duration: 250, fill: 'forwards' });
+      await fini(svg.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: 460, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
+      cadre.classList.remove('visible');
+    } else await descend();
+  };
+  // « J'aime lire ! » : elle lit, tourne deux pages, lève les yeux, et des cœurs s'envolent
+  S.lire = async function (img) {
+    var r = rect(img), H = taille(), W = H * 160 / 132;
+    placer(r.x + r.w * 0.3 - 55 / 160 * W, r.y - H, H);
+    neutre(); vis($('.bras-livre'), true);
+    $('.yeux').setAttribute('transform', 'translate(0 1.8)');
+    await monte(700);
+    var page = $('.page'); vis(page, true);
+    for (var k = 0; k < 2; k++) {
+      await fini(page.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }], { duration: 520, easing: 'ease-in-out', fill: 'forwards' }));
+      await dort(380);
+    }
+    vis(page, false);
+    $('.yeux').setAttribute('transform', '');
+    cligne(150);
+    vis($('.yeux'), false); vis($('.yeux-rieurs'), true);
+    coeurs(76, 44, 3);
+    await dit("J'aime lire !", 80, 40, 'debut', 1700);
+    vis($('.yeux'), true); vis($('.yeux-rieurs'), false);
+    await descend();
+  };
+  // « T'as vu mes plantes ? » : elle arrose, la pousse grandit dans le pot, et elle fait un clin d'œil
+  S.plantes = async function (img) {
+    var r = rect(img), H = taille(), W = H * 160 / 132;
+    placer(r.x + r.w * 0.62 - 70 / 160 * W, r.y - H, H);
+    neutre(); vis($('.bras-arrosoir'), true);
+    await monte(650);
+    await fini($('.arrosoir').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(24deg)' }], { duration: 420, easing: 'ease-out', fill: 'forwards' }));
+    $$('.gouttes path').forEach(function (g, i) {
+      g.animate([{ transform: 'translate(131px,91px) scale(.6)', opacity: 1 }, { transform: 'translate(135px,116px) scale(1)', opacity: 1, offset: .92 }, { transform: 'translate(135px,118px) scale(0)', opacity: 1 }],
+        { duration: 620, delay: i * 210, iterations: 3, easing: 'ease-in', fill: 'both' });
+    });
+    $('.pousse').animate([{ transform: 'scale(0)' }, { transform: 'scale(1.08)', offset: .8 }, { transform: 'scale(1)' }], { duration: 1500, delay: 300, easing: 'ease-out', fill: 'forwards' });
+    await dort(1700);
+    $('.arrosoir').animate([{ transform: 'rotate(24deg)' }, { transform: 'rotate(0deg)' }], { duration: 300, fill: 'forwards' });
+    vis($('.oeil-d'), false); vis($('.clin'), true);
+    await dit('T\u2019as vu mes plantes ?', 30, 24, 'fin', 1900);
+    vis($('.oeil-d'), true); vis($('.clin'), false);
+    await descend();
+  };
+  // « coucou ! » : sur les mentions des pages voisines
+  S.coucou = async function (r) {
+    var H = Math.min(taille() * 0.7, r.top - entete() - 6);
+    if (H < 44) return;
+    placer(r.x + r.w / 2 - 0.34 * H * 160 / 132, r.y + 4 - H, H);
+    neutre(); vis($('.bras-coucou'), true);
+    await monte();
+    var b = $('.bras-coucou'); b.style.transformBox = 'view-box'; b.style.transformOrigin = '86px 113px';
+    b.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(0)' }], { duration: 1500, easing: 'ease-in-out' });
+    cligne(380);
+    await dit('coucou !', 110, 62, 'debut', 1500);
+    await descend();
+  };
+
+  /* ---------- quand : chaque scène se joue quand son écran est posé, une fois par passage ---------- */
+  var file = Promise.resolve(), occupee = false, dernierDefil = 0;
+  addEventListener('scroll', function () { dernierDefil = performance.now(); }, { passive: true });
+  async function calme() { while (performance.now() - dernierDefil < 700 || document.hidden) await dort(200); }
+  function jouer(nom, arg, encoreVisible) {
+    file = file.then(async function () {
+      await calme(); await dort(250);
+      if (encoreVisible && !encoreVisible()) return;
+      occupee = true;
+      try { await S[nom].apply(null, typeof arg === 'function' ? arg() : [arg]); } catch (e) { cadre.classList.remove('visible'); }
+      occupee = false;
+    });
+    return file;
+  }
+  function surveiller(el, nom, arg, delai) {
+    var joue = false, dansVue = false;
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      if (e.intersectionRatio === 0) { joue = false; dansVue = false; return; }
+      dansVue = e.intersectionRatio >= 0.6;
+      if (dansVue && !joue) {
+        joue = true;
+        setTimeout(function () { jouer(nom, arg, function () { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && el.getClientRects().length; }); }, delai || 1300);
+      }
+    }, { threshold: [0, 0.6] }).observe(el);
+  }
+  if (page) {
+    var h1 = main.querySelector('.ecran-titre h1');
+    if (h1) surveiller(h1, 'moi', function () { var r = rectMot(h1, 'Jeanne'); return r ? [r, parseFloat(getComputedStyle(h1).fontSize)] : [null]; }, 1200);
+    var texte = main.querySelector('.ecran-texte');
+    if (texte) surveiller(texte, 'important', function () { return [rectMot(texte, 'convivial')]; }, 1500);
+    document.addEventListener('feuille', function (e) {
+      if (e.detail.ouverte) setTimeout(function () { jouer('important', function () { return [rectMot(e.detail.feuille, 'convivial')]; }); }, 900);
+    });
+    var regles = [['01-plan-de-situation', 'habite'], ['04-plan-deux-chambres', 'chambre'], ['05-maquette-chambre', 'lire'], ['06-maquette-fenetre', 'plantes']];
+    main.querySelectorAll('.ecran-doc .imgs img').forEach(function (img) {
+      regles.forEach(function (rg) { if ((img.currentSrc || img.src).indexOf(rg[0]) >= 0 || (img.getAttribute('src') || '').indexOf(rg[0]) >= 0) surveiller(img, rg[1], img, rg[1] === 'plantes' ? 1600 : 1300); });
+    });
+  }
+  mentions.forEach(function (m) { surveiller(m, 'coucou', function () { return [rect(m)]; }, 900); });
+  svg.addEventListener('click', function () {
+    if (!occupee) return;
+    coeurs(55, 20, 3); cligne(0);
+  });
 })();

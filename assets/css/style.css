@@ -485,11 +485,11 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .ecran-doc .diag-anim { width: 100%; height: 100cqh; position: relative; }
 .diag-anim noscript img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Tilleuls : la lettrine du « T » (voir site.js) */
-lettrine-t { --lt-h: 1.1465; --lt-w: .5596; display: inline-flex; align-items: flex-end; height: calc(var(--lt-h) * 1em + .16em); width: calc(var(--lt-w) * 1em); margin-right: .03em; vertical-align: baseline; font-style: normal; letter-spacing: 0; }
-lettrine-t .lt-lettre { position: relative; display: inline-block; line-height: 1; }
-lettrine-t .lt-lettre.lt-prete { color: transparent; }
-lettrine-t .lt-svg { position: absolute; left: 0; top: calc(.8408em - var(--lt-h) * 1em); width: calc(1.155 * 1em); height: calc(var(--lt-h) * 1em); overflow: visible; pointer-events: none; }
-.lt-svg .lt-corps { fill: var(--encre, #151514); }
-.lt-svg .lt-contour, .lt-svg .lt-interieur, .lt-svg .lt-gravure path { fill: none; stroke: var(--encre, #151514); stroke-linejoin: round; stroke-linecap: round; }
-.lt-svg .lt-gravure path.lt-f { fill: #fff; }
+/* Les Tilleuls : le « T » devient un tilleul (voir site.js) */
+tilleul-t { display: inline-flex; align-items: flex-end; height: 1.76em; width: .5596em; margin-right: .01em; vertical-align: baseline; font-style: normal; letter-spacing: 0; }
+tilleul-t .ti-lettre { position: relative; display: inline-block; line-height: 1; }
+tilleul-t .ti-lettre.ti-prete { color: transparent; }
+tilleul-t .ti-svg { position: absolute; left: 0; top: calc(.8408em - 1.6em); width: .5596em; height: 1.6em; overflow: visible; pointer-events: none; }
+.ti-svg .ti-corps { fill: var(--encre, #151514); }
+.ti-svg .ti-contour, .ti-svg .ti-branche, .ti-svg .ti-couronne, .ti-svg .ti-fin { fill: none; stroke: var(--encre, #151514); stroke-linecap: round; stroke-linejoin: round; }
+.ti-svg .ti-feuille { fill: #fff; }

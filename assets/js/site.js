@@ -1117,38 +1117,35 @@ addEventListener('pageshow', e => {
   });
 })();
 
-/* Tilleuls : la lettrine. Le « T » du titre grandit, s'élargit en une lettre d'apparat (barre recourbée en crochets,
-   fût large, empattement évasé), se vide pour ne garder que son contour, puis se grave de l'intérieur :
-   second filet, rinceau de tilleul dans le fût (feuilles en cœur, petite fleur), volutes dans la barre. */
+/* Les Tilleuls : le « T » devient un tilleul. La lettre grandit en tronc et en deux maîtresses branches,
+   se vide pour n'en garder que le trait, puis la ramure pousse, le houppier se dessine en festons
+   et quelques feuilles en cœur pendent dessous. Ensuite l'arbre se balance à peine. */
 (function () {
   var main = document.querySelector('main.projet');
   if (!main) return;
   var cibles = [];
-  if (main.dataset.effet === 'lettrine') cibles.push([main.querySelector('.ecran-titre h1'), true]);
-  main.querySelectorAll('.suite b[data-effet="lettrine"]').forEach(function (b) { cibles.push([b, false]); });
-  if (!cibles.length && main.dataset.effet !== 'lettrine') return;
+  if (main.dataset.effet === 'tilleul') cibles.push([main.querySelector('.ecran-titre h1'), true]);
+  main.querySelectorAll('.suite b[data-effet="tilleul"]').forEach(function (b) { cibles.push([b, false]); });
+  if (!cibles.length && main.dataset.effet !== 'tilleul') return;
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NS = 'http://www.w3.org/2000/svg', D = null, attente = [];
   var src = (document.querySelector('script[src*="site.js"]') || {}).src || '';
-  var url = src.replace(/js\/site\.js.*$/, 'data/lettrine-t.json');
-  fetch(url).then(function (r) { return r.json(); }).then(function (d) { D = d; attente.forEach(function (f) { f(); }); attente = []; });
+  fetch(src.replace(/js\/site\.js.*$/, 'data/tilleul.json')).then(function (r) { return r.json(); })
+    .then(function (d) { D = d; attente.forEach(function (f) { f(); }); attente = []; });
 
   var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var pr = function (t, a, b) { return cl((t - a) / (b - a)); };
   var ez = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-  var BASE = 0.8408;                                   // ligne de base dans une ligne de hauteur 1em (Crimson Pro)
 
   function poser(el, grand) {
-    if (!el || el.querySelector('lettrine-t')) return;
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tn;
-    while ((tn = w.nextNode())) if (/\S/.test(tn.data)) break;
-    if (!tn) return;
-    var i = tn.data.search(/\S/);
-    if (tn.data[i] !== 'T') return;
+    if (!el || el.querySelector('tilleul-t')) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tn, i = -1;
+    while ((tn = w.nextNode())) { i = tn.data.search(/T/); if (i >= 0) break; }
+    if (!tn || i < 0) return;
     var reste = tn.splitText(i); reste.data = reste.data.slice(1);
-    var l = document.createElement('lettrine-t');
-    l.className = grand ? 'lt-grand' : 'lt-petit';
-    var lettre = document.createElement('span'); lettre.className = 'lt-lettre'; lettre.textContent = 'T';
+    var l = document.createElement('tilleul-t');
+    l.className = grand ? 'ti-grand' : 'ti-petit';
+    var lettre = document.createElement('span'); lettre.className = 'ti-lettre'; lettre.textContent = 'T';
     l.appendChild(lettre);
     el.insertBefore(l, reste);
     var go = function () { construire(l, lettre, grand); };
@@ -1156,56 +1153,74 @@ addEventListener('pageshow', e => {
   }
 
   function construire(l, lettre, grand) {
-    var avecOrn = grand;
-    l.style.setProperty('--lt-h', (D.h / 1000).toFixed(4));
-    l.style.setProperty('--lt-w', (D.adv / 1000).toFixed(4));
     var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'lt-svg'); svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('viewBox', '0 ' + (-D.h).toFixed(1) + ' ' + D.w.toFixed(1) + ' ' + D.h.toFixed(1));
-    var id = 'lt' + Math.random().toString(36).slice(2, 7);
-    svg.innerHTML = '<defs><clipPath id="' + id + '"><rect x="-50" y="' + (-D.h - 60) + '" width="' + (D.w + 100) + '" height="' + (D.h + 120) + '"/></clipPath></defs>' +
-      '<path class="lt-corps" clip-path="url(#' + id + ')"/><path class="lt-contour"/><path class="lt-interieur" d="' + D.inner + '"/>' +
-      '<g class="lt-gravure">' + (avecOrn ? D.orn.map(function (d, k) { return '<path' + (D.feuilles.indexOf(k) >= 0 ? ' class="lt-f"' : '') + ' d="' + d + '"/>'; }).join('') : '') + '</g>';
+    svg.setAttribute('class', 'ti-svg'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 ' + (-D.h) + ' ' + (D.adv).toFixed(1) + ' ' + D.h);
+    var id = 'ti' + Math.random().toString(36).slice(2, 7);
+    var h = '<defs><clipPath id="' + id + '"><rect x="-200" y="' + (-D.h - 60) + '" width="1200" height="' + (D.h + 120) + '"/></clipPath></defs>';
+    h += '<g class="ti-arbre">';
+    h += '<path class="ti-corps" clip-path="url(#' + id + ')"/><path class="ti-contour"/>';
+    h += D.ecorce.map(function (d) { return '<path class="ti-fin ti-ecorce" d="' + d + '"/>'; }).join('');
+    h += '<g class="ti-cime">';
+    h += D.branches.map(function (b) { return '<path class="ti-branche" data-w="' + b.w + '" data-t="' + b.t + '" d="' + b.d + '"/>'; }).join('');
+    h += '<path class="ti-couronne" d="' + D.couronne + '"/>';
+    h += D.masses.map(function (d) { return '<path class="ti-fin ti-masse" d="' + d + '"/>'; }).join('');
+    h += D.feuilles.map(function (d) { return '<path class="ti-fin ti-feuille" d="' + d + '"/>'; }).join('');
+    h += '</g></g>';
+    svg.innerHTML = h;
     lettre.appendChild(svg);
-    lettre.classList.add('lt-prete');
-    var corps = svg.querySelector('.lt-corps'), contour = svg.querySelector('.lt-contour'), inter = svg.querySelector('.lt-interieur');
-    var essuie = svg.querySelector('clipPath rect'), gravures = Array.prototype.slice.call(svg.querySelectorAll('.lt-gravure path'));
-    var Lin = inter.getTotalLength(), Lg = gravures.map(function (p) { return p.getTotalLength(); });
-    var N = D.font.length, P = new Array(N);
+    lettre.classList.add('ti-prete');
+    var corps = svg.querySelector('.ti-corps'), contour = svg.querySelector('.ti-contour'), essuie = svg.querySelector('clipPath rect');
+    var cime = svg.querySelector('.ti-cime');
+    var traits = [];
+    function ajoute(sel, t0, dur) { svg.querySelectorAll(sel).forEach(function (p, k) { traits.push({ p: p, L: p.getTotalLength(), t0: typeof t0 === 'function' ? t0(p, k) : t0 + k * 0.12, dur: dur }); }); }
+    ajoute('.ti-ecorce', 2.6, 0.7);
+    ajoute('.ti-branche', function (p) { return 2.8 + (+p.dataset.t) * 0.42 + Math.random() * 0.18; }, 0.75);
+    ajoute('.ti-couronne', 4.2, 1.8);
+    ajoute('.ti-masse', 5.4, 0.7);
+    ajoute('.ti-feuille', 5.7, 0.6);
+    var N = D.font.length;
     function epaisseurs() {
-      var fs = parseFloat(getComputedStyle(l).fontSize) || 40, u = 1000 / fs;   // unités du dessin par pixel
-      contour.style.strokeWidth = (1.35 * u).toFixed(1);
-      inter.style.strokeWidth = (0.85 * u).toFixed(1);
-      gravures.forEach(function (p) { p.style.strokeWidth = (0.8 * u).toFixed(1); });
+      var fs = parseFloat(getComputedStyle(l).fontSize) || 40, u = 1000 / fs, k = grand ? 1 : 0.8;
+      contour.style.strokeWidth = (1.3 * k * u).toFixed(1);
+      svg.querySelectorAll('.ti-branche').forEach(function (p) { p.style.strokeWidth = (Math.max(0.55, +p.dataset.w * 0.62) * k * u).toFixed(1); });
+      svg.querySelector('.ti-couronne').style.strokeWidth = (1.1 * k * u).toFixed(1);
+      svg.querySelectorAll('.ti-fin').forEach(function (p) { p.style.strokeWidth = (0.7 * k * u).toFixed(1); });
     }
     epaisseurs(); addEventListener('resize', epaisseurs);
     function forme(g) {
-      var d = '', L = 0, px = 0, py = 0;
+      var d = '', L = 0, px = 0, py = 0, x0 = 0, y0 = 0;
       for (var k = 0; k < N; k++) {
-        var x = D.font[k][0] + (D.design[k][0] - D.font[k][0]) * g, y = D.font[k][1] + (D.design[k][1] - D.font[k][1]) * g;
+        var x = D.font[k][0] + (D.arbre[k][0] - D.font[k][0]) * g, y = D.font[k][1] + (D.arbre[k][1] - D.font[k][1]) * g;
         d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-        if (k) L += Math.hypot(x - px, y - py); px = x; py = y;
+        if (k) L += Math.hypot(x - px, y - py); else { x0 = x; y0 = y; }
+        px = x; py = y;
       }
-      L += Math.hypot(D.font[0][0] + (D.design[0][0] - D.font[0][0]) * g - px, D.font[0][1] + (D.design[0][1] - D.font[0][1]) * g - py);
-      return { d: d + 'Z', L: L };
+      return { d: d + 'Z', L: L + Math.hypot(x0 - px, y0 - py) };
     }
     function trace(p, L, v) { p.style.strokeDasharray = L.toFixed(1) + ' ' + (L + 10).toFixed(1); p.style.strokeDashoffset = (L * (1 - v)).toFixed(1); p.style.visibility = v > 0 ? 'visible' : 'hidden'; }
+    var fin = 0; traits.forEach(function (o) { fin = Math.max(fin, o.t0 + o.dur); });
     function image(t) {
-      var g = ez(pr(t, 0.5, 2.1));
-      l.style.setProperty('--lt-w', ((D.adv + (D.w - D.adv) * g) / 1000).toFixed(4));
-      var f = forme(g);
+      var g = ez(pr(t, 0.4, 1.9)), f = forme(g);
       corps.setAttribute('d', f.d); contour.setAttribute('d', f.d);
-      trace(contour, f.L, ez(pr(t, 1.6, 2.7)));
-      var e = ez(pr(t, 2.6, 3.4));                                         // la lettre se vide, de haut en bas
-      essuie.setAttribute('y', (-D.h - 60 + (D.h + 70) * e).toFixed(1));
-      trace(inter, Lin, ez(pr(t, 3.2, 4.3)));
-      gravures.forEach(function (p, k) { var a = 4.0 + k * 0.22; trace(p, Lg[k], ez(pr(t, a, a + 1.1))); });
-      return t < 4.0 + gravures.length * 0.22 + 1.2;
+      trace(contour, f.L, ez(pr(t, 1.4, 2.4)));
+      essuie.setAttribute('y', (-D.h - 60 + (D.h + 70) * ez(pr(t, 2.2, 3.0))).toFixed(1));   // la lettre se vide, de haut en bas
+      traits.forEach(function (o) { trace(o.p, o.L, ez(pr(t, o.t0, o.t0 + o.dur))); });
+      return t < fin + 0.1;
+    }
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(l);
+    function balance() {                                  // le houppier se balance à peine, autour de la fourche
+      var debut = performance.now();
+      (function b(now) {
+        if (visible) { var s = (now - debut) / 1000; cime.setAttribute('transform', 'rotate(' + (0.6 * Math.sin(s * 0.7) + 0.25 * Math.sin(s * 1.9)).toFixed(3) + ' 290 -640)'); }
+        requestAnimationFrame(b);
+      })(debut);
     }
     if (calme) { image(99); return; }
     image(0);
     var t0 = null;
-    function boucle(now) { if (t0 === null) t0 = now; if (image((now - t0) / 1000)) requestAnimationFrame(boucle); }
+    function boucle(now) { if (t0 === null) t0 = now; if (image((now - t0) / 1000)) requestAnimationFrame(boucle); else balance(); }
     var lance = function () { requestAnimationFrame(boucle); };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(lance, grand ? 250 : 400); } });
@@ -1214,6 +1229,6 @@ addEventListener('pageshow', e => {
   }
 
   cibles.forEach(function (c) { poser(c[0], c[1]); });
-  if (main.dataset.effet === 'lettrine') document.addEventListener('feuille', function (e) { if (e.detail.ouverte) poser(e.detail.titre, false); });
-  window.poserLettrine = poser;
+  if (main.dataset.effet === 'tilleul') document.addEventListener('feuille', function (e) { if (e.detail.ouverte) poser(e.detail.titre, false); });
+  window.poserTilleul = poser;
 })();

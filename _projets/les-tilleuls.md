@@ -1,6 +1,7 @@
 ---
-title: Tilleuls
-effet: lettrine
+title: Les Tilleuls
+titre_page: Les Tilleuls de Jeanne
+effet: tilleul
 categorie: principal
 ordre: 4
 annee: '2025'

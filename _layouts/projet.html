@@ -16,7 +16,7 @@ layout: default
   <section class="ecran ecran-titre">
     <div class="p-tete apparait">
       <a class="retour" href="{% if page.categorie == 'annexe' %}{{ '/autres-travaux/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}?v={{ site.time | date: '%s' }}">← Tous les projets{% if page.bilingue %} / <span lang="en">All projects</span>{% endif %}</a>
-      <h1>{{ page.title }}</h1>
+      <h1>{{ page.titre_page | default: page.title }}</h1>
       <p class="chapeau">{{ page.sous_titre }}{% if page.labo %} – {% if page.labo_url %}<a class="lien-labo" href="{{ page.labo_url }}" target="_blank" rel="noopener">{{ page.labo }}</a>{% else %}{{ page.labo }}{% endif %}{% endif %}, {% if page.saison %}{{ page.saison }} {% endif %}{{ page.annee }}{% if page.statut %} · <span class="statut">{{ page.statut }}</span>{% endif %}</p>
     </div>
     {% capture chantier_html %}
@@ -62,7 +62,7 @@ layout: default
       <div class="p-texte">{{ langues[1] }}</div>
     </div>
     {% endif %}
-    <button class="texte-ouvrir" type="button" data-titre="{{ page.title | escape }}">Développer le texte{% if langues.size > 1 %} / <span lang="en">English</span>{% endif %}</button>
+    <button class="texte-ouvrir" type="button" data-titre="{{ page.titre_page | default: page.title | escape }}">Développer le texte{% if langues.size > 1 %} / <span lang="en">English</span>{% endif %}</button>
   </section>
 
   {% comment %} Écrans suivants du texte : séparés par un commentaire « ecran » dans le fichier du projet {% endcomment %}

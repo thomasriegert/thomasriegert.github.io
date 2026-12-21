@@ -903,9 +903,9 @@ addEventListener('pageshow', e => {
         var p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + pt(a) + 'Q' + pt(c) + ' ' + pt(e)); p.setAttribute('class', 'rameau');
         p.style.strokeWidth = ep + 'px'; g.appendChild(p); traits.push([p, retard, duree]);
       };
-      var feuillage = function (g, bouts) {
+      var feuillage = function (g, bouts, fixe) {
         bouts.forEach(function (bo) {
-          var n = 1 + Math.floor(rnd() * 2);
+          var n = fixe || 1 + Math.floor(rnd() * 2);
           for (var k = 0; k < n; k++) {
             var tl = fs * hz(.17, .27), u = document.createElementNS(NS, 'use');
             u.setAttribute('href', rnd() < .55 ? '#feuille-a' : '#feuille-b');
@@ -942,9 +942,10 @@ addEventListener('pageshow', e => {
         var qb = rB.getBoundingClientRect();
         var ab = [qb.left - b.left + fs * .02, qb.top - b.top - by + qb.height * .3];
         var gb = groupe(ab, 'b'), bb = [];
-        var eb = rameau(gb, bb, ab, -2.2, fs * .38, 350, false);
-        if (rnd() < .6) bb.push([[ab[0] - fs * .05, ab[1] - fs * .05], 650]);
-        feuillage(gb, bb);
+        var eb = rameau(gb, bb, ab, -2.2, fs * .38, 350, true);          // le bout et le milieu du rameau
+        rameau(gb, bb, [(ab[0] + eb[0]) / 2, (ab[1] + eb[1]) / 2], -1.5, fs * .2, 550, false);   // une petite tige de côté
+        bb.push([[ab[0] - fs * .05, ab[1] - fs * .05], 650]);           // et contre le « B »
+        feuillage(gb, bb, 2);                                            // deux feuilles à chaque endroit : au moins cinq
       }
       el.appendChild(svg);
       if (poussee) svg.classList.add('vivante');                         // déjà poussée : redessinée telle quelle

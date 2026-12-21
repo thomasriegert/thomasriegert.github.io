@@ -489,6 +489,7 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .jeanne { position: absolute; z-index: 25; display: none; overflow: hidden; pointer-events: none; }
 .jeanne.visible { display: block; }
 .jeanne svg { display: block; width: 100%; height: auto; transform: translateY(100%); pointer-events: auto; cursor: pointer; }
+.jeanne svg :is(path, circle, ellipse) { vector-effect: non-scaling-stroke; }
 .jeanne .bras { transform-box: view-box; transform-origin: 86px 113px; }
 .jeanne .yeux { transform-box: fill-box; transform-origin: center; }
 .jeanne .bulle { transform-box: fill-box; transform-origin: 0% 70%; transform: scale(0); }

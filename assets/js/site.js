@@ -1117,118 +1117,122 @@ addEventListener('pageshow', e => {
   });
 })();
 
-/* Les Tilleuls : le « T » devient un tilleul. La lettre grandit en tronc et en deux maîtresses branches,
-   se vide pour n'en garder que le trait, puis la ramure pousse, le houppier se dessine en festons
-   et quelques feuilles en cœur pendent dessous. Ensuite l'arbre se balance à peine. */
+/* Les Tilleuls de Jeanne : Jeanne, une petite mamie à lunettes, passe la tête par-ci par-là
+   (derrière le titre, les images, les documents) et fait coucou. Un clic sur elle : elle recommence. */
 (function () {
   var main = document.querySelector('main.projet');
-  if (!main) return;
-  var cibles = [];
-  if (main.dataset.effet === 'tilleul') cibles.push([main.querySelector('.ecran-titre h1'), true]);
-  main.querySelectorAll('.suite b[data-effet="tilleul"]').forEach(function (b) { cibles.push([b, false]); });
-  if (!cibles.length && main.dataset.effet !== 'tilleul') return;
-  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NS = 'http://www.w3.org/2000/svg', D = null, attente = [];
-  var src = (document.querySelector('script[src*="site.js"]') || {}).src || '';
-  fetch(src.replace(/js\/site\.js.*$/, 'data/tilleul.json')).then(function (r) { return r.json(); })
-    .then(function (d) { D = d; attente.forEach(function (f) { f(); }); attente = []; });
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var page = main.dataset.effet === 'jeanne';
+  var mentions = Array.prototype.slice.call(main.querySelectorAll('.suite b[data-effet="jeanne"]'));
+  if (!page && !mentions.length) return;
 
-  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
-  var pr = function (t, a, b) { return cl((t - a) / (b - a)); };
-  var ez = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
+    '<g fill="none" stroke="#151514" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path fill="#fff" d="M18 132C20 106 33 93 49 89L61 89C77 93 90 106 92 132"/>' +
+    '<path d="M52.5 97L51 132M57.5 97L59 132"/>' +
+    '<circle cx="52.3" cy="108" r="1.1" fill="#151514"/><circle cx="51.8" cy="120" r="1.1" fill="#151514"/>' +
+    '<path fill="#fff" d="M49 88.5C43.5 92 44.5 99 52 97L55 94.5L58 97C65.5 99 66.5 92 61 88.5"/>' +
+    '<path d="M49.5 81.5L49.5 89M60.5 81.5L60.5 89"/>' +
+    '<circle fill="#ebe8e1" cx="55" cy="32" r="7"/><path d="M52 30.8C53.2 28.2 57 28.3 57.8 31C58.3 33.2 55.8 34.6 54.6 33.2"/>' +
+    '<ellipse fill="#fff" cx="55" cy="62" rx="18.5" ry="20.5"/>' +
+    '<path fill="#ebe8e1" d="M36.2 60C34.2 44 44 37.6 55 37.6C66 37.6 75.8 44 73.8 60C72.6 55 70.6 51.6 67.6 50.4C64.6 52.4 60.6 50.4 58.6 48C56 51 50.6 52 47.4 49.6C44.2 51.8 39.4 53.6 36.2 60Z"/>' +
+    '<path d="M41 52.5C42.6 50.6 44.4 50 46 50.6M62 49.8C64.2 51 65.8 51.2 67.4 50.4" stroke-width=".9"/>' +
+    '<path d="M36.7 58.6C33.6 58.4 33.4 65.6 37 66.4M73.3 58.6C76.4 58.4 76.6 65.6 73 66.4"/>' +
+    '<circle cx="36.4" cy="69.2" r="1.3" fill="#fff"/><circle cx="73.6" cy="69.2" r="1.3" fill="#fff"/>' +
+    '<circle class="joue" cx="44" cy="71" r="3.3" fill="#f0b9ae" stroke="none" opacity=".7"/><circle class="joue" cx="66" cy="71" r="3.3" fill="#f0b9ae" stroke="none" opacity=".7"/>' +
+    '<path d="M43.4 54.6Q47 52.8 50.4 54.4M59.6 54.4Q63 52.8 66.6 54.6" stroke-width="1.1"/>' +
+    '<g class="yeux" fill="#151514" stroke="none"><ellipse cx="47" cy="62" rx="1.15" ry="1.45"/><ellipse cx="63" cy="62" rx="1.15" ry="1.45"/></g>' +
+    '<circle cx="47" cy="62" r="6.2"/><circle cx="63" cy="62" r="6.2"/>' +
+    '<path d="M53.2 61.2Q55 59.4 56.8 61.2M40.8 61L36.8 59.4M69.2 61L73.2 59.4"/>' +
+    '<path d="M33.6 63.4L31.6 62.8M33.8 65.4L31.8 65.8M76.4 63.4L78.4 62.8M76.2 65.4L78.2 65.8" stroke-width=".8"/>' +
+    '<path d="M55.4 64.6Q53.4 68.6 55.8 69.6"/><path d="M49.4 74.2Q55 79.6 60.6 74.2"/>' +
+    '<g class="bras">' +
+    '<path fill="#fff" d="M79 114C84 100 88.5 89 92 78.5L100.6 81.4C97.6 92.6 93.8 103.8 89 116"/>' +
+    '<path d="M91 82.6L99.6 85.4" stroke-width="1"/>' +
+    '<path fill="#fff" d="M93.4 78.6C92.2 72 93.6 63.6 97 64.2C97.6 59.2 101 59 101.8 63C102.6 59 106 59.6 106 63.6C108.2 61.2 110.2 63 109.4 67.6C108.8 73.8 105.6 78.4 100.6 80.4Z"/>' +
+    '<path fill="#fff" d="M93.6 74.2C90.6 72.6 89.6 68.6 91.8 67.8C93.4 67.4 94.4 69.6 94.6 71.2"/>' +
+    '<path d="M97 64.2L97.6 70.6M101.8 63L101.6 70.2M106 63.6L105 70" stroke-width=".9"/>' +
+    '</g></g>' +
+    '<text class="bulle" x="113" y="62" font-family="\'Crimson Pro\', Georgia, serif" font-style="italic" font-size="15" fill="#151514">coucou !</text>' +
+    '</svg>';
 
-  function poser(el, grand) {
-    if (!el || el.querySelector('tilleul-t')) return;
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), tn, i = -1;
-    while ((tn = w.nextNode())) { i = tn.data.search(/T/); if (i >= 0) break; }
-    if (!tn || i < 0) return;
-    var reste = tn.splitText(i); reste.data = reste.data.slice(1);
-    var l = document.createElement('tilleul-t');
-    l.className = grand ? 'ti-grand' : 'ti-petit';
-    var lettre = document.createElement('span'); lettre.className = 'ti-lettre'; lettre.textContent = 'T';
-    l.appendChild(lettre);
-    el.insertBefore(l, reste);
-    var go = function () { construire(l, lettre, grand); };
-    if (D) go(); else attente.push(go);
+  var cadre = document.createElement('div');
+  cadre.className = 'jeanne'; cadre.setAttribute('aria-hidden', 'true');
+  cadre.innerHTML = DESSIN;
+  document.body.appendChild(cadre);
+  var svg = cadre.querySelector('svg'), bras = svg.querySelector('.bras'), yeux = svg.querySelector('.yeux'), bulle = svg.querySelector('.bulle');
+  var occupee = false, dernierDefil = 0;
+  addEventListener('scroll', function () { dernierDefil = performance.now(); }, { passive: true });
+  var dort = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var hasard = function (a, b) { return a + Math.random() * (b - a); };
+
+  function fini(a) { return a && a.finished ? a.finished.catch(function () {}) : dort(0); }
+  async function coucou(texte) {
+    bulle.textContent = texte || 'coucou !';
+    var b = bulle.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.12)', offset: .7 }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+    yeux.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 220, delay: 380 });
+    await fini(bras.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(0)' }],
+      { duration: 1500, easing: 'ease-in-out' }));
+    await dort(250);
+    bulle.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+    void b;
   }
+  // Jeanne sort de derrière un bord horizontal (le haut d'une image, d'un mot), à l'abscisse x (px, page)
+  async function apparait(x, y, haut) {
+    if (occupee) return; occupee = true;
+    var H = haut, W = H * 160 / 132;
+    cadre.style.width = W + 'px'; cadre.style.height = H + 'px';
+    cadre.style.left = (x - W * 0.34) + 'px'; cadre.style.top = (y - H) + 'px';
+    cadre.classList.add('visible');
+    await fini(svg.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(4%)', offset: .8 }, { transform: 'translateY(7%)' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }));
+    await coucou();
+    await dort(350);
+    await fini(svg.animate([{ transform: 'translateY(7%)' }, { transform: 'translateY(100%)' }], { duration: 480, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }));
+    cadre.classList.remove('visible');
+    occupee = false;
+  }
+  svg.addEventListener('click', function () { if (occupee) coucou('bisous !'); });
 
-  function construire(l, lettre, grand) {
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'ti-svg'); svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('viewBox', '0 ' + (-D.h) + ' ' + (D.adv).toFixed(1) + ' ' + D.h);
-    var id = 'ti' + Math.random().toString(36).slice(2, 7);
-    var h = '<defs><clipPath id="' + id + '"><rect x="-200" y="' + (-D.h - 60) + '" width="1200" height="' + (D.h + 120) + '"/></clipPath></defs>';
-    h += '<g class="ti-arbre">';
-    h += '<path class="ti-corps" clip-path="url(#' + id + ')"/><path class="ti-contour"/>';
-    h += D.ecorce.map(function (d) { return '<path class="ti-fin ti-ecorce" d="' + d + '"/>'; }).join('');
-    h += '<g class="ti-cime">';
-    h += D.branches.map(function (b) { return '<path class="ti-branche" data-w="' + b.w + '" data-t="' + b.t + '" d="' + b.d + '"/>'; }).join('');
-    h += '<path class="ti-couronne" d="' + D.couronne + '"/>';
-    h += D.masses.map(function (d) { return '<path class="ti-fin ti-masse" d="' + d + '"/>'; }).join('');
-    h += D.feuilles.map(function (d) { return '<path class="ti-fin ti-feuille" d="' + d + '"/>'; }).join('');
-    h += '</g></g>';
-    svg.innerHTML = h;
-    lettre.appendChild(svg);
-    lettre.classList.add('ti-prete');
-    var corps = svg.querySelector('.ti-corps'), contour = svg.querySelector('.ti-contour'), essuie = svg.querySelector('clipPath rect');
-    var cime = svg.querySelector('.ti-cime');
-    var traits = [];
-    function ajoute(sel, t0, dur) { svg.querySelectorAll(sel).forEach(function (p, k) { traits.push({ p: p, L: p.getTotalLength(), t0: typeof t0 === 'function' ? t0(p, k) : t0 + k * 0.12, dur: dur }); }); }
-    ajoute('.ti-ecorce', 2.6, 0.7);
-    ajoute('.ti-branche', function (p) { return 2.8 + (+p.dataset.t) * 0.42 + Math.random() * 0.18; }, 0.75);
-    ajoute('.ti-couronne', 4.2, 1.8);
-    ajoute('.ti-masse', 5.4, 0.7);
-    ajoute('.ti-feuille', 5.7, 0.6);
-    var N = D.font.length;
-    function epaisseurs() {
-      var fs = parseFloat(getComputedStyle(l).fontSize) || 40, u = 1000 / fs, k = grand ? 1 : 0.8;
-      contour.style.strokeWidth = (1.3 * k * u).toFixed(1);
-      svg.querySelectorAll('.ti-branche').forEach(function (p) { p.style.strokeWidth = (Math.max(0.55, +p.dataset.w * 0.62) * k * u).toFixed(1); });
-      svg.querySelector('.ti-couronne').style.strokeWidth = (1.1 * k * u).toFixed(1);
-      svg.querySelectorAll('.ti-fin').forEach(function (p) { p.style.strokeWidth = (0.7 * k * u).toFixed(1); });
-    }
-    epaisseurs(); addEventListener('resize', epaisseurs);
-    function forme(g) {
-      var d = '', L = 0, px = 0, py = 0, x0 = 0, y0 = 0;
-      for (var k = 0; k < N; k++) {
-        var x = D.font[k][0] + (D.arbre[k][0] - D.font[k][0]) * g, y = D.font[k][1] + (D.arbre[k][1] - D.font[k][1]) * g;
-        d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-        if (k) L += Math.hypot(x - px, y - py); else { x0 = x; y0 = y; }
-        px = x; py = y;
+  var taille = function () { return Math.max(58, Math.min(112, innerHeight * 0.11)); };
+  var dansVue = function (r) { return r.top > innerHeight * 0.12 + taille() && r.top < innerHeight * 0.92 && r.right > 0 && r.left < innerWidth; };
+  // les bords d'où elle peut sortir, sur l'écran visible
+  function bords() {
+    var b = [];
+    var h1 = main.querySelector('.ecran-titre h1');
+    if (page && h1) {
+      var w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), t;
+      while ((t = w.nextNode())) {
+        var i = t.data.indexOf('Jeanne');
+        if (i >= 0) {
+          var rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + 6);
+          var r = rg.getBoundingClientRect(), fs = parseFloat(getComputedStyle(h1).fontSize);
+          b.push({ x: r.left + r.width * hasard(.35, .65), y: r.top + fs * .2, mot: true });
+        }
       }
-      return { d: d + 'Z', L: L + Math.hypot(x0 - px, y0 - py) };
     }
-    function trace(p, L, v) { p.style.strokeDasharray = L.toFixed(1) + ' ' + (L + 10).toFixed(1); p.style.strokeDashoffset = (L * (1 - v)).toFixed(1); p.style.visibility = v > 0 ? 'visible' : 'hidden'; }
-    var fin = 0; traits.forEach(function (o) { fin = Math.max(fin, o.t0 + o.dur); });
-    function image(t) {
-      var g = ez(pr(t, 0.4, 1.9)), f = forme(g);
-      corps.setAttribute('d', f.d); contour.setAttribute('d', f.d);
-      trace(contour, f.L, ez(pr(t, 1.4, 2.4)));
-      essuie.setAttribute('y', (-D.h - 60 + (D.h + 70) * ez(pr(t, 2.2, 3.0))).toFixed(1));   // la lettre se vide, de haut en bas
-      traits.forEach(function (o) { trace(o.p, o.L, ez(pr(t, o.t0, o.t0 + o.dur))); });
-      return t < fin + 0.1;
-    }
-    var visible = true;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(l);
-    function balance() {                                  // le houppier se balance à peine, autour de la fourche
-      var debut = performance.now();
-      (function b(now) {
-        if (visible) { var s = (now - debut) / 1000; cime.setAttribute('transform', 'rotate(' + (0.6 * Math.sin(s * 0.7) + 0.25 * Math.sin(s * 1.9)).toFixed(3) + ' 290 -640)'); }
-        requestAnimationFrame(b);
-      })(debut);
-    }
-    if (calme) { image(99); return; }
-    image(0);
-    var t0 = null;
-    function boucle(now) { if (t0 === null) t0 = now; if (image((now - t0) / 1000)) requestAnimationFrame(boucle); else balance(); }
-    var lance = function () { requestAnimationFrame(boucle); };
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(lance, grand ? 250 : 400); } });
-      io.observe(l);
-    } else lance();
+    if (page) main.querySelectorAll('#hero, .ecran-doc .imgs img, .ecran-doc video.film').forEach(function (img) {
+      var r = img.getBoundingClientRect();
+      if (r.width > 140 && img.getClientRects().length) b.push({ x: r.left + r.width * hasard(.15, .85), y: r.top });
+    });
+    mentions.forEach(function (m) { var r = m.getBoundingClientRect(); if (r.width) b.push({ x: r.left + r.width * hasard(.3, .7), y: r.top + 4, mot: true }); });
+    return b.filter(function (o) { return dansVue({ top: o.y, left: o.x, right: o.x }); });
   }
-
-  cibles.forEach(function (c) { poser(c[0], c[1]); });
-  if (main.dataset.effet === 'tilleul') document.addEventListener('feuille', function (e) { if (e.detail.ouverte) poser(e.detail.titre, false); });
-  window.poserTilleul = poser;
+  async function boucle() {
+    await dort(page ? 1600 : 2500);
+    var premier = true;
+    for (;;) {
+      if (!document.hidden && performance.now() - dernierDefil > 1200 && !occupee) {
+        var b = bords();
+        if (b.length) {
+          var o = premier && b[0].mot ? b[0] : b[Math.floor(Math.random() * b.length)];
+          premier = false;
+          await apparait(o.x + scrollX, o.y + scrollY, taille() * (o.mot ? 0.8 : 1));
+          await dort(hasard(9000, 16000));
+          continue;
+        }
+      }
+      await dort(900);
+    }
+  }
+  boucle();
 })();

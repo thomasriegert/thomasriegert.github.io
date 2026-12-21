@@ -1,7 +1,7 @@
 ---
 title: Les Tilleuls
 titre_page: Les Tilleuls de Jeanne
-effet: tilleul
+effet: jeanne
 categorie: principal
 ordre: 4
 annee: '2025'

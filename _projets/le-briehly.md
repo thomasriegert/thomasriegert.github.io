@@ -76,12 +76,14 @@ figures:
   legende_en: Site integration diagram
   logiciels: Richter Architectes & associés
   logiciels_url: https://richterarchitectes.com/ecole-du-briehly/
+  reduit: 0.75
 - images:
   - /assets/img/le-briehly/04-plan-rez-de-chaussee.webp
   legende: Plan du rez-de-chaussée
   legende_en: Ground floor plan
   logiciels: Richter Architectes & associés
   logiciels_url: https://richterarchitectes.com/ecole-du-briehly/
+  reduit: 0.75
 - images:
   - /assets/img/le-briehly/05-sequence-entree.webp
   legende: Séquence d'entrée

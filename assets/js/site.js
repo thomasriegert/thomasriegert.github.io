@@ -288,7 +288,9 @@ addEventListener('pageshow', e => {
       const c = d.querySelector('figcaption');
       const titre = c?.querySelector('b')?.textContent.trim() || '', logiciel = c?.querySelector('.logiciels')?.textContent.trim() || '';
       // sur un écran étroit, le titre français et sa traduction passent sur deux lignes
-      return etroit.matches && titre.includes(' / ') ? [...titre.split(' / '), logiciel] : [titre, logiciel];
+      const t = etroit.matches && titre.includes(' / ') ? [...titre.split(' / '), logiciel] : [titre, logiciel];
+      t.lien = c?.querySelector('.logiciels a')?.href || '';          // crédit cliquable (ex. agence)
+      return t;
     };
     const signes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzéèàç0123456789/';
     const hasard = () => signes[Math.floor(Math.random() * signes.length)];
@@ -297,7 +299,9 @@ addEventListener('pageshow', e => {
       const el = document.createElement('div');
       el.className = 'legende-couche';
       textes.forEach((t, n) => {
-        const l = document.createElement('div');
+        const lien = n === textes.length - 1 && n && textes.lien;
+        const l = document.createElement(lien ? 'a' : 'div');
+        if (lien) { l.href = lien; l.target = '_blank'; l.rel = 'noopener'; }
         l.className = n === textes.length - 1 && n ? 'pal-ligne logiciels' : 'pal-ligne';
         for (const ch of t) {
           const c = document.createElement('span');

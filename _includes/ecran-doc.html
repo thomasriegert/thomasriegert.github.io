@@ -16,6 +16,6 @@
       </a>
       {% endfor %}
     </div>
-    <figcaption><b>{{ include.f.legende }}{% if include.f.legende_en %} / <span lang="en">{{ include.f.legende_en }}</span>{% endif %}</b>{% if lg %}<span class="logiciels">{{ lg }}</span>{% endif %}</figcaption>
+    <figcaption><b>{{ include.f.legende }}{% if include.f.legende_en %} / <span lang="en">{{ include.f.legende_en }}</span>{% endif %}</b>{% if lg %}<span class="logiciels">{% if include.f.logiciels_url %}<a href="{{ include.f.logiciels_url }}" target="_blank" rel="noopener">{{ lg }}</a>{% else %}{{ lg }}{% endif %}</span>{% endif %}</figcaption>
   </figure>
 </section>

@@ -2,7 +2,7 @@
 title: Réhabilitation d'une résidence seniors
 categorie: principal
 chantier: true  # page en travaux : passer à false (ou retirer) pour afficher le contenu
-ordre: 5
+ordre: 4
 annee: '2025'
 statut: en cours
 sous_titre: Projet professionnel, Richter Architectes & associés, REK

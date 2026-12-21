@@ -10,26 +10,26 @@ bilingue: true
 nature: Réhabilitation d'une résidence seniors
 atelier: Richter Architectes & associés, REK
 lieu: Strasbourg Koenigshoffen, Bas-Rhin, France
-fenetre: /assets/img/les-tilleuls/facade.webp
-couverture: /assets/img/les-tilleuls/facade.webp
+fenetre: /assets/img/les-tilleuls/facade-v2.webp
+couverture: /assets/img/les-tilleuls/facade-v2.webp
 legende_couverture: Façade sur rue
-couverture_largeur: 3356
-couverture_hauteur: 1932
+couverture_largeur: 2576
+couverture_hauteur: 1676
 zone_fenetre:
-- 0.35
-- 0.316
-- 0.47
-- 0.982
-zone_couverture:
-- 0.082
-- 0.191
-- 0.958
-- 0.976
-zone_carre:
 - 0.351
-- 0.441
+- 0.344
+- 0.471
+- 0.933
+zone_couverture:
+- 0.083
+- 0.233
+- 0.958
+- 0.927
+zone_carre:
+- 0.352
+- 0.454
 - 0.655
-- 0.939
+- 0.895
 fiche:
 - label: Cadre
   label_en: Context

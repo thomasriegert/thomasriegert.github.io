@@ -1201,13 +1201,14 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '</g>' +
   // les jumelles, tournées vers la droite
   '<g class="bras bras-jumelles" style="display:none">' +
-  '<path fill="#fff" d="M28 126C32 106 38 86 44 74L50 77.6C45 88 40 106 37 128Z"/>' +
-  '<path fill="#fff" d="M84 126C80 106 72 86 64 72L58.4 75.6C66 88 72 106 75 128Z"/>' +
+  '<path fill="#fff" d="M30 122C34 104 40 86 45 74L51 77C46.6 88 42 104 39 124Z"/>' +
+  '<path fill="#fff" d="M80 120C76 104 70 88 62 71L57 74.6C64 88 70 104 72 122Z"/>' +
   '<g class="jumelles">' +
-  '<path fill="#fff" d="M52 54.5L68 52.6L68.8 64.6L52.8 66.4Z"/><ellipse fill="#fff" cx="68.4" cy="58.6" rx="2.4" ry="6"/>' +
-  '<path fill="#fff" d="M42 57.5L58 55.6L58.8 67.6L42.8 69.4Z"/><ellipse fill="#fff" cx="58.4" cy="61.6" rx="2.4" ry="6"/>' +
-  '<path d="M46 57L46.6 69M56 54.2L56.6 66" stroke-width=".8"/>' +
-  '<ellipse fill="#fff" cx="47.4" cy="70" rx="4.4" ry="3.6"/><ellipse fill="#fff" cx="62" cy="66.8" rx="4.2" ry="3.5"/>' +
+  '<path fill="#151514" d="M53.6 51.4L72 49.4L72.8 62.6L54.4 64.4Z"/><ellipse fill="#fff" cx="72.4" cy="56" rx="2.7" ry="6.6"/><ellipse fill="#cfe3ec" stroke="none" cx="72.6" cy="56" rx="1.3" ry="4"/>' +
+  '<path fill="#fff" d="M58 59.4L62 59L62.2 62.6L58.2 63Z"/>' +
+  '<path fill="#151514" d="M42.6 55.6L61 53.6L61.8 66.8L43.4 68.6Z"/><ellipse fill="#fff" cx="61.4" cy="60.2" rx="2.7" ry="6.6"/><ellipse fill="#cfe3ec" stroke="none" cx="61.6" cy="60.2" rx="1.3" ry="4"/>' +
+  '<ellipse fill="#fff" cx="48.4" cy="70.4" rx="5" ry="4"/><ellipse fill="#fff" cx="63.6" cy="67" rx="4.6" ry="3.8"/>' +
+  '<path d="M45.6 69.4L51.2 68.8M61 66.2L66 65.8" stroke-width=".8"/>' +
   '</g>' +
   '<g class="eclats" fill="#151514" stroke="none">' +
   '<path d="M0 -3.4L.8 -.8L3.4 0L.8 .8L0 3.4L-.8 .8L-3.4 0L-.8 -.8Z" transform="translate(77 50)"/>' +

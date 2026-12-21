@@ -1630,7 +1630,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     var m = document.createElement('jeanne-mini');
     m.setAttribute('aria-label', 'Jeanne'); m.setAttribute('role', 'img');
     if (tactile) m.classList.add('tactile');
-    var f = document.createElement('span'); f.className = 'jm-fenetre';
+    var f = document.createElement('jm-fenetre');   // pas un span : la règle « .suite span » le rapetisserait
     f.innerHTML = JEANNE_DESSIN;
     m.appendChild(f);
     b.appendChild(m);

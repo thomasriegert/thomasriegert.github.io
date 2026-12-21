@@ -507,8 +507,8 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .suite b[data-effet="jeanne"] { white-space: nowrap; }
 jeanne-mini { --jw: 1.75em; position: relative; display: inline-block; width: var(--jw); height: .8em; vertical-align: -.1em; margin-left: .08em; }
 jeanne-mini.tactile { --jw: 1.4em; }
-jeanne-mini .jm-fenetre { position: absolute; left: -.7em; right: -.7em; bottom: 0; height: calc(var(--jw) * 114 / 112 + .9em); pointer-events: none; }
-jeanne-mini.tactile .jm-fenetre { overflow: hidden; }
+jeanne-mini jm-fenetre { display: block; position: absolute; left: -.7em; right: -.7em; bottom: 0; height: calc(var(--jw) * 114 / 112 + .9em); pointer-events: none; }
+jeanne-mini.tactile jm-fenetre { overflow: hidden; }
 jeanne-mini svg { position: absolute; left: .7em; bottom: 0; width: var(--jw); height: calc(var(--jw) * 114 / 112); overflow: visible; }
 jeanne-mini.tactile svg { transform: translateY(100%); }
 jeanne-mini svg :is(path, circle, ellipse) { vector-effect: non-scaling-stroke; }

@@ -480,3 +480,14 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .automne-texte { position: relative; }
 .tas-feuilles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 @media (prefers-reduced-motion: reduce) { svg.branche, .tas-feuilles { display: none; } }
+
+/* It's about space! : diagrammes animés (dessin 4:3 et légende d'étape dessous) */
+.ecran-doc .diag-anim { --h-etape: 3.2em; width: min(100%, calc((100cqh - var(--h-etape)) * 4 / 3)); max-width: 1100px; display: flex; flex-direction: column; align-items: center; }
+.diag-anim-svg { width: 100%; aspect-ratio: 4 / 3; }
+.diag-anim-svg svg { display: block; width: 100%; height: 100%; }
+.diag-etape { height: var(--h-etape); margin: 0; font: 13px/1.4 var(--sans); text-align: center; color: var(--encre); }
+.diag-etape span { display: block; }
+.diag-etape .n { display: inline; color: var(--gris); letter-spacing: .08em; margin-right: .7em; }
+.diag-etape .fr { display: inline; }
+.diag-etape .en { color: var(--gris); font-style: italic; }
+.diag-anim noscript img { width: 100%; height: auto; }

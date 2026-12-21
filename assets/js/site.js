@@ -1050,3 +1050,43 @@ addEventListener('pageshow', e => {
     if (visible) setTimeout(pluie, 600);
   }, { threshold: [0, .55] }).observe(ecran);
 })();
+
+// It's about space! : diagrammes animés (dessin vectoriel en 5 étapes, en boucle quand il est à l'écran)
+(function () {
+  var hotes = document.querySelectorAll('.diag-anim');
+  if (!hotes.length) return;
+  var calme = matchMedia('(prefers-reduced-motion: reduce)');
+  function charger(src) {
+    return new Promise(function (ok, ko) {
+      if (window.creerDiagramme) return ok();
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.append(s);
+    });
+  }
+  hotes.forEach(function (h) {
+    var leg = h.querySelector('.diag-etape'), A = null, t = 0, actif = false, der = 0, rq = 0, parti = false;
+    function etape(k, e) {
+      leg.querySelector('.n').textContent = (k + 1) + ' / 5';
+      leg.querySelector('.fr').textContent = e.fr;
+      leg.querySelector('.en').textContent = e.en;
+    }
+    function boucle(now) {
+      rq = 0; if (!actif || !A) return;
+      if (der) t = (t + Math.min(0.1, (now - der) / 1000)) % A.duree;
+      der = now; A.rendre(t); rq = requestAnimationFrame(boucle);
+    }
+    function lance() { if (actif && A && !rq && !calme.matches) { der = 0; rq = requestAnimationFrame(boucle); } }
+    function prepare() {
+      if (parti) return; parti = true;
+      Promise.all([charger(h.dataset.js), fetch(h.dataset.src).then(function (r) { return r.json(); })]).then(function (r) {
+        A = window.creerDiagramme(h.querySelector('.diag-anim-svg'), r[1], { legende: false, surEtape: etape });
+        if (calme.matches) { t = A.duree - 2; A.rendre(t); } else lance();
+      });
+    }
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) prepare(); }, { rootMargin: '100% 0px' }).observe(h);
+    new IntersectionObserver(function (es) {
+      var avant = actif; actif = es[0].isIntersecting && !document.hidden;
+      if (actif && !avant) lance();
+    }, { threshold: 0.35 }).observe(h);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) actif = false; });
+  });
+})();

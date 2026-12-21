@@ -36,27 +36,12 @@ fiche:
   valeur: 12 logements étudiants, 96 étudiants, 2 colocations par étage, 25 m²/pers.
   valeur_en: 12 student flats, 96 students, 2 shared flats per floor, 25 m²/person
 figures:
-- images:
-  - /assets/img/its-about-space/01-diagrammes-v2.webp
+- images: []
+  diag_anim: /assets/data/its-about-space-diagrammes.json
+  diag_image: /assets/img/its-about-space/01-diagrammes-v2.webp
   legende: Diagrammes
   legende_en: Diagrams
   logiciels: Autocad, Illustrator
-  ecrans_tel:
-  - images:
-    - /assets/img/its-about-space/01-diagrammes-tel-1.webp
-    legende: Diagrammes
-    legende_en: Diagrams
-    logiciels: Autocad, Illustrator
-  - images:
-    - /assets/img/its-about-space/01-diagrammes-tel-2.webp
-    legende: Diagrammes
-    legende_en: Diagrams
-    logiciels: Autocad, Illustrator
-  - images:
-    - /assets/img/its-about-space/01-diagrammes-tel-3.webp
-    legende: Diagrammes
-    legende_en: Diagrams
-    logiciels: Autocad, Illustrator
 - images:
   - /assets/img/its-about-space/02-plan-masse-v2.webp
   legende: Plan masse

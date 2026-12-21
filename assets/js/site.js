@@ -1211,8 +1211,9 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '</g>' +
   // la main en visière au-dessus des yeux
   '<g class="bras bras-visiere" style="display:none">' +
-  '<path fill="#fff" d="M80 118C84 99 82 79 74 63L67.4 66C74 79 76 97 72 116Z"/>' +
-  '<path d="M76.6 68.4L69.8 71.2" stroke-width="1"/>' +
+  '<path fill="#fff" d="M74 116C83 106 90 96 94.4 83L102.4 86.4C97.6 100 88.6 110.6 80.6 119Z"/>' +
+  '<path fill="#fff" d="M102 87.6C100.4 73.6 87 61.4 72.6 52.2L68.4 57.6C81.6 66 92 75.6 94.4 84.6Z"/>' +
+  '<path d="M84.4 60.8L80.4 66.4" stroke-width="1"/>' +
   '<path fill="#fff" d="M42.6 51.8C50 48.6 60 47.2 70 47.8C72.8 48 73 51.8 70.6 52.4C61 53.4 51.2 55 44.4 56.2C41.8 56.6 41 53 42.6 51.8Z"/>' +
   '<path d="M50 51.4L56 50.6M49.4 53.8L57 52.8" stroke-width=".8"/>' +
   '</g>' +
@@ -1452,7 +1453,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     neutre(); vis($('.bras-visiere'), true);
     fig.setAttribute('transform', 'translate(110 0) scale(-1 1)');        // tournée vers la gauche
     placer((px0 + px1) / 2 - 55 / 160 * W, py1 - 4 - H, H);
-    var bras = $('.bras-visiere'); bras.style.transformBox = 'view-box'; bras.style.transformOrigin = '76px 116px';
+    var bras = $('.bras-visiere'); bras.style.transformBox = 'view-box'; bras.style.transformOrigin = '80px 116px';
     bras.style.transform = 'rotate(-28deg) translateY(10px)';
     await monte(620);
     await fini(bras.animate([{ transform: 'rotate(-28deg) translateY(10px)' }, { transform: 'rotate(4deg) translateY(-1px)', offset: .75 }, { transform: 'rotate(0) translateY(0)' }], { duration: 480, easing: 'ease-out', fill: 'forwards' }));

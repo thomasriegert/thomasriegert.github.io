@@ -491,3 +491,7 @@ svg.feuille-chute { position: fixed; z-index: 45; }
 .diag-etape .fr { display: inline; }
 .diag-etape .en { color: var(--gris); font-style: italic; }
 .diag-anim noscript img { width: 100%; height: auto; }
+@media (max-width: 760px), (orientation: portrait) {
+  .ecran-doc .diag-anim { --h-etape: 4.4em; width: min(100%, calc(100cqh - var(--h-etape))); }
+  .diag-anim-svg { aspect-ratio: 1; }
+}

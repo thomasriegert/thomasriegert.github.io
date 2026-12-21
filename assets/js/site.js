@@ -1078,7 +1078,7 @@ addEventListener('pageshow', e => {
     function prepare() {
       if (parti) return; parti = true;
       Promise.all([charger(h.dataset.js), fetch(h.dataset.src).then(function (r) { return r.json(); })]).then(function (r) {
-        A = window.creerDiagramme(h.querySelector('.diag-anim-svg'), r[1], { legende: false, surEtape: etape });
+        A = window.creerDiagramme(h.querySelector('.diag-anim-svg'), r[1], { legende: false, surEtape: etape, carre: matchMedia('(max-width: 760px), (orientation: portrait)').matches });
         if (calme.matches) { t = A.duree - 2; A.rendre(t); } else lance();
       });
     }

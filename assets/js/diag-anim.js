@@ -20,11 +20,11 @@ function creerDiagramme(hote, D, opts) {
     { t: 15.2, fr: 'L’appartement est mis en miroir selon quatre axes', en: 'The flat is mirrored along four axes' },
     { t: 26.2, fr: 'Des plateformes relient les deux espaces communs', en: 'Platforms join the two common spaces into one' }
   ];
-  var DUREE = 37.6;
+  var DUREE = 37.6, HV = opts.carre ? 1200 : 900;
 
-  var svg = el('svg', { viewBox: '0 0 1200 900', 'class': 'diag-anim', role: 'img', 'aria-label': 'Diagrammes animés' }, hote);
+  var svg = el('svg', { viewBox: '0 0 1200 ' + HV, 'class': 'diag-anim', role: 'img', 'aria-label': 'Diagrammes animés' }, hote);
   var defs = el('defs', {}, svg);
-  var clip = el('clipPath', { id: uid + 'c' }, defs); el('rect', { x: 0, y: 0, width: 1200, height: 900 }, clip);
+  var clip = el('clipPath', { id: uid + 'c' }, defs); el('rect', { x: 0, y: 0, width: 1200, height: HV }, clip);
   var scene = el('g', { 'clip-path': 'url(#' + uid + 'c)' }, svg);
   var cam = el('g', {}, scene);
 
@@ -183,10 +183,10 @@ function creerDiagramme(hote, D, opts) {
     return 'matrix(' + [a, b, b, d, tx, ty].map(function (v) { return v.toFixed(4); }).join(' ') + ')';
   }
   function camera(t) {
-    var A = { x: 1750, y: 2232, s: 1.12 }, B = { x: 1750, y: 2168, s: 1.12 }, C = { x: 1750, y: 2462, s: 0.8 };
+    var A = { x: 1750, y: 2232, s: 1.12 }, B = { x: 1750, y: 2168, s: 1.12 }, C = { x: 1750, y: 2466, s: opts.carre ? 1.1 : 0.8 };
     var e1 = ez(pr(t, 9.8, 11.6)), e2 = ez(pr(t, 15.2, 17.2));
     var x = lerp(lerp(A.x, B.x, e1), C.x, e2), y = lerp(lerp(A.y, B.y, e1), C.y, e2), s = lerp(lerp(A.s, B.s, e1), C.s, e2);
-    cam.setAttribute('transform', 'translate(' + (600 - x * s).toFixed(2) + ' ' + (450 - y * s).toFixed(2) + ') scale(' + s.toFixed(4) + ')');
+    cam.setAttribute('transform', 'translate(' + (600 - x * s).toFixed(2) + ' ' + (HV / 2 - y * s).toFixed(2) + ') scale(' + s.toFixed(4) + ')');
   }
   var etapeAff = -1;
   function legende(t) {

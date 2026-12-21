@@ -52,8 +52,8 @@ fiche:
   valeur: Strasbourg Koenigshoffen, Bas-Rhin, France
   valeur_en: Strasbourg Koenigshoffen, Bas-Rhin, France
 - label: Programme
-  valeur: 'Réhabilitation et restructuration de la résidence Les Tilleuls de Jeanne : EHPAD, résidence autonomie, PASA et crèche'
-  valeur_en: 'Rehabilitation and restructuring of the Les Tilleuls de Jeanne residence: nursing home, independent living residence, day-care unit and nursery'
+  valeur: 'Résidence Les Tilleuls de Jeanne : EHPAD, résidence autonomie, PASA et crèche'
+  valeur_en: 'Les Tilleuls de Jeanne residence: nursing home, independent living, day-care unit and nursery'
 figures:
 - images:
   - /assets/img/les-tilleuls/01-plan-de-situation.webp

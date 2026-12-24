@@ -1220,11 +1220,8 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
   '</g>' +
   // la main en visière au-dessus des yeux
   '<g class="bras bras-visiere" style="display:none">' +
-  '<path fill="#fff" d="M74 116C83 106 90 96 94.4 83L102.4 86.4C97.6 100 88.6 110.6 80.6 119Z"/>' +
-  '<path fill="#fff" d="M102 87.6C100.4 73.6 87 61.4 72.6 52.2L68.4 57.6C81.6 66 92 75.6 94.4 84.6Z"/>' +
-  '<path d="M84.4 60.8L80.4 66.4" stroke-width="1"/>' +
-  '<path fill="#fff" d="M42.6 51.8C50 48.6 60 47.2 70 47.8C72.8 48 73 51.8 70.6 52.4C61 53.4 51.2 55 44.4 56.2C41.8 56.6 41 53 42.6 51.8Z"/>' +
-  '<path d="M50 51.4L56 50.6M49.4 53.8L57 52.8" stroke-width=".8"/>' +
+  '<path fill="#fff" d="M76 116C90 106 97 89 89 72C85 63.6 79 58.6 72.4 55.2L68.8 60.4C74.4 63.2 78.6 67.4 81.4 73.6C86.6 86.6 82 100 70.6 109.4Z"/>' +
+  '<path fill="#fff" d="M43.8 52.4C52 49.2 62 48.4 70.8 49.2C73.4 49.4 73.4 53.4 70.8 53.8C62 54.6 52 56 44.8 56.8C42.4 57 42 53.4 43.8 52.4Z"/>' +
   '</g>' +
   // petits cœurs
   '<g class="coeurs" fill="#e88f86" stroke="none">' +
@@ -1484,7 +1481,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
       '</g></svg>';
     document.body.appendChild(vue);
     var vs = vue.querySelector('svg'), traces = Array.prototype.slice.call(vs.querySelectorAll('.v-trace'));
-    traces.forEach(function (t) { var L = t.getTotalLength(); t.style.strokeDasharray = L; t.style.strokeDashoffset = L; t.dataset.l = L; });
+    traces.forEach(function (t) { var L = t.getTotalLength(); t.style.strokeDasharray = L + ' ' + (L + 4); t.style.strokeDashoffset = L; t.dataset.l = L; t.style.visibility = 'hidden'; });
     var arbresV = Array.prototype.slice.call(vs.querySelectorAll('.v-arbre')), soleil = vs.querySelector('.v-soleil'), rayonsG = vs.querySelector('.v-rayons');
     arbresV.forEach(function (a) { a.style.transform = 'scale(0)'; });
     soleil.style.transform = 'translate(76px,' + (hz + 9) + 'px)';
@@ -1496,18 +1493,16 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     var bras = $('.bras-visiere'); bras.style.transformBox = 'view-box'; bras.style.transformOrigin = '80px 116px';
     bras.style.transform = 'rotate(-30deg) translateY(12px)';
     await monte(620);
-    // elle regarde autour d'elle, curieuse
     var yeux = $('.yeux'), tete = $('.tete');
-    await fini(yeux.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-1.6px,0)' }, { transform: 'translate(-1.6px,0)', offset: .45 }, { transform: 'translate(1.6px,0)', offset: .75 }, { transform: 'translate(1.6px,0)' }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }));
-    tete.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-5deg)' }], { duration: 300, fill: 'forwards' });
+    await dort(250);
     // la main en visière, sur la pointe des pieds, penchée vers la vue
     bras.animate([{ transform: 'rotate(-30deg) translateY(12px)' }, { transform: 'rotate(4deg) translateY(-1px)', offset: .75 }, { transform: 'rotate(0) translateY(0)' }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
-    yeux.animate([{ transform: 'translate(1.6px,0) scaleY(1)' }, { transform: 'translate(1.6px,-.4px) scaleY(.45)' }], { duration: 300, fill: 'forwards' });
+    tete.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-5deg)' }], { duration: 400, fill: 'forwards' });
+    yeux.animate([{ transform: 'translate(0,0) scaleY(1)' }, { transform: 'translate(1.6px,-.4px) scaleY(.45)' }], { duration: 300, fill: 'forwards' });
     svg.animate([{ transform: 'translateY(7%)' }, { transform: 'translateY(1%)' }], { duration: 500, easing: 'ease-out', fill: 'forwards' });
     fig.style.transformOrigin = '0 0';
-    await dort(350);
-    // la vue se dessine
-    traces.forEach(function (t, i) { t.animate([{ strokeDashoffset: t.dataset.l }, { strokeDashoffset: 0 }], { duration: 900, delay: i * 220, easing: 'ease-in-out', fill: 'forwards' }); });
+    await dort(800);                                         // elle regarde au loin… puis la vue apparaît derrière
+    traces.forEach(function (t, i) { setTimeout(function () { t.style.visibility = 'visible'; }, i * 220); t.animate([{ strokeDashoffset: t.dataset.l }, { strokeDashoffset: 0 }], { duration: 900, delay: i * 220, easing: 'ease-in-out', fill: 'forwards' }); });
     arbresV.forEach(function (a, i) { a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'scale(1)' }], { duration: 450, delay: 500 + i * 120, easing: 'ease-out', fill: 'forwards' }); });
     soleil.animate([{ transform: 'translate(76px,' + (hz + 9) + 'px)' }, { transform: 'translate(76px,' + (hz - 24) + 'px)' }], { duration: 1600, delay: 700, easing: 'ease-out', fill: 'forwards' });
     rayonsG.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(90deg)' }], { duration: 4000, iterations: Infinity });

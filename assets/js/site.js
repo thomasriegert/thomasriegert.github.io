@@ -1474,7 +1474,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     var arbre = function (x, y, k) { return '<g class="v-arbre"><path d="M' + x + ' ' + y + 'V' + (y - 5 * k) + '"/><circle fill="#fff" cx="' + x + '" cy="' + (y - 7.5 * k) + '" r="' + (4 * k) + '"/></g>'; };
     var rayons = ''; for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; rayons += 'M' + (10 * Math.cos(a)).toFixed(1) + ' ' + (10 * Math.sin(a)).toFixed(1) + 'L' + (14 * Math.cos(a)).toFixed(1) + ' ' + (14 * Math.sin(a)).toFixed(1); }
     vue.innerHTML = '<svg viewBox="0 0 100 ' + VH.toFixed(1) + '"><defs><clipPath id="jv-ciel"><rect x="0" y="0" width="100" height="' + hz.toFixed(1) + '"/></clipPath></defs>' +
-      '<g fill="none" stroke="#151514" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">' +
+      '<g fill="none" stroke="#151514" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">' +
       '<g clip-path="url(#jv-ciel)"><g class="v-soleil"><g class="v-rayons"><path d="' + rayons + '"/></g><circle fill="#f6e3a8" r="7"/></g></g>' +
       '<path class="v-trace" d="M4 ' + hz + 'H96"/>' +
       '<path class="v-trace" d="M4 ' + hz + 'C14 ' + (hz - 9) + ' 26 ' + (hz - 11) + ' 38 ' + (hz - 4) + 'C46 ' + (hz - 9) + ' 58 ' + (hz - 10) + ' 70 ' + hz + '"/>' +
@@ -1487,7 +1487,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     traces.forEach(function (t) { var L = t.getTotalLength(); t.style.strokeDasharray = L; t.style.strokeDashoffset = L; t.dataset.l = L; });
     var arbresV = Array.prototype.slice.call(vs.querySelectorAll('.v-arbre')), soleil = vs.querySelector('.v-soleil'), rayonsG = vs.querySelector('.v-rayons');
     arbresV.forEach(function (a) { a.style.transform = 'scale(0)'; });
-    soleil.style.transform = 'translate(24px,' + (hz + 9) + 'px)';
+    soleil.style.transform = 'translate(76px,' + (hz + 9) + 'px)';
     // Jeanne, plus petite, en bas à droite du patio, tournée vers la gauche
     var H = Math.min(taille() * 0.8, ph * 0.62, pw * 0.7 * 132 / 160), W = H * 160 / 132;
     neutre(); vis($('.bras-visiere'), true);
@@ -1509,7 +1509,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     // la vue se dessine
     traces.forEach(function (t, i) { t.animate([{ strokeDashoffset: t.dataset.l }, { strokeDashoffset: 0 }], { duration: 900, delay: i * 220, easing: 'ease-in-out', fill: 'forwards' }); });
     arbresV.forEach(function (a, i) { a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'scale(1)' }], { duration: 450, delay: 500 + i * 120, easing: 'ease-out', fill: 'forwards' }); });
-    soleil.animate([{ transform: 'translate(24px,' + (hz + 9) + 'px)' }, { transform: 'translate(24px,' + (hz - 12) + 'px)' }], { duration: 1600, delay: 700, easing: 'ease-out', fill: 'forwards' });
+    soleil.animate([{ transform: 'translate(76px,' + (hz + 9) + 'px)' }, { transform: 'translate(76px,' + (hz - 24) + 'px)' }], { duration: 1600, delay: 700, easing: 'ease-out', fill: 'forwards' });
     rayonsG.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(90deg)' }], { duration: 4000, iterations: Infinity });
     // deux oiseaux traversent, elle les suit des yeux
     var ois = document.createElement('div'); ois.className = 'jeanne-oiseaux';
@@ -1537,7 +1537,7 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     // tout repart : elle redescend, le soleil se couche, la vue s'efface
     var fin = descend();
     soleil.getAnimations().forEach(function (a) { a.cancel(); });
-    soleil.animate([{ transform: 'translate(24px,' + (hz - 12) + 'px)' }, { transform: 'translate(24px,' + (hz + 9) + 'px)' }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
+    soleil.animate([{ transform: 'translate(76px,' + (hz - 24) + 'px)' }, { transform: 'translate(76px,' + (hz + 9) + 'px)' }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
     arbresV.forEach(function (a) { a.getAnimations().forEach(function (x) { x.cancel(); }); a.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }); });
     await Promise.all(traces.map(function (t) { t.getAnimations().forEach(function (x) { x.cancel(); }); return fini(t.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: t.dataset.l }], { duration: 600, easing: 'ease-in', fill: 'forwards' })); }).concat([fin]));
     vue.remove();

@@ -1461,46 +1461,86 @@ var JEANNE_DESSIN = '<svg viewBox="0 0 160 132" aria-hidden="true">' +
     await Promise.all(arbres.map(function (a, i) { return fini(a.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 300, delay: i * 90, easing: 'ease-in', fill: 'forwards' })); }));
     bois.remove();
   };
-  // « Quelle vue ! » : dans le patio, la main en visière, elle regarde au loin vers la gauche ; deux oiseaux passent, elle les suit des yeux
+  // « Quelle vue ! » : dans le patio, elle se hisse sur la pointe des pieds, la main en visière, et la vue se dessine
+  // devant elle : l'horizon, les collines, la forêt, le canal, le soleil qui se lève et deux oiseaux qui passent
   S.vue = async function (img) {
     var r = rect(img);
     var px0 = r.x + r.w * 0.632, px1 = r.x + r.w * 0.816, py0 = r.y + r.h * 0.265, py1 = r.y + r.h * 0.595;
-    var H = Math.min(taille(), (py1 - py0) * 0.9, (px1 - px0) * 0.95 * 132 / 160), W = H * 160 / 132;
+    var pw = px1 - px0, ph = py1 - py0;
+    // la vue, qui remplit le patio
+    var VH = 100 * ph / pw, hz = VH * 0.5;
+    var vue = document.createElement('div'); vue.className = 'jeanne-vue';
+    vue.style.left = px0 + 'px'; vue.style.top = py0 + 'px'; vue.style.width = pw + 'px'; vue.style.height = ph + 'px';
+    var arbre = function (x, y, k) { return '<g class="v-arbre"><path d="M' + x + ' ' + y + 'V' + (y - 5 * k) + '"/><circle fill="#fff" cx="' + x + '" cy="' + (y - 7.5 * k) + '" r="' + (4 * k) + '"/></g>'; };
+    var rayons = ''; for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; rayons += 'M' + (10 * Math.cos(a)).toFixed(1) + ' ' + (10 * Math.sin(a)).toFixed(1) + 'L' + (14 * Math.cos(a)).toFixed(1) + ' ' + (14 * Math.sin(a)).toFixed(1); }
+    vue.innerHTML = '<svg viewBox="0 0 100 ' + VH.toFixed(1) + '"><defs><clipPath id="jv-ciel"><rect x="0" y="0" width="100" height="' + hz.toFixed(1) + '"/></clipPath></defs>' +
+      '<g fill="none" stroke="#151514" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">' +
+      '<g clip-path="url(#jv-ciel)"><g class="v-soleil"><g class="v-rayons"><path d="' + rayons + '"/></g><circle fill="#f6e3a8" r="7"/></g></g>' +
+      '<path class="v-trace" d="M4 ' + hz + 'H96"/>' +
+      '<path class="v-trace" d="M4 ' + hz + 'C14 ' + (hz - 9) + ' 26 ' + (hz - 11) + ' 38 ' + (hz - 4) + 'C46 ' + (hz - 9) + ' 58 ' + (hz - 10) + ' 70 ' + hz + '"/>' +
+      '<g class="v-foret">' + arbre(12, hz - 3, 1) + arbre(20, hz - 6.5, 1.2) + arbre(29, hz - 7, 1) + arbre(47, hz - 5, 1.1) + arbre(55, hz - 6.5, .9) + '</g>' +
+      '<path class="v-trace" stroke-width=".8" d="M6 ' + (hz + 9) + 'C18 ' + (hz + 6) + ' 30 ' + (hz + 12) + ' 44 ' + (hz + 9) + 'S70 ' + (hz + 6) + ' 94 ' + (hz + 10) + '"/>' +
+      '<path class="v-trace" stroke-width=".8" d="M10 ' + (hz + 15) + 'C24 ' + (hz + 12) + ' 38 ' + (hz + 18) + ' 52 ' + (hz + 15) + 'S78 ' + (hz + 12) + ' 92 ' + (hz + 16) + '"/>' +
+      '</g></svg>';
+    document.body.appendChild(vue);
+    var vs = vue.querySelector('svg'), traces = Array.prototype.slice.call(vs.querySelectorAll('.v-trace'));
+    traces.forEach(function (t) { var L = t.getTotalLength(); t.style.strokeDasharray = L; t.style.strokeDashoffset = L; t.dataset.l = L; });
+    var arbresV = Array.prototype.slice.call(vs.querySelectorAll('.v-arbre')), soleil = vs.querySelector('.v-soleil'), rayonsG = vs.querySelector('.v-rayons');
+    arbresV.forEach(function (a) { a.style.transform = 'scale(0)'; });
+    soleil.style.transform = 'translate(24px,' + (hz + 9) + 'px)';
+    // Jeanne, plus petite, en bas à droite du patio, tournée vers la gauche
+    var H = Math.min(taille() * 0.8, ph * 0.62, pw * 0.7 * 132 / 160), W = H * 160 / 132;
     neutre(); vis($('.bras-visiere'), true);
-    fig.setAttribute('transform', 'translate(110 0) scale(-1 1)');        // tournée vers la gauche
-    placer((px0 + px1) / 2 - 55 / 160 * W, py1 - 4 - H, H);
+    fig.setAttribute('transform', 'translate(110 0) scale(-1 1)');
+    placer(px1 - pw * 0.06 - 92 / 160 * W, py1 - 3 - H, H);
     var bras = $('.bras-visiere'); bras.style.transformBox = 'view-box'; bras.style.transformOrigin = '80px 116px';
-    bras.style.transform = 'rotate(-28deg) translateY(10px)';
+    bras.style.transform = 'rotate(-30deg) translateY(12px)';
     await monte(620);
-    await fini(bras.animate([{ transform: 'rotate(-28deg) translateY(10px)' }, { transform: 'rotate(4deg) translateY(-1px)', offset: .75 }, { transform: 'rotate(0) translateY(0)' }], { duration: 480, easing: 'ease-out', fill: 'forwards' }));
-    bras.style.transform = '';
-    // elle plisse les yeux et scrute l'horizon
-    $('.yeux').animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.45)' }], { duration: 250, fill: 'forwards' });
-    var tete = $('.tete');
-    tete.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(-4deg)' }], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' });
-    bras.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-5deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(-3deg)' }], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' });
-    // deux petits oiseaux traversent le patio
+    // elle regarde autour d'elle, curieuse
+    var yeux = $('.yeux'), tete = $('.tete');
+    await fini(yeux.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-1.6px,0)' }, { transform: 'translate(-1.6px,0)', offset: .45 }, { transform: 'translate(1.6px,0)', offset: .75 }, { transform: 'translate(1.6px,0)' }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }));
+    tete.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-5deg)' }], { duration: 300, fill: 'forwards' });
+    // la main en visière, sur la pointe des pieds, penchée vers la vue
+    bras.animate([{ transform: 'rotate(-30deg) translateY(12px)' }, { transform: 'rotate(4deg) translateY(-1px)', offset: .75 }, { transform: 'rotate(0) translateY(0)' }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
+    yeux.animate([{ transform: 'translate(1.6px,0) scaleY(1)' }, { transform: 'translate(1.6px,-.4px) scaleY(.45)' }], { duration: 300, fill: 'forwards' });
+    svg.animate([{ transform: 'translateY(7%)' }, { transform: 'translateY(1%)' }], { duration: 500, easing: 'ease-out', fill: 'forwards' });
+    fig.style.transformOrigin = '0 0';
+    await dort(350);
+    // la vue se dessine
+    traces.forEach(function (t, i) { t.animate([{ strokeDashoffset: t.dataset.l }, { strokeDashoffset: 0 }], { duration: 900, delay: i * 220, easing: 'ease-in-out', fill: 'forwards' }); });
+    arbresV.forEach(function (a, i) { a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'scale(1)' }], { duration: 450, delay: 500 + i * 120, easing: 'ease-out', fill: 'forwards' }); });
+    soleil.animate([{ transform: 'translate(24px,' + (hz + 9) + 'px)' }, { transform: 'translate(24px,' + (hz - 12) + 'px)' }], { duration: 1600, delay: 700, easing: 'ease-out', fill: 'forwards' });
+    rayonsG.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(90deg)' }], { duration: 4000, iterations: Infinity });
+    // deux oiseaux traversent, elle les suit des yeux
     var ois = document.createElement('div'); ois.className = 'jeanne-oiseaux';
-    ois.innerHTML = '<svg viewBox="0 0 24 10"><path d="M1 5Q6 0 12 6Q18 0 23 5" fill="none" stroke="#151514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '<svg viewBox="0 0 24 10"><path d="M1 5Q6 0 12 6Q18 0 23 5" fill="none" stroke="#151514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    document.body.appendChild(ois);
-    var tw = Math.max(12, H * 0.14), x0 = px1 - 6, x1 = px0 - tw * 3, y0 = py0 + (py1 - py0) * 0.14;
+    var oiseau = '<svg viewBox="0 0 24 10"><path d="M1 5Q6 0 12 6Q18 0 23 5" fill="none" stroke="#151514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    ois.innerHTML = oiseau + oiseau; document.body.appendChild(ois);
+    var tw = Math.max(10, pw * 0.11), x0 = px1 - tw, x1 = px0 + tw * 0.2, y0 = py0 + hz / 100 * pw * 0.28;
     Array.prototype.slice.call(ois.children).forEach(function (o, i) {
-      o.style.width = tw * (1 - i * .2) + 'px'; o.style.height = tw * .42 * (1 - i * .2) + 'px'; o.style.left = x0 + 'px'; o.style.top = (y0 + i * tw * .9) + 'px';
-      o.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + (x1 - x0) * .5 + 'px,' + (-tw * .6) + 'px)' }, { transform: 'translate(' + (x1 - x0) + 'px,' + (tw * .2) + 'px)' }], { duration: 2400, delay: 300 + i * 260, easing: 'linear', fill: 'both' });
-      o.querySelector('path').animate([{ d: 'path("M1 5Q6 0 12 6Q18 0 23 5")' }, { d: 'path("M1 3Q6 8 12 6Q18 8 23 3")' }], { duration: 230, iterations: 12, direction: 'alternate' });
+      o.style.width = tw * (1 - i * .25) + 'px'; o.style.height = tw * .42 * (1 - i * .25) + 'px'; o.style.left = x0 + 'px'; o.style.top = (y0 + i * tw * .8) + 'px';
+      o.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + (x1 - x0) * .5 + 'px,' + (-tw * .5) + 'px)' }, { transform: 'translate(' + (x1 - x0) + 'px,' + (tw * .1) + 'px)' }], { duration: 2200, delay: 1200 + i * 260, easing: 'linear', fill: 'both' });
+      o.querySelector('path').animate([{ d: 'path("M1 5Q6 0 12 6Q18 0 23 5")' }, { d: 'path("M1 3Q6 8 12 6Q18 8 23 3")' }], { duration: 230, iterations: 14, direction: 'alternate' });
     });
-    // ses yeux suivent les oiseaux, de la droite vers la gauche (dessin retourné : vers ses yeux « droits »)
-    $('.yeux').animate([{ transform: 'translate(-1.6px,-.6px) scaleY(.45)' }, { transform: 'translate(1.6px,-.4px) scaleY(.45)' }], { duration: 2400, delay: 300, easing: 'linear', fill: 'forwards' });
-    await dort(2000);
-    $('.yeux').getAnimations().forEach(function (a) { a.cancel(); });
-    vis($('.yeux'), false); vis($('.yeux-rieurs'), true);
-    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 800 }); });
-    await dit('Quelle vue !', 16, 30, 'fin', 1700);
+    yeux.animate([{ transform: 'translate(-1.6px,-.6px) scaleY(.45)' }, { transform: 'translate(1.6px,-.4px) scaleY(.45)' }], { duration: 2200, delay: 1200, easing: 'linear', fill: 'forwards' });
+    await dort(3300);
+    // émerveillée
+    yeux.getAnimations().forEach(function (a) { a.cancel(); });
+    await fini(bras.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-30deg) translateY(12px)' }], { duration: 300, fill: 'forwards' }));
+    vis(yeux, false); vis($('.yeux-rieurs'), true);
+    tete.animate([{ transform: 'rotate(-5deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-2deg)' }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' });
+    svg.animate([{ transform: 'translateY(1%)' }, { transform: 'translateY(-3%)' }, { transform: 'translateY(4%)' }, { transform: 'translateY(1%)' }], { duration: 650, easing: 'ease-in-out', fill: 'forwards' });
+    $$('.joue').forEach(function (j) { j.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 800, iterations: 2 }); });
+    coeurs(40, 20, 3);
+    await dit('Quelle vue !', 16, 26, 'fin', 1900);
     ois.remove();
-    vis($('.yeux'), true); vis($('.yeux-rieurs'), false);
-    await fini(bras.animate([{ transform: 'rotate(-3deg)' }, { transform: 'rotate(-28deg) translateY(10px)' }], { duration: 260, fill: 'forwards' }));
-    await descend();
+    vis(yeux, true); vis($('.yeux-rieurs'), false);
+    // tout repart : elle redescend, le soleil se couche, la vue s'efface
+    var fin = descend();
+    soleil.getAnimations().forEach(function (a) { a.cancel(); });
+    soleil.animate([{ transform: 'translate(24px,' + (hz - 12) + 'px)' }, { transform: 'translate(24px,' + (hz + 9) + 'px)' }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
+    arbresV.forEach(function (a) { a.getAnimations().forEach(function (x) { x.cancel(); }); a.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }); });
+    await Promise.all(traces.map(function (t) { t.getAnimations().forEach(function (x) { x.cancel(); }); return fini(t.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: t.dataset.l }], { duration: 600, easing: 'ease-in', fill: 'forwards' })); }).concat([fin]));
+    vue.remove();
   };
   // « J'aime lire ! » : elle lit, tourne deux pages, lève les yeux, et des cœurs s'envolent
   S.lire = async function (img) {

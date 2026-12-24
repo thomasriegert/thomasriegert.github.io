@@ -516,3 +516,10 @@ jeanne-mini svg :is(.yeux, .joue) { transform-box: fill-box; transform-origin: c
 jeanne-mini :is(.bras-coucou) { transform-box: view-box; transform-origin: 86px 113px; }
 jeanne-mini .mains-coeur { transform-box: fill-box; transform-origin: center; }
 jeanne-mini .coeurs path { transform-box: view-box; transform-origin: 0 0; opacity: 0; }
+/* Jeanne : ses tilleuls (rez-de-chaussée), la vue et les oiseaux (R+1) */
+.jeanne-arbres, .jeanne-vue { position: absolute; z-index: 24; pointer-events: none; }
+.jeanne-arbres svg, .jeanne-vue svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.jeanne-arbres svg path, .jeanne-vue svg :is(path, circle) { vector-effect: non-scaling-stroke; }
+.jeanne-arbres .arbre, .jeanne-vue .v-arbre { transform-box: fill-box; transform-origin: 50% 100%; }
+.jeanne-vue .v-rayons { transform-box: fill-box; transform-origin: center; }
+.jeanne-oiseaux svg { position: absolute; z-index: 26; display: block; overflow: visible; pointer-events: none; }

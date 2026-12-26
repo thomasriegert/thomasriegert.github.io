@@ -8,6 +8,6 @@ permalink: /sitemap.xml
   {%- for p in site.projets %}{% unless p.chantier == true and p.chantier_image == nil %}
   <url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod><priority>0.8</priority></url>
   {%- endunless %}{% endfor %}
-  <url><loc>{{ '/a-propos.html' | absolute_url }}</loc><priority>0.5</priority></url>
-  <url><loc>{{ '/autres-travaux.html' | absolute_url }}</loc><priority>0.5</priority></url>
+  <url><loc>{{ '/a-propos/' | absolute_url }}</loc><priority>0.5</priority></url>
+  <url><loc>{{ '/autres-travaux/' | absolute_url }}</loc><priority>0.5</priority></url>
 </urlset>

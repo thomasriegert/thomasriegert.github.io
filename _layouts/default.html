@@ -10,7 +10,7 @@
   {%- assign desc_seo = page.sous_titre | default: site.description | strip_html | strip_newlines -%}
   {%- assign image_seo = page.couverture | default: '/assets/img/ecole-de-la-clairiere/vue-hiver.webp' %}
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="{% if page.categorie == 'annexe' %}noindex, follow{% else %}index, follow{% endif %}">
   <meta name="author" content="Thomas Riegert">
   <meta property="og:site_name" content="Thomas Riegert, architecture">
   <meta property="og:locale" content="fr_FR">

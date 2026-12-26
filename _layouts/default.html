@@ -5,6 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}, architecture</title>
   <meta name="description" content="{{ page.sous_titre | default: site.description }}">
+  {%- assign titre_seo = site.title | append: ', architecture' -%}
+  {%- if page.title -%}{%- assign titre_seo = page.titre_page | default: page.title | append: ' · ' | append: site.title | append: ', architecture' -%}{%- endif %}
+  {%- assign desc_seo = page.sous_titre | default: site.description | strip_html | strip_newlines -%}
+  {%- assign image_seo = page.couverture | default: '/assets/img/ecole-de-la-clairiere/vue-hiver.webp' %}
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Thomas Riegert">
+  <meta property="og:site_name" content="Thomas Riegert, architecture">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="{% if page.collection == 'projets' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ titre_seo | escape }}">
+  <meta property="og:description" content="{{ desc_seo | escape }}">
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:image" content="{{ image_seo | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if page.url == '/' %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","@id":"{{ site.url }}/#site","url":"{{ site.url }}/","name":"Thomas Riegert, architecture","inLanguage":"fr"},
+    {"@type":"Person","@id":"{{ site.url }}/#thomas","name":"Thomas Riegert","url":"{{ site.url }}/","jobTitle":"Étudiant en architecture",
+     "alumniOf":[{"@type":"CollegeOrUniversity","name":"École nationale supérieure d'architecture de Strasbourg (ENSAS)"},{"@type":"CollegeOrUniversity","name":"École polytechnique fédérale de Lausanne (EPFL)"}],
+     "knowsAbout":["Architecture","Projet architectural","Maquette"]}
+  ]}
+  </script>
+  {%- endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
